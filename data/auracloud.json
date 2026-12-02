@@ -1,0 +1,937 @@
+{
+  "users": [
+    {
+      "id": "usr-admin",
+      "fullName": "Raka Pratama (CEO)",
+      "email": "ceo@auracommerce.id",
+      "passwordHash": "777affa291970ecf8f78d926a36effa2:883db208170b6351d079b6b9b8f19c5c71da899f2e175e9a3c3be2404e5513d4ee1ba692cb56f924fecc466d6952adb6a4bc8867882b1e4208ade271bf3386bc",
+      "role": "super_admin",
+      "branchId": null,
+      "isActive": true,
+      "createdAt": "2026-10-19T03:15:00.000Z"
+    },
+    {
+      "id": "usr-jkt",
+      "fullName": "Nadia Kusuma",
+      "email": "jakarta@auracommerce.id",
+      "passwordHash": "3f6a662489e50079aeaaacbc72832f1d:e9f893099b92c722d9125ad1385218f54f220dbdf0ac1d9d2e3fd78783f9966db685ca25208502cf01d6af595e2550b5f8a550c34b4580efbca4a5f12f0502f3",
+      "role": "branch_manager",
+      "branchId": "br-jkt",
+      "isActive": true,
+      "createdAt": "2026-10-24T03:15:00.000Z"
+    },
+    {
+      "id": "usr-bdg",
+      "fullName": "Dimas Wijaya",
+      "email": "staff@auracommerce.id",
+      "passwordHash": "65f5aa9cb7228245234be7ea806f5b99:08048d2b00cd840aecfa78d9e92f0c519ab8297f2f81cf21383b0b15dc84b5b763606866487e41f3db84ab093f27aec11aa402a564b3d18725844fc9cb7d6d71",
+      "role": "staff",
+      "branchId": "br-bdg",
+      "isActive": true,
+      "createdAt": "2026-10-29T03:15:00.000Z"
+    },
+    {
+      "id": "usr-sby",
+      "fullName": "Sinta Maharani",
+      "email": "surabaya@auracommerce.id",
+      "passwordHash": "de2126d914da0e0f99fb0866c84c7e8c:3658372305cb693f8acb432337a30b9dbbc2a56b1665760e2f85005dbd9bb002e344ad405b87dd922e167fd7229163a5be7020aaf7c5745ffab4baa03143844e",
+      "role": "branch_manager",
+      "branchId": "br-sby",
+      "isActive": true,
+      "createdAt": "2026-11-01T03:15:00.000Z"
+    }
+  ],
+  "branches": [
+    {
+      "id": "br-jkt",
+      "code": "JKT-01",
+      "name": "Gudang Pusat Jakarta",
+      "city": "Jakarta Selatan",
+      "address": "Jl. Kemang Raya No. 88, Jakarta Selatan",
+      "phone": "021-7890-1122",
+      "isActive": true
+    },
+    {
+      "id": "br-bdg",
+      "code": "BDG-02",
+      "name": "Cabang Bandung Dago",
+      "city": "Bandung",
+      "address": "Jl. Ir. H. Juanda No. 142, Bandung",
+      "phone": "022-4210-3344",
+      "isActive": true
+    },
+    {
+      "id": "br-sby",
+      "code": "SBY-03",
+      "name": "Cabang Surabaya Timur",
+      "city": "Surabaya",
+      "address": "Jl. Raya Gubeng No. 55, Surabaya",
+      "phone": "031-5020-5566",
+      "isActive": true
+    },
+    {
+      "id": "br-mdn",
+      "code": "MDN-04",
+      "name": "Cabang Medan Merdeka",
+      "city": "Medan",
+      "address": "Jl. Imam Bonjol No. 21, Medan",
+      "phone": "061-4510-7788",
+      "isActive": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-outer",
+      "name": "Outerwear",
+      "slug": "outerwear"
+    },
+    {
+      "id": "cat-tops",
+      "name": "Tops & Tees",
+      "slug": "tops-tees"
+    },
+    {
+      "id": "cat-bottoms",
+      "name": "Bottoms",
+      "slug": "bottoms"
+    },
+    {
+      "id": "cat-acc",
+      "name": "Accessories",
+      "slug": "accessories"
+    }
+  ],
+  "products": [
+    {
+      "id": "prd-1",
+      "sku": "AWR-OUT-001",
+      "name": "Aura Linen Overshirt Sand",
+      "categoryId": "cat-outer",
+      "price": 349000,
+      "imageUrl": "/api/placeholder?sku=AWR-OUT-001&label=Overshirt&bg=0f172a",
+      "minStockAlert": 15,
+      "createdAt": "2026-11-03T03:15:00.000Z"
+    },
+    {
+      "id": "prd-2",
+      "sku": "AWR-TOP-002",
+      "name": "Nusantara Heavyweight Tee",
+      "categoryId": "cat-tops",
+      "price": 179000,
+      "imageUrl": "/api/placeholder?sku=AWR-TOP-002&label=Heavy+Tee&bg=1e3a8a",
+      "minStockAlert": 20,
+      "createdAt": "2026-11-05T03:15:00.000Z"
+    },
+    {
+      "id": "prd-3",
+      "sku": "AWR-BTM-003",
+      "name": "Urban Utility Cargo Pants",
+      "categoryId": "cat-bottoms",
+      "price": 429000,
+      "imageUrl": "/api/placeholder?sku=AWR-BTM-003&label=Cargo+Pants&bg=065f46",
+      "minStockAlert": 12,
+      "createdAt": "2026-11-08T03:15:00.000Z"
+    },
+    {
+      "id": "prd-4",
+      "sku": "AWR-OUT-004",
+      "name": "Meridian Knit Cardigan",
+      "categoryId": "cat-outer",
+      "price": 389000,
+      "imageUrl": "/api/placeholder?sku=AWR-OUT-004&label=Cardigan&bg=4c1d95",
+      "minStockAlert": 10,
+      "createdAt": "2026-11-11T03:15:00.000Z"
+    },
+    {
+      "id": "prd-5",
+      "sku": "AWR-ACC-005",
+      "name": "Kala Everyday Canvas Tote",
+      "categoryId": "cat-acc",
+      "price": 149000,
+      "imageUrl": "/api/placeholder?sku=AWR-ACC-005&label=Canvas+Tote&bg=9a3412",
+      "minStockAlert": 15,
+      "createdAt": "2026-11-13T03:15:00.000Z"
+    },
+    {
+      "id": "prd-6",
+      "sku": "AWR-OUT-006",
+      "name": "Senja Cropped Work Jacket",
+      "categoryId": "cat-outer",
+      "price": 499000,
+      "imageUrl": "/api/placeholder?sku=AWR-OUT-006&label=Work+Jacket&bg=334155",
+      "minStockAlert": 10,
+      "createdAt": "2026-11-15T03:15:00.000Z"
+    },
+    {
+      "id": "prd-7",
+      "sku": "AWR-BTM-007",
+      "name": "Raya Pleated Ankle Trousers",
+      "categoryId": "cat-bottoms",
+      "price": 369000,
+      "imageUrl": "/api/placeholder?sku=AWR-BTM-007&label=Trousers&bg=134e4a",
+      "minStockAlert": 12,
+      "createdAt": "2026-11-18T03:15:00.000Z"
+    },
+    {
+      "id": "prd-8",
+      "sku": "AWR-TOP-008",
+      "name": "Solstice Ribbed Knit Polo",
+      "categoryId": "cat-tops",
+      "price": 259000,
+      "imageUrl": "/api/placeholder?sku=AWR-TOP-008&label=Knit+Polo&bg=701a75",
+      "minStockAlert": 15,
+      "createdAt": "2026-11-21T03:15:00.000Z"
+    }
+  ],
+  "branchStocks": [
+    {
+      "id": "stk-br-jkt-prd-1",
+      "branchId": "br-jkt",
+      "productId": "prd-1",
+      "quantity": 48,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-2",
+      "branchId": "br-jkt",
+      "productId": "prd-2",
+      "quantity": 72,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-3",
+      "branchId": "br-jkt",
+      "productId": "prd-3",
+      "quantity": 35,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-4",
+      "branchId": "br-jkt",
+      "productId": "prd-4",
+      "quantity": 9,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-5",
+      "branchId": "br-jkt",
+      "productId": "prd-5",
+      "quantity": 54,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-6",
+      "branchId": "br-jkt",
+      "productId": "prd-6",
+      "quantity": 26,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-7",
+      "branchId": "br-jkt",
+      "productId": "prd-7",
+      "quantity": 31,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-8",
+      "branchId": "br-jkt",
+      "productId": "prd-8",
+      "quantity": 44,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-1",
+      "branchId": "br-bdg",
+      "productId": "prd-1",
+      "quantity": 24,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-2",
+      "branchId": "br-bdg",
+      "productId": "prd-2",
+      "quantity": 14,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-3",
+      "branchId": "br-bdg",
+      "productId": "prd-3",
+      "quantity": 29,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-4",
+      "branchId": "br-bdg",
+      "productId": "prd-4",
+      "quantity": 19,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-5",
+      "branchId": "br-bdg",
+      "productId": "prd-5",
+      "quantity": 33,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-6",
+      "branchId": "br-bdg",
+      "productId": "prd-6",
+      "quantity": 7,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-7",
+      "branchId": "br-bdg",
+      "productId": "prd-7",
+      "quantity": 21,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-8",
+      "branchId": "br-bdg",
+      "productId": "prd-8",
+      "quantity": 28,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-1",
+      "branchId": "br-sby",
+      "productId": "prd-1",
+      "quantity": 12,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-2",
+      "branchId": "br-sby",
+      "productId": "prd-2",
+      "quantity": 41,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-3",
+      "branchId": "br-sby",
+      "productId": "prd-3",
+      "quantity": 22,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-4",
+      "branchId": "br-sby",
+      "productId": "prd-4",
+      "quantity": 18,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-5",
+      "branchId": "br-sby",
+      "productId": "prd-5",
+      "quantity": 27,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-6",
+      "branchId": "br-sby",
+      "productId": "prd-6",
+      "quantity": 15,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-7",
+      "branchId": "br-sby",
+      "productId": "prd-7",
+      "quantity": 10,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-8",
+      "branchId": "br-sby",
+      "productId": "prd-8",
+      "quantity": 30,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-1",
+      "branchId": "br-mdn",
+      "productId": "prd-1",
+      "quantity": 19,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-2",
+      "branchId": "br-mdn",
+      "productId": "prd-2",
+      "quantity": 32,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-3",
+      "branchId": "br-mdn",
+      "productId": "prd-3",
+      "quantity": 8,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-4",
+      "branchId": "br-mdn",
+      "productId": "prd-4",
+      "quantity": 14,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-5",
+      "branchId": "br-mdn",
+      "productId": "prd-5",
+      "quantity": 21,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-6",
+      "branchId": "br-mdn",
+      "productId": "prd-6",
+      "quantity": 12,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-7",
+      "branchId": "br-mdn",
+      "productId": "prd-7",
+      "quantity": 16,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-8",
+      "branchId": "br-mdn",
+      "productId": "prd-8",
+      "quantity": 18,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1",
+      "orderNumber": "ORD-2026-0101",
+      "branchId": "br-jkt",
+      "customerName": "Budi Santoso",
+      "channel": "Website",
+      "status": "Selesai",
+      "totalAmount": 1235000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-0-0",
+          "productId": "prd-1",
+          "productName": "Aura Linen Overshirt Sand",
+          "sku": "AWR-OUT-001",
+          "quantity": 2,
+          "unitPrice": 349000,
+          "subtotal": 698000
+        },
+        {
+          "id": "oi-0-1",
+          "productId": "prd-2",
+          "productName": "Nusantara Heavyweight Tee",
+          "sku": "AWR-TOP-002",
+          "quantity": 3,
+          "unitPrice": 179000,
+          "subtotal": 537000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-21T04:15:00.000Z"
+    },
+    {
+      "id": "ord-2",
+      "orderNumber": "ORD-2026-0102",
+      "branchId": "br-bdg",
+      "customerName": "Clarissa Tan",
+      "channel": "Shopee",
+      "status": "Selesai",
+      "totalAmount": 1296000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-1-0",
+          "productId": "prd-6",
+          "productName": "Senja Cropped Work Jacket",
+          "sku": "AWR-OUT-006",
+          "quantity": 2,
+          "unitPrice": 499000,
+          "subtotal": 998000
+        },
+        {
+          "id": "oi-1-1",
+          "productId": "prd-5",
+          "productName": "Kala Everyday Canvas Tote",
+          "sku": "AWR-ACC-005",
+          "quantity": 2,
+          "unitPrice": 149000,
+          "subtotal": 298000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-23T05:15:00.000Z"
+    },
+    {
+      "id": "ord-3",
+      "orderNumber": "ORD-2026-0103",
+      "branchId": "br-sby",
+      "customerName": "Hendrik Gunawan",
+      "channel": "Tokopedia",
+      "status": "Selesai",
+      "totalAmount": 1287000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-2-0",
+          "productId": "prd-3",
+          "productName": "Urban Utility Cargo Pants",
+          "sku": "AWR-BTM-003",
+          "quantity": 3,
+          "unitPrice": 429000,
+          "subtotal": 1287000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-24T06:15:00.000Z"
+    },
+    {
+      "id": "ord-4",
+      "orderNumber": "ORD-2026-0104",
+      "branchId": "br-jkt",
+      "customerName": "Putri Ayuningtyas",
+      "channel": "Website",
+      "status": "Selesai",
+      "totalAmount": 1147000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-3-0",
+          "productId": "prd-4",
+          "productName": "Meridian Knit Cardigan",
+          "sku": "AWR-OUT-004",
+          "quantity": 2,
+          "unitPrice": 389000,
+          "subtotal": 778000
+        },
+        {
+          "id": "oi-3-1",
+          "productId": "prd-7",
+          "productName": "Raya Pleated Ankle Trousers",
+          "sku": "AWR-BTM-007",
+          "quantity": 1,
+          "unitPrice": 369000,
+          "subtotal": 369000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-26T07:15:00.000Z"
+    },
+    {
+      "id": "ord-5",
+      "orderNumber": "ORD-2026-0105",
+      "branchId": "br-mdn",
+      "customerName": "Rizky Ramadhan",
+      "channel": "Offline",
+      "status": "Selesai",
+      "totalAmount": 1234000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-4-0",
+          "productId": "prd-2",
+          "productName": "Nusantara Heavyweight Tee",
+          "sku": "AWR-TOP-002",
+          "quantity": 4,
+          "unitPrice": 179000,
+          "subtotal": 716000
+        },
+        {
+          "id": "oi-4-1",
+          "productId": "prd-8",
+          "productName": "Solstice Ribbed Knit Polo",
+          "sku": "AWR-TOP-008",
+          "quantity": 2,
+          "unitPrice": 259000,
+          "subtotal": 518000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-27T08:15:00.000Z"
+    },
+    {
+      "id": "ord-6",
+      "orderNumber": "ORD-2026-0106",
+      "branchId": "br-jkt",
+      "customerName": "Maya Lestari",
+      "channel": "Shopee",
+      "status": "Dikirim",
+      "totalAmount": 1357000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-5-0",
+          "productId": "prd-6",
+          "productName": "Senja Cropped Work Jacket",
+          "sku": "AWR-OUT-006",
+          "quantity": 1,
+          "unitPrice": 499000,
+          "subtotal": 499000
+        },
+        {
+          "id": "oi-5-1",
+          "productId": "prd-3",
+          "productName": "Urban Utility Cargo Pants",
+          "sku": "AWR-BTM-003",
+          "quantity": 2,
+          "unitPrice": 429000,
+          "subtotal": 858000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-29T09:15:00.000Z"
+    },
+    {
+      "id": "ord-7",
+      "orderNumber": "ORD-2026-0107",
+      "branchId": "br-bdg",
+      "customerName": "Farhan Hakim",
+      "channel": "Website",
+      "status": "Selesai",
+      "totalAmount": 1565000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-6-0",
+          "productId": "prd-1",
+          "productName": "Aura Linen Overshirt Sand",
+          "sku": "AWR-OUT-001",
+          "quantity": 3,
+          "unitPrice": 349000,
+          "subtotal": 1047000
+        },
+        {
+          "id": "oi-6-1",
+          "productId": "prd-8",
+          "productName": "Solstice Ribbed Knit Polo",
+          "sku": "AWR-TOP-008",
+          "quantity": 2,
+          "unitPrice": 259000,
+          "subtotal": 518000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-30T04:15:00.000Z"
+    },
+    {
+      "id": "ord-8",
+      "orderNumber": "ORD-2026-0108",
+      "branchId": "br-sby",
+      "customerName": "Dewi Anggraini",
+      "channel": "Tokopedia",
+      "status": "Diproses",
+      "totalAmount": 1225000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-7-0",
+          "productId": "prd-4",
+          "productName": "Meridian Knit Cardigan",
+          "sku": "AWR-OUT-004",
+          "quantity": 2,
+          "unitPrice": 389000,
+          "subtotal": 778000
+        },
+        {
+          "id": "oi-7-1",
+          "productId": "prd-5",
+          "productName": "Kala Everyday Canvas Tote",
+          "sku": "AWR-ACC-005",
+          "quantity": 3,
+          "unitPrice": 149000,
+          "subtotal": 447000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-12-01T05:15:00.000Z"
+    },
+    {
+      "id": "ord-9",
+      "orderNumber": "ORD-2026-0109",
+      "branchId": "br-jkt",
+      "customerName": "Kevin Saputra",
+      "channel": "Website",
+      "status": "Selesai",
+      "totalAmount": 1736000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-8-0",
+          "productId": "prd-6",
+          "productName": "Senja Cropped Work Jacket",
+          "sku": "AWR-OUT-006",
+          "quantity": 2,
+          "unitPrice": 499000,
+          "subtotal": 998000
+        },
+        {
+          "id": "oi-8-1",
+          "productId": "prd-7",
+          "productName": "Raya Pleated Ankle Trousers",
+          "sku": "AWR-BTM-007",
+          "quantity": 2,
+          "unitPrice": 369000,
+          "subtotal": 738000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-12-02T06:15:00.000Z"
+    },
+    {
+      "id": "ord-10",
+      "orderNumber": "ORD-2026-0110",
+      "branchId": "br-bdg",
+      "customerName": "Amanda Putri",
+      "channel": "Offline",
+      "status": "Pending",
+      "totalAmount": 537000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-9-0",
+          "productId": "prd-2",
+          "productName": "Nusantara Heavyweight Tee",
+          "sku": "AWR-TOP-002",
+          "quantity": 3,
+          "unitPrice": 179000,
+          "subtotal": 537000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-12-03T07:15:00.000Z"
+    }
+  ],
+  "stockLogs": [
+    {
+      "id": "log-seed-0-0",
+      "branchId": "br-jkt",
+      "productId": "prd-1",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0101 (Website)",
+      "createdAt": "2026-11-21T04:15:00.000Z"
+    },
+    {
+      "id": "log-seed-0-1",
+      "branchId": "br-jkt",
+      "productId": "prd-2",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -3,
+      "note": "Order ORD-2026-0101 (Website)",
+      "createdAt": "2026-11-21T04:15:00.000Z"
+    },
+    {
+      "id": "log-seed-1-0",
+      "branchId": "br-bdg",
+      "productId": "prd-6",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0102 (Shopee)",
+      "createdAt": "2026-11-23T05:15:00.000Z"
+    },
+    {
+      "id": "log-seed-1-1",
+      "branchId": "br-bdg",
+      "productId": "prd-5",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0102 (Shopee)",
+      "createdAt": "2026-11-23T05:15:00.000Z"
+    },
+    {
+      "id": "log-seed-2-0",
+      "branchId": "br-sby",
+      "productId": "prd-3",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -3,
+      "note": "Order ORD-2026-0103 (Tokopedia)",
+      "createdAt": "2026-11-24T06:15:00.000Z"
+    },
+    {
+      "id": "log-seed-3-0",
+      "branchId": "br-jkt",
+      "productId": "prd-4",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0104 (Website)",
+      "createdAt": "2026-11-26T07:15:00.000Z"
+    },
+    {
+      "id": "log-seed-3-1",
+      "branchId": "br-jkt",
+      "productId": "prd-7",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0104 (Website)",
+      "createdAt": "2026-11-26T07:15:00.000Z"
+    },
+    {
+      "id": "log-seed-4-0",
+      "branchId": "br-mdn",
+      "productId": "prd-2",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -4,
+      "note": "Order ORD-2026-0105 (Offline)",
+      "createdAt": "2026-11-27T08:15:00.000Z"
+    },
+    {
+      "id": "log-seed-4-1",
+      "branchId": "br-mdn",
+      "productId": "prd-8",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0105 (Offline)",
+      "createdAt": "2026-11-27T08:15:00.000Z"
+    },
+    {
+      "id": "log-seed-5-0",
+      "branchId": "br-jkt",
+      "productId": "prd-6",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0106 (Shopee)",
+      "createdAt": "2026-11-29T09:15:00.000Z"
+    },
+    {
+      "id": "log-seed-5-1",
+      "branchId": "br-jkt",
+      "productId": "prd-3",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0106 (Shopee)",
+      "createdAt": "2026-11-29T09:15:00.000Z"
+    },
+    {
+      "id": "log-seed-6-0",
+      "branchId": "br-bdg",
+      "productId": "prd-1",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -3,
+      "note": "Order ORD-2026-0107 (Website)",
+      "createdAt": "2026-11-30T04:15:00.000Z"
+    },
+    {
+      "id": "log-seed-6-1",
+      "branchId": "br-bdg",
+      "productId": "prd-8",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0107 (Website)",
+      "createdAt": "2026-11-30T04:15:00.000Z"
+    },
+    {
+      "id": "log-seed-7-0",
+      "branchId": "br-sby",
+      "productId": "prd-4",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0108 (Tokopedia)",
+      "createdAt": "2026-12-01T05:15:00.000Z"
+    },
+    {
+      "id": "log-seed-7-1",
+      "branchId": "br-sby",
+      "productId": "prd-5",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -3,
+      "note": "Order ORD-2026-0108 (Tokopedia)",
+      "createdAt": "2026-12-01T05:15:00.000Z"
+    },
+    {
+      "id": "log-seed-8-0",
+      "branchId": "br-jkt",
+      "productId": "prd-6",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0109 (Website)",
+      "createdAt": "2026-12-02T06:15:00.000Z"
+    },
+    {
+      "id": "log-seed-8-1",
+      "branchId": "br-jkt",
+      "productId": "prd-7",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0109 (Website)",
+      "createdAt": "2026-12-02T06:15:00.000Z"
+    },
+    {
+      "id": "log-seed-9-0",
+      "branchId": "br-bdg",
+      "productId": "prd-2",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -3,
+      "note": "Order ORD-2026-0110 (Offline)",
+      "createdAt": "2026-12-03T07:15:00.000Z"
+    },
+    {
+      "id": "log-seed-restock-1",
+      "branchId": "br-jkt",
+      "productId": "prd-2",
+      "userId": "usr-jkt",
+      "userName": "Nadia Kusuma",
+      "changeType": "IN",
+      "quantityChange": 30,
+      "note": "Restock batch produksi November",
+      "createdAt": "2026-12-01T02:15:00.000Z"
+    }
+  ]
+}

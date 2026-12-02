@@ -1,0 +1,380 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { Edit3, Plus, ShieldAlert, Trash2, X } from "lucide-react";
+import { AppShell } from "@/components/AppShell";
+import { ROLE_BADGE_CLASSES, ROLE_LABELS } from "@/lib/format";
+import type { Branch, PublicUser, Role } from "@/lib/types";
+
+interface UserRow extends PublicUser {
+  branchName: string;
+}
+
+export default function UsersPage() {
+  const [currentUser, setCurrentUser] = useState<PublicUser | null>(null);
+  const [users, setUsers] = useState<UserRow[]>([]);
+  const [branches, setBranches] = useState<Branch[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editing, setEditing] = useState<UserRow | null>(null);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<Role>("staff");
+  const [branchId, setBranchId] = useState("");
+  const [isActive, setIsActive] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  const fetchUsers = useCallback(async () => {
+    const res = await fetch("/api/users", { cache: "no-store" });
+    if (!res.ok) return null;
+    return (await res.json()) as {
+      users: UserRow[];
+      branches: Branch[];
+    };
+  }, []);
+
+  const loadUsers = useCallback(async () => {
+    setLoading(true);
+    try {
+      const json = await fetchUsers();
+      if (json) {
+        setUsers(json.users);
+        setBranches(json.branches);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [fetchUsers]);
+
+  useEffect(() => {
+    if (!currentUser || currentUser.role !== "super_admin") return;
+    let active = true;
+    fetchUsers()
+      .then((json) => {
+        if (active && json) {
+          setUsers(json.users);
+          setBranches(json.branches);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [currentUser, fetchUsers]);
+
+  function openCreate() {
+    setEditing(null);
+    setFullName("");
+    setEmail("");
+    setPassword("");
+    setRole("staff");
+    setBranchId(branches[0]?.id || "br-jkt");
+    setIsActive(true);
+    setError("");
+    setModalOpen(true);
+  }
+
+  function openEdit(u: UserRow) {
+    setEditing(u);
+    setFullName(u.fullName);
+    setEmail(u.email);
+    setPassword("");
+    setRole(u.role);
+    setBranchId(u.branchId || branches[0]?.id || "br-jkt");
+    setIsActive(u.isActive);
+    setError("");
+    setModalOpen(true);
+  }
+
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setError("");
+    try {
+      const url = editing ? `/api/users/${editing.id}` : "/api/users";
+      const method = editing ? "PATCH" : "POST";
+      const payload: Record<string, unknown> = {
+        fullName,
+        role,
+        branchId: role === "super_admin" ? null : branchId,
+        isActive,
+      };
+      if (!editing) {
+        payload.email = email;
+        payload.password = password;
+      } else if (password.trim()) {
+        payload.password = password;
+      }
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setError(data.error || "Gagal menyimpan pengguna.");
+        return;
+      }
+      setModalOpen(false);
+      await loadUsers();
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDelete(u: UserRow) {
+    if (!confirm(`Hapus akun ${u.fullName} (${u.email})?`)) return;
+    const res = await fetch(`/api/users/${u.id}`, { method: "DELETE" });
+    if (res.ok) await loadUsers();
+  }
+
+  return (
+    <AppShell
+      title="IAM & Manajemen Pengguna"
+      subtitle="Kontrol akses berbasis peran (Role-Based Access Control) sesuai arsitektur keamanan cloud"
+      onUserLoaded={(u) => setCurrentUser(u)}
+    >
+      {currentUser && currentUser.role !== "super_admin" ? (
+        <div className="rounded-2xl bg-rose-50 border border-rose-200 p-8 text-center space-y-2">
+          <ShieldAlert className="h-8 w-8 text-rose-600 mx-auto" />
+          <h2 className="text-base font-bold text-rose-900">
+            Akses Dibatasi Kebijakan IAM
+          </h2>
+          <p className="text-sm text-rose-700">
+            Hanya peran <strong>Super Admin (CEO)</strong> yang diizinkan
+            mengelola akun dan hak akses pengguna.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-6">
+          <div className="flex justify-end">
+            <button
+              onClick={openCreate}
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+              Tambah Akun IAM
+            </button>
+          </div>
+
+          <div className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <th className="px-5 py-3.5">Nama Lengkap</th>
+                    <th className="px-5 py-3.5">Email</th>
+                    <th className="px-5 py-3.5">Peran (RBAC)</th>
+                    <th className="px-5 py-3.5">Penempatan Cabang</th>
+                    <th className="px-5 py-3.5">Status</th>
+                    <th className="px-5 py-3.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-sm">
+                  {loading ? (
+                    <tr>
+                      <td
+                        colSpan={6}
+                        className="px-5 py-10 text-center text-slate-400"
+                      >
+                        Memuat pengguna...
+                      </td>
+                    </tr>
+                  ) : (
+                    users.map((u) => (
+                      <tr key={u.id} className="hover:bg-slate-50/70">
+                        <td className="px-5 py-3.5 font-semibold text-slate-900">
+                          {u.fullName}
+                        </td>
+                        <td className="px-5 py-3.5 text-xs text-slate-600">
+                          {u.email}
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <span
+                            className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md border ${ROLE_BADGE_CLASSES[u.role]}`}
+                          >
+                            {ROLE_LABELS[u.role]}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-xs text-slate-700">
+                          {u.branchName}
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <span
+                            className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
+                              u.isActive
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-slate-100 text-slate-500"
+                            }`}
+                          >
+                            {u.isActive ? "Aktif" : "Nonaktif"}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              onClick={() => openEdit(u)}
+                              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
+                            >
+                              <Edit3 className="h-4 w-4" />
+                            </button>
+                            {u.id !== currentUser?.id && (
+                              <button
+                                onClick={() => handleDelete(u)}
+                                className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+              <h3 className="text-base font-bold text-slate-900">
+                {editing ? "Edit Akun Pengguna" : "Tambah Akun IAM"}
+              </h3>
+              <button
+                onClick={() => setModalOpen(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <form onSubmit={handleSave} className="p-6 space-y-4">
+              {error && (
+                <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+                  {error}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Nama Lengkap
+                </label>
+                <input
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+
+              {!editing && (
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Email Perusahaan
+                  </label>
+                  <input
+                    required
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="nama@auracommerce.id"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  {editing
+                    ? "Password Baru (Kosongkan jika tidak diubah)"
+                    : "Password (Min. 6 karakter)"}
+                </label>
+                <input
+                  required={!editing}
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Peran (Role)
+                  </label>
+                  <select
+                    value={role}
+                    onChange={(e) => setRole(e.target.value as Role)}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+                  >
+                    <option value="super_admin">Super Admin (CEO)</option>
+                    <option value="branch_manager">Manager Cabang</option>
+                    <option value="staff">Staff Operasional</option>
+                  </select>
+                </div>
+
+                {role !== "super_admin" && (
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Cabang Tugas
+                    </label>
+                    <select
+                      value={branchId}
+                      onChange={(e) => setBranchId(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+                    >
+                      {branches.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.code} — {b.city}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+              </div>
+
+              {editing && (
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={isActive}
+                    onChange={(e) => setIsActive(e.target.checked)}
+                  />
+                  Akun Aktif
+                </label>
+              )}
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
+                >
+                  {saving ? "Menyimpan..." : "Simpan Akun"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </AppShell>
+  );
+}

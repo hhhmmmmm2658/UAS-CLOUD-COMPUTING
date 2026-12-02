@@ -1,0 +1,881 @@
+{
+  "users": [
+    {
+      "id": "usr-admin",
+      "fullName": "Raka Pratama (CEO)",
+      "email": "ceo@auracommerce.id",
+      "passwordHash": "cca2966bd8194a4965860daa5454d8da:d60fab418dfe99bbd784da995b00d7ec927dd1bca262d3259b18e207b4732c30902cdc48fa18a230a1a592d9ddfc2ee995b189d6b8acb87d47ff1cda5b70bb82",
+      "role": "super_admin",
+      "branchId": null,
+      "isActive": true,
+      "createdAt": "2026-10-19T03:15:00.000Z"
+    },
+    {
+      "id": "usr-jkt",
+      "fullName": "Nadia Kusuma",
+      "email": "jakarta@auracommerce.id",
+      "passwordHash": "9ca86b8647e15b930a2301eeb5fae8f3:e06eb0beb13bee382a71c2e33ff8e177e943134d9c40efe8a1e8396462dabfe422ce406d910e1d87f22c0f43f43b15d2cf9736eabd8aa8ae1f40d90c21dc548f",
+      "role": "branch_manager",
+      "branchId": "br-jkt",
+      "isActive": true,
+      "createdAt": "2026-10-24T03:15:00.000Z"
+    },
+    {
+      "id": "usr-bdg",
+      "fullName": "Dimas Wijaya",
+      "email": "staff@auracommerce.id",
+      "passwordHash": "a7a6bdf14278836d25b45c9fec1a2a4f:2646693e16de3b4b592b361c462e0ae6902d35899855bbf9717db0aa12f4e6bfb5f33af28ed39405319b396c738856aceced30aaacef2b15182b64b60497d1a8",
+      "role": "staff",
+      "branchId": "br-bdg",
+      "isActive": true,
+      "createdAt": "2026-10-29T03:15:00.000Z"
+    },
+    {
+      "id": "usr-sby",
+      "fullName": "Sinta Maharani",
+      "email": "surabaya@auracommerce.id",
+      "passwordHash": "3b828f655b65fbb067483b82b2936960:ec0d20913b5f8b8d972a4a61ab5bfb4fc952c55b7157a9a7950eb9c6b02c48b5708b7a1945b79660fedd38d5dccbe82b654727481300c902c76004b7e4150185",
+      "role": "branch_manager",
+      "branchId": "br-sby",
+      "isActive": true,
+      "createdAt": "2026-11-01T03:15:00.000Z"
+    }
+  ],
+  "branches": [
+    {
+      "id": "br-jkt",
+      "code": "JKT-01",
+      "name": "AuraTech Flagship Jakarta",
+      "city": "Jakarta Pusat",
+      "address": "Mangga Dua Mall Lt. 2 No. 18, Jakarta Pusat",
+      "phone": "021-6120-8899",
+      "isActive": true
+    },
+    {
+      "id": "br-bdg",
+      "code": "BDG-02",
+      "name": "AuraTech Store Bandung",
+      "city": "Bandung",
+      "address": "Bandung Electronic Center (BEC) Lt. 1 Blok B-12",
+      "phone": "022-4205-3311",
+      "isActive": true
+    },
+    {
+      "id": "br-sby",
+      "code": "SBY-03",
+      "name": "AuraTech Store Surabaya",
+      "city": "Surabaya",
+      "address": "Jl. Kusuma Bangsa No. 116, Surabaya",
+      "phone": "031-5340-7722",
+      "isActive": true
+    },
+    {
+      "id": "br-mdn",
+      "code": "MDN-04",
+      "name": "AuraTech Store Medan",
+      "city": "Medan",
+      "address": "Plaza Medan Fair Lt. 4 No. 25, Medan",
+      "phone": "061-4150-6644",
+      "isActive": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-gaming",
+      "name": "Laptop Gaming",
+      "slug": "laptop-gaming"
+    },
+    {
+      "id": "cat-ultrabook",
+      "name": "Ultrabook & Kerja",
+      "slug": "ultrabook-kerja"
+    },
+    {
+      "id": "cat-business",
+      "name": "Laptop Bisnis & Creator",
+      "slug": "laptop-bisnis-creator"
+    },
+    {
+      "id": "cat-acc",
+      "name": "Aksesoris & Periferal",
+      "slug": "aksesoris"
+    }
+  ],
+  "products": [
+    {
+      "id": "prd-1",
+      "sku": "LPT-ASUS-001",
+      "brand": "ASUS ROG",
+      "name": "ASUS ROG Zephyrus G14 OLED",
+      "specs": "Ryzen 9 8945HS • RTX 4060 8GB • 16GB RAM • 1TB SSD • 14\" 120Hz",
+      "warranty": "2 Tahun Resmi ASUS ID",
+      "categoryId": "cat-gaming",
+      "price": 26999000,
+      "imageUrl": "/api/placeholder?sku=LPT-ASUS-001&label=ROG+Zephyrus+G14&bg=1e1b4b",
+      "minStockAlert": 5,
+      "createdAt": "2026-11-03T03:15:00.000Z"
+    },
+    {
+      "id": "prd-2",
+      "sku": "LPT-APL-002",
+      "brand": "Apple",
+      "name": "Apple MacBook Air 13\" M3",
+      "specs": "Apple M3 8-Core • 16GB Unified • 512GB SSD • 13.6\" Liquid Retina",
+      "warranty": "1 Tahun Resmi Apple Indonesia",
+      "categoryId": "cat-ultrabook",
+      "price": 17499000,
+      "imageUrl": "/api/placeholder?sku=LPT-APL-002&label=MacBook+Air+M3&bg=0f172a",
+      "minStockAlert": 6,
+      "createdAt": "2026-11-05T03:15:00.000Z"
+    },
+    {
+      "id": "prd-3",
+      "sku": "LPT-LNV-003",
+      "brand": "Lenovo",
+      "name": "Lenovo ThinkPad X1 Carbon G12",
+      "specs": "Intel Core Ultra 7 • 32GB LPDDR5x • 1TB SSD • 14\" 2.8K OLED",
+      "warranty": "3 Tahun Premier Support",
+      "categoryId": "cat-business",
+      "price": 28500000,
+      "imageUrl": "/api/placeholder?sku=LPT-LNV-003&label=ThinkPad+X1+G12&bg=312e81",
+      "minStockAlert": 4,
+      "createdAt": "2026-11-08T03:15:00.000Z"
+    },
+    {
+      "id": "prd-4",
+      "sku": "LPT-ACR-004",
+      "brand": "Acer",
+      "name": "Acer Nitro V 15 Gaming",
+      "specs": "Intel Core i5-13420H • RTX 4050 6GB • 16GB DDR5 • 512GB SSD • 144Hz",
+      "warranty": "2 Tahun Resmi Acer ID",
+      "categoryId": "cat-gaming",
+      "price": 12999000,
+      "imageUrl": "/api/placeholder?sku=LPT-ACR-004&label=Acer+Nitro+V15&bg=064e3b",
+      "minStockAlert": 6,
+      "createdAt": "2026-11-11T03:15:00.000Z"
+    },
+    {
+      "id": "prd-5",
+      "sku": "LPT-HP-005",
+      "brand": "HP",
+      "name": "HP Pavilion Aero 13 Featherlight",
+      "specs": "Ryzen 7 8840U • 16GB RAM • 512GB SSD • 990g Magnesium Body",
+      "warranty": "2 Tahun Resmi HP + ADP",
+      "categoryId": "cat-ultrabook",
+      "price": 11499000,
+      "imageUrl": "/api/placeholder?sku=LPT-HP-005&label=HP+Pavilion+Aero&bg=0c4a6e",
+      "minStockAlert": 6,
+      "createdAt": "2026-11-13T03:15:00.000Z"
+    },
+    {
+      "id": "prd-6",
+      "sku": "LPT-MSI-006",
+      "brand": "MSI",
+      "name": "MSI Prestige 14 AI Evo",
+      "specs": "Intel Core Ultra 7 155H • 16GB DDR5 • 1TB SSD • Thunderbolt 4",
+      "warranty": "2 Tahun Resmi MSI ID",
+      "categoryId": "cat-business",
+      "price": 16299000,
+      "imageUrl": "/api/placeholder?sku=LPT-MSI-006&label=MSI+Prestige+14&bg=334155",
+      "minStockAlert": 5,
+      "createdAt": "2026-11-15T03:15:00.000Z"
+    },
+    {
+      "id": "prd-7",
+      "sku": "ACC-LOG-007",
+      "brand": "Logitech",
+      "name": "Logitech MX Master 3S Wireless",
+      "specs": "8000 DPI Darkfield • Quiet Click • Multi-Device USB-C",
+      "warranty": "1 Tahun Resmi Logitech",
+      "categoryId": "cat-acc",
+      "price": 1599000,
+      "imageUrl": "/api/placeholder?sku=ACC-LOG-007&label=MX+Master+3S&bg=1e293b",
+      "minStockAlert": 10,
+      "createdAt": "2026-11-18T03:15:00.000Z"
+    },
+    {
+      "id": "prd-8",
+      "sku": "ACC-KEY-008",
+      "brand": "Keychron",
+      "name": "Keychron K2 Pro Mechanical QMK",
+      "specs": "75% Wireless Bluetooth/Wired • Hot-Swap Brown • PBT Keycaps",
+      "warranty": "1 Tahun Resmi",
+      "categoryId": "cat-acc",
+      "price": 1650000,
+      "imageUrl": "/api/placeholder?sku=ACC-KEY-008&label=Keychron+K2+Pro&bg=4c1d95",
+      "minStockAlert": 8,
+      "createdAt": "2026-11-21T03:15:00.000Z"
+    }
+  ],
+  "branchStocks": [
+    {
+      "id": "stk-br-jkt-prd-1",
+      "branchId": "br-jkt",
+      "productId": "prd-1",
+      "quantity": 14,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-2",
+      "branchId": "br-jkt",
+      "productId": "prd-2",
+      "quantity": 22,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-3",
+      "branchId": "br-jkt",
+      "productId": "prd-3",
+      "quantity": 9,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-4",
+      "branchId": "br-jkt",
+      "productId": "prd-4",
+      "quantity": 4,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-5",
+      "branchId": "br-jkt",
+      "productId": "prd-5",
+      "quantity": 18,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-6",
+      "branchId": "br-jkt",
+      "productId": "prd-6",
+      "quantity": 11,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-7",
+      "branchId": "br-jkt",
+      "productId": "prd-7",
+      "quantity": 30,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-jkt-prd-8",
+      "branchId": "br-jkt",
+      "productId": "prd-8",
+      "quantity": 24,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-1",
+      "branchId": "br-bdg",
+      "productId": "prd-1",
+      "quantity": 8,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-2",
+      "branchId": "br-bdg",
+      "productId": "prd-2",
+      "quantity": 5,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-3",
+      "branchId": "br-bdg",
+      "productId": "prd-3",
+      "quantity": 6,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-4",
+      "branchId": "br-bdg",
+      "productId": "prd-4",
+      "quantity": 12,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-5",
+      "branchId": "br-bdg",
+      "productId": "prd-5",
+      "quantity": 15,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-6",
+      "branchId": "br-bdg",
+      "productId": "prd-6",
+      "quantity": 3,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-7",
+      "branchId": "br-bdg",
+      "productId": "prd-7",
+      "quantity": 19,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-bdg-prd-8",
+      "branchId": "br-bdg",
+      "productId": "prd-8",
+      "quantity": 14,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-1",
+      "branchId": "br-sby",
+      "productId": "prd-1",
+      "quantity": 4,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-2",
+      "branchId": "br-sby",
+      "productId": "prd-2",
+      "quantity": 13,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-3",
+      "branchId": "br-sby",
+      "productId": "prd-3",
+      "quantity": 7,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-4",
+      "branchId": "br-sby",
+      "productId": "prd-4",
+      "quantity": 10,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-5",
+      "branchId": "br-sby",
+      "productId": "prd-5",
+      "quantity": 9,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-6",
+      "branchId": "br-sby",
+      "productId": "prd-6",
+      "quantity": 8,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-7",
+      "branchId": "br-sby",
+      "productId": "prd-7",
+      "quantity": 8,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-sby-prd-8",
+      "branchId": "br-sby",
+      "productId": "prd-8",
+      "quantity": 16,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-1",
+      "branchId": "br-mdn",
+      "productId": "prd-1",
+      "quantity": 6,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-2",
+      "branchId": "br-mdn",
+      "productId": "prd-2",
+      "quantity": 10,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-3",
+      "branchId": "br-mdn",
+      "productId": "prd-3",
+      "quantity": 3,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-4",
+      "branchId": "br-mdn",
+      "productId": "prd-4",
+      "quantity": 9,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-5",
+      "branchId": "br-mdn",
+      "productId": "prd-5",
+      "quantity": 11,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-6",
+      "branchId": "br-mdn",
+      "productId": "prd-6",
+      "quantity": 6,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-7",
+      "branchId": "br-mdn",
+      "productId": "prd-7",
+      "quantity": 14,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    },
+    {
+      "id": "stk-br-mdn-prd-8",
+      "branchId": "br-mdn",
+      "productId": "prd-8",
+      "quantity": 10,
+      "updatedAt": "2026-12-02T03:15:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1",
+      "orderNumber": "ORD-2026-0101",
+      "branchId": "br-jkt",
+      "customerName": "Budi Santoso",
+      "channel": "Website",
+      "status": "Selesai",
+      "totalAmount": 19098000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-0-0",
+          "productId": "prd-2",
+          "productName": "Apple MacBook Air 13\" M3",
+          "sku": "LPT-APL-002",
+          "quantity": 1,
+          "unitPrice": 17499000,
+          "subtotal": 17499000
+        },
+        {
+          "id": "oi-0-1",
+          "productId": "prd-7",
+          "productName": "Logitech MX Master 3S Wireless",
+          "sku": "ACC-LOG-007",
+          "quantity": 1,
+          "unitPrice": 1599000,
+          "subtotal": 1599000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-21T04:15:00.000Z"
+    },
+    {
+      "id": "ord-2",
+      "orderNumber": "ORD-2026-0102",
+      "branchId": "br-bdg",
+      "customerName": "Clarissa Tan",
+      "channel": "Shopee",
+      "status": "Selesai",
+      "totalAmount": 12999000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-1-0",
+          "productId": "prd-4",
+          "productName": "Acer Nitro V 15 Gaming",
+          "sku": "LPT-ACR-004",
+          "quantity": 1,
+          "unitPrice": 12999000,
+          "subtotal": 12999000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-23T05:15:00.000Z"
+    },
+    {
+      "id": "ord-3",
+      "orderNumber": "ORD-2026-0103",
+      "branchId": "br-sby",
+      "customerName": "Hendrik Gunawan",
+      "channel": "Tokopedia",
+      "status": "Selesai",
+      "totalAmount": 28649000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-2-0",
+          "productId": "prd-1",
+          "productName": "ASUS ROG Zephyrus G14 OLED",
+          "sku": "LPT-ASUS-001",
+          "quantity": 1,
+          "unitPrice": 26999000,
+          "subtotal": 26999000
+        },
+        {
+          "id": "oi-2-1",
+          "productId": "prd-8",
+          "productName": "Keychron K2 Pro Mechanical QMK",
+          "sku": "ACC-KEY-008",
+          "quantity": 1,
+          "unitPrice": 1650000,
+          "subtotal": 1650000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-24T06:15:00.000Z"
+    },
+    {
+      "id": "ord-4",
+      "orderNumber": "ORD-2026-0104",
+      "branchId": "br-jkt",
+      "customerName": "PT Kreatif Digital Nusantara",
+      "channel": "Offline",
+      "status": "Selesai",
+      "totalAmount": 57000000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-3-0",
+          "productId": "prd-3",
+          "productName": "Lenovo ThinkPad X1 Carbon G12",
+          "sku": "LPT-LNV-003",
+          "quantity": 2,
+          "unitPrice": 28500000,
+          "subtotal": 57000000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-26T07:15:00.000Z"
+    },
+    {
+      "id": "ord-5",
+      "orderNumber": "ORD-2026-0105",
+      "branchId": "br-mdn",
+      "customerName": "Rizky Ramadhan",
+      "channel": "Offline",
+      "status": "Selesai",
+      "totalAmount": 11499000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-4-0",
+          "productId": "prd-5",
+          "productName": "HP Pavilion Aero 13 Featherlight",
+          "sku": "LPT-HP-005",
+          "quantity": 1,
+          "unitPrice": 11499000,
+          "subtotal": 11499000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-27T08:15:00.000Z"
+    },
+    {
+      "id": "ord-6",
+      "orderNumber": "ORD-2026-0106",
+      "branchId": "br-jkt",
+      "customerName": "Maya Lestari",
+      "channel": "Website",
+      "status": "Dikirim",
+      "totalAmount": 17898000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-5-0",
+          "productId": "prd-6",
+          "productName": "MSI Prestige 14 AI Evo",
+          "sku": "LPT-MSI-006",
+          "quantity": 1,
+          "unitPrice": 16299000,
+          "subtotal": 16299000
+        },
+        {
+          "id": "oi-5-1",
+          "productId": "prd-7",
+          "productName": "Logitech MX Master 3S Wireless",
+          "sku": "ACC-LOG-007",
+          "quantity": 1,
+          "unitPrice": 1599000,
+          "subtotal": 1599000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-29T09:15:00.000Z"
+    },
+    {
+      "id": "ord-7",
+      "orderNumber": "ORD-2026-0107",
+      "branchId": "br-bdg",
+      "customerName": "Farhan Hakim",
+      "channel": "Website",
+      "status": "Selesai",
+      "totalAmount": 17499000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-6-0",
+          "productId": "prd-2",
+          "productName": "Apple MacBook Air 13\" M3",
+          "sku": "LPT-APL-002",
+          "quantity": 1,
+          "unitPrice": 17499000,
+          "subtotal": 17499000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-11-30T04:15:00.000Z"
+    },
+    {
+      "id": "ord-8",
+      "orderNumber": "ORD-2026-0108",
+      "branchId": "br-sby",
+      "customerName": "Dewi Anggraini",
+      "channel": "Tokopedia",
+      "status": "Diproses",
+      "totalAmount": 13149000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-7-0",
+          "productId": "prd-5",
+          "productName": "HP Pavilion Aero 13 Featherlight",
+          "sku": "LPT-HP-005",
+          "quantity": 1,
+          "unitPrice": 11499000,
+          "subtotal": 11499000
+        },
+        {
+          "id": "oi-7-1",
+          "productId": "prd-8",
+          "productName": "Keychron K2 Pro Mechanical QMK",
+          "sku": "ACC-KEY-008",
+          "quantity": 1,
+          "unitPrice": 1650000,
+          "subtotal": 1650000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-12-01T05:15:00.000Z"
+    },
+    {
+      "id": "ord-9",
+      "orderNumber": "ORD-2026-0109",
+      "branchId": "br-jkt",
+      "customerName": "Kevin Saputra",
+      "channel": "Website",
+      "status": "Selesai",
+      "totalAmount": 26999000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-8-0",
+          "productId": "prd-1",
+          "productName": "ASUS ROG Zephyrus G14 OLED",
+          "sku": "LPT-ASUS-001",
+          "quantity": 1,
+          "unitPrice": 26999000,
+          "subtotal": 26999000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-12-02T06:15:00.000Z"
+    },
+    {
+      "id": "ord-10",
+      "orderNumber": "ORD-2026-0110",
+      "branchId": "br-bdg",
+      "customerName": "Amanda Putri",
+      "channel": "Offline",
+      "status": "Pending",
+      "totalAmount": 12999000,
+      "receiptImageUrl": "",
+      "items": [
+        {
+          "id": "oi-9-0",
+          "productId": "prd-4",
+          "productName": "Acer Nitro V 15 Gaming",
+          "sku": "LPT-ACR-004",
+          "quantity": 1,
+          "unitPrice": 12999000,
+          "subtotal": 12999000
+        }
+      ],
+      "createdBy": "usr-admin",
+      "createdByName": "Raka Pratama (CEO)",
+      "createdAt": "2026-12-03T07:15:00.000Z"
+    }
+  ],
+  "stockLogs": [
+    {
+      "id": "log-seed-0-0",
+      "branchId": "br-jkt",
+      "productId": "prd-2",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0101 (Website)",
+      "createdAt": "2026-11-21T04:15:00.000Z"
+    },
+    {
+      "id": "log-seed-0-1",
+      "branchId": "br-jkt",
+      "productId": "prd-7",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0101 (Website)",
+      "createdAt": "2026-11-21T04:15:00.000Z"
+    },
+    {
+      "id": "log-seed-1-0",
+      "branchId": "br-bdg",
+      "productId": "prd-4",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0102 (Shopee)",
+      "createdAt": "2026-11-23T05:15:00.000Z"
+    },
+    {
+      "id": "log-seed-2-0",
+      "branchId": "br-sby",
+      "productId": "prd-1",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0103 (Tokopedia)",
+      "createdAt": "2026-11-24T06:15:00.000Z"
+    },
+    {
+      "id": "log-seed-2-1",
+      "branchId": "br-sby",
+      "productId": "prd-8",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0103 (Tokopedia)",
+      "createdAt": "2026-11-24T06:15:00.000Z"
+    },
+    {
+      "id": "log-seed-3-0",
+      "branchId": "br-jkt",
+      "productId": "prd-3",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -2,
+      "note": "Order ORD-2026-0104 (Offline)",
+      "createdAt": "2026-11-26T07:15:00.000Z"
+    },
+    {
+      "id": "log-seed-4-0",
+      "branchId": "br-mdn",
+      "productId": "prd-5",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0105 (Offline)",
+      "createdAt": "2026-11-27T08:15:00.000Z"
+    },
+    {
+      "id": "log-seed-5-0",
+      "branchId": "br-jkt",
+      "productId": "prd-6",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0106 (Website)",
+      "createdAt": "2026-11-29T09:15:00.000Z"
+    },
+    {
+      "id": "log-seed-5-1",
+      "branchId": "br-jkt",
+      "productId": "prd-7",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0106 (Website)",
+      "createdAt": "2026-11-29T09:15:00.000Z"
+    },
+    {
+      "id": "log-seed-6-0",
+      "branchId": "br-bdg",
+      "productId": "prd-2",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0107 (Website)",
+      "createdAt": "2026-11-30T04:15:00.000Z"
+    },
+    {
+      "id": "log-seed-7-0",
+      "branchId": "br-sby",
+      "productId": "prd-5",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0108 (Tokopedia)",
+      "createdAt": "2026-12-01T05:15:00.000Z"
+    },
+    {
+      "id": "log-seed-7-1",
+      "branchId": "br-sby",
+      "productId": "prd-8",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0108 (Tokopedia)",
+      "createdAt": "2026-12-01T05:15:00.000Z"
+    },
+    {
+      "id": "log-seed-8-0",
+      "branchId": "br-jkt",
+      "productId": "prd-1",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0109 (Website)",
+      "createdAt": "2026-12-02T06:15:00.000Z"
+    },
+    {
+      "id": "log-seed-9-0",
+      "branchId": "br-bdg",
+      "productId": "prd-4",
+      "userId": "usr-admin",
+      "userName": "Raka Pratama (CEO)",
+      "changeType": "OUT",
+      "quantityChange": -1,
+      "note": "Order ORD-2026-0110 (Offline)",
+      "createdAt": "2026-12-03T07:15:00.000Z"
+    },
+    {
+      "id": "log-seed-restock-1",
+      "branchId": "br-jkt",
+      "productId": "prd-2",
+      "userId": "usr-jkt",
+      "userName": "Nadia Kusuma",
+      "changeType": "IN",
+      "quantityChange": 10,
+      "note": "Restock MacBook Air M3 dari distributor resmi",
+      "createdAt": "2026-12-01T02:15:00.000Z"
+    }
+  ]
+}
