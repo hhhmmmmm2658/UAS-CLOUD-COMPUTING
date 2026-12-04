@@ -493,14 +493,25 @@ function writeLocalDb(data: DatabaseSchema): void {
   fs.renameSync(tmpFile, DB_FILE);
 }
 
+function assertSupabaseSuccess(
+  error: { code?: string; message: string } | null,
+  operation: string,
+): void {
+  if (error) {
+    const code = error.code ? ` (${error.code})` : "";
+    throw new Error(`Supabase ${operation} failed${code}: ${error.message}`);
+  }
+}
+
 async function seedSupabaseIfNeeded(): Promise<void> {
   const sb = getSupabaseAdmin();
   if (!sb) return;
-  const { data: existing } = await sb.from("branches").select("id").limit(1);
-  if (existing && existing.length > 0) return;
+  const existingResult = await sb.from("branches").select("id").limit(1);
+  assertSupabaseSuccess(existingResult.error, "checking seed data");
+  if (existingResult.data && existingResult.data.length > 0) return;
 
   const seed = buildSeedData();
-  await sb.from("branches").insert(
+  const branchesResult = await sb.from("branches").insert(
     seed.branches.map((b) => ({
       id: b.id,
       code: b.code,
@@ -511,8 +522,12 @@ async function seedSupabaseIfNeeded(): Promise<void> {
       is_active: b.isActive,
     })),
   );
-  await sb.from("categories").insert(seed.categories);
-  await sb.from("users_profile").insert(
+  assertSupabaseSuccess(branchesResult.error, "seeding branches");
+
+  const categoriesResult = await sb.from("categories").insert(seed.categories);
+  assertSupabaseSuccess(categoriesResult.error, "seeding categories");
+
+  const usersResult = await sb.from("users_profile").insert(
     seed.users.map((u) => ({
       id: u.id,
       full_name: u.fullName,
@@ -524,7 +539,9 @@ async function seedSupabaseIfNeeded(): Promise<void> {
       created_at: u.createdAt,
     })),
   );
-  await sb.from("products").insert(
+  assertSupabaseSuccess(usersResult.error, "seeding users");
+
+  const productsResult = await sb.from("products").insert(
     seed.products.map((p) => ({
       id: p.id,
       sku: p.sku,
@@ -539,7 +556,9 @@ async function seedSupabaseIfNeeded(): Promise<void> {
       created_at: p.createdAt,
     })),
   );
-  await sb.from("branch_stocks").insert(
+  assertSupabaseSuccess(productsResult.error, "seeding products");
+
+  const stocksResult = await sb.from("branch_stocks").insert(
     seed.branchStocks.map((s) => ({
       id: s.id,
       branch_id: s.branchId,
@@ -548,7 +567,9 @@ async function seedSupabaseIfNeeded(): Promise<void> {
       updated_at: s.updatedAt,
     })),
   );
-  await sb.from("orders").insert(
+  assertSupabaseSuccess(stocksResult.error, "seeding branch stocks");
+
+  const ordersResult = await sb.from("orders").insert(
     seed.orders.map((o) => ({
       id: o.id,
       order_number: o.orderNumber,
@@ -563,6 +584,8 @@ async function seedSupabaseIfNeeded(): Promise<void> {
       created_at: o.createdAt,
     })),
   );
+  assertSupabaseSuccess(ordersResult.error, "seeding orders");
+
   const allItems = seed.orders.flatMap((o) =>
     o.items.map((i) => ({
       id: i.id,
@@ -576,9 +599,10 @@ async function seedSupabaseIfNeeded(): Promise<void> {
     })),
   );
   if (allItems.length > 0) {
-    await sb.from("order_items").insert(allItems);
+    const itemsResult = await sb.from("order_items").insert(allItems);
+    assertSupabaseSuccess(itemsResult.error, "seeding order items");
   }
-  await sb.from("stock_logs").insert(
+  const logsResult = await sb.from("stock_logs").insert(
     seed.stockLogs.map((l) => ({
       id: l.id,
       branch_id: l.branchId,
@@ -591,6 +615,7 @@ async function seedSupabaseIfNeeded(): Promise<void> {
       created_at: l.createdAt,
     })),
   );
+  assertSupabaseSuccess(logsResult.error, "seeding stock logs");
 }
 
 /** Load complete database snapshot from Supabase (if configured) or local JSON. */
@@ -620,6 +645,15 @@ export async function loadDb(): Promise<DatabaseSchema> {
     sb.from("order_items").select("*"),
     sb.from("stock_logs").select("*"),
   ]);
+
+  assertSupabaseSuccess(branchesRes.error, "loading branches");
+  assertSupabaseSuccess(categoriesRes.error, "loading categories");
+  assertSupabaseSuccess(usersRes.error, "loading users");
+  assertSupabaseSuccess(productsRes.error, "loading products");
+  assertSupabaseSuccess(stocksRes.error, "loading branch stocks");
+  assertSupabaseSuccess(ordersRes.error, "loading orders");
+  assertSupabaseSuccess(itemsRes.error, "loading order items");
+  assertSupabaseSuccess(logsRes.error, "loading stock logs");
 
   const itemsByOrder = new Map<string, OrderItem[]>();
   for (const row of itemsRes.data || []) {
@@ -732,7 +766,7 @@ export async function saveDb(
 
   const sb = getSupabaseAdmin()!;
   if (ops?.upsertBranches?.length) {
-    await sb.from("branches").upsert(
+    const result = await sb.from("branches").upsert(
       ops.upsertBranches.map((b) => ({
         id: b.id,
         code: b.code,
@@ -743,12 +777,17 @@ export async function saveDb(
         is_active: b.isActive,
       })),
     );
+    assertSupabaseSuccess(result.error, "saving branches");
   }
   if (ops?.deleteBranchId) {
-    await sb.from("branches").delete().eq("id", ops.deleteBranchId);
+    const result = await sb
+      .from("branches")
+      .delete()
+      .eq("id", ops.deleteBranchId);
+    assertSupabaseSuccess(result.error, "deleting branch");
   }
   if (ops?.upsertProducts?.length) {
-    await sb.from("products").upsert(
+    const result = await sb.from("products").upsert(
       ops.upsertProducts.map((p) => ({
         id: p.id,
         sku: p.sku,
@@ -763,12 +802,17 @@ export async function saveDb(
         created_at: p.createdAt,
       })),
     );
+    assertSupabaseSuccess(result.error, "saving products");
   }
   if (ops?.deleteProductId) {
-    await sb.from("products").delete().eq("id", ops.deleteProductId);
+    const result = await sb
+      .from("products")
+      .delete()
+      .eq("id", ops.deleteProductId);
+    assertSupabaseSuccess(result.error, "deleting product");
   }
   if (ops?.upsertStocks?.length) {
-    await sb.from("branch_stocks").upsert(
+    const result = await sb.from("branch_stocks").upsert(
       ops.upsertStocks.map((s) => ({
         id: s.id,
         branch_id: s.branchId,
@@ -777,9 +821,10 @@ export async function saveDb(
         updated_at: s.updatedAt,
       })),
     );
+    assertSupabaseSuccess(result.error, "saving branch stocks");
   }
   if (ops?.insertLogs?.length) {
-    await sb.from("stock_logs").insert(
+    const result = await sb.from("stock_logs").insert(
       ops.insertLogs.map((l) => ({
         id: l.id,
         branch_id: l.branchId,
@@ -792,9 +837,10 @@ export async function saveDb(
         created_at: l.createdAt,
       })),
     );
+    assertSupabaseSuccess(result.error, "saving stock logs");
   }
   if (ops?.upsertOrders?.length) {
-    await sb.from("orders").upsert(
+    const result = await sb.from("orders").upsert(
       ops.upsertOrders.map((o) => ({
         id: o.id,
         order_number: o.orderNumber,
@@ -809,6 +855,7 @@ export async function saveDb(
         created_at: o.createdAt,
       })),
     );
+    assertSupabaseSuccess(result.error, "saving orders");
     const items = ops.upsertOrders.flatMap((o) =>
       o.items.map((i) => ({
         id: i.id,
@@ -822,14 +869,16 @@ export async function saveDb(
       })),
     );
     if (items.length > 0) {
-      await sb.from("order_items").upsert(items);
+      const itemsResult = await sb.from("order_items").upsert(items);
+      assertSupabaseSuccess(itemsResult.error, "saving order items");
     }
   }
   if (ops?.deleteOrderId) {
-    await sb.from("orders").delete().eq("id", ops.deleteOrderId);
+    const result = await sb.from("orders").delete().eq("id", ops.deleteOrderId);
+    assertSupabaseSuccess(result.error, "deleting order");
   }
   if (ops?.upsertUsers?.length) {
-    await sb.from("users_profile").upsert(
+    const result = await sb.from("users_profile").upsert(
       ops.upsertUsers.map((u) => ({
         id: u.id,
         full_name: u.fullName,
@@ -841,9 +890,14 @@ export async function saveDb(
         created_at: u.createdAt,
       })),
     );
+    assertSupabaseSuccess(result.error, "saving users");
   }
   if (ops?.deleteUserId) {
-    await sb.from("users_profile").delete().eq("id", ops.deleteUserId);
+    const result = await sb
+      .from("users_profile")
+      .delete()
+      .eq("id", ops.deleteUserId);
+    assertSupabaseSuccess(result.error, "deleting user");
   }
 }
 

@@ -36,6 +36,7 @@ export default function ShopPage() {
   const [categoryId, setCategoryId] = useState("all");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -54,7 +55,12 @@ export default function ShopPage() {
     const res = await fetch(`/api/shop?${params.toString()}`, {
       cache: "no-store",
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const data = (await res.json().catch(() => null)) as
+        | { error?: string }
+        | null;
+      throw new Error(data?.error || "Gagal memuat katalog toko.");
+    }
     return (await res.json()) as {
       products: ShopProduct[];
       categories: Category[];
@@ -68,9 +74,17 @@ export default function ShopPage() {
     fetchShop()
       .then((json) => {
         if (active && json) {
+          setLoadError("");
           setProducts(json.products);
           setCategories(json.categories);
           setBranches(json.branches);
+        }
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setLoadError(
+            err instanceof Error ? err.message : "Gagal memuat katalog toko.",
+          );
         }
       })
       .finally(() => {
@@ -148,7 +162,11 @@ export default function ShopPage() {
       setCustomerName("");
       setPhone("");
       const refreshed = await fetchShop();
-      if (refreshed) setProducts(refreshed.products);
+      setProducts(refreshed.products);
+    } catch (err) {
+      setCheckoutError(
+        err instanceof Error ? err.message : "Gagal memproses pesanan Anda.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -290,6 +308,10 @@ export default function ShopPage() {
         {loading ? (
           <div className="rounded-2xl bg-white border border-slate-200 p-12 text-center text-slate-400">
             Memuat katalog laptop...
+          </div>
+        ) : loadError ? (
+          <div className="rounded-2xl bg-rose-50 border border-rose-200 p-6 text-center text-sm text-rose-700">
+            Gagal memuat katalog: {loadError}
           </div>
         ) : products.length === 0 ? (
           <div className="rounded-2xl bg-white border border-slate-200 p-12 text-center text-slate-400">
