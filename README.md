@@ -5,7 +5,7 @@ Prototipe **Toko Penjualan Laptop Multi-Cabang & Centralized Cloud Operations Co
 ## Fitur Utama
 - **Etalase Toko Laptop Publik (`/shop`):** Katalog laptop (Gaming, Ultrabook, Bisnis, Periferal) dengan filter cabang pengiriman (Jakarta, Bandung, Surabaya, Medan), stok real-time per cabang, keranjang belanja, dan checkout langsung yang memotong stok di Cloud DB.
 - **Portal Login Terpisah:** Admin/staf di `/login/admin`, pelanggan di `/login/user`; halaman `/login` menyediakan pilihan portal.
-- **IAM & RBAC (`/users`):** Daftar admin/staf dan daftar pelanggan terpisah. Pelanggan dapat mendaftar sendiri, login, dan melihat pesanan mereka di `/account`.
+- **IAM & RBAC (`/users`):** Daftar admin/staf dan daftar pelanggan terpisah. Pelanggan dapat mendaftar dan login, lalu diarahkan ke etalase untuk berbelanja.
 - **Dashboard Analitik Real-Time (`/dashboard`):** KPI omzet valid, grafik tren penjualan 14 hari, perbandingan omzet 4 cabang, kanal omnichannel, dan alert stok kritis.
 - **CRUD Katalog Laptop + Cloud Object Storage (`/products`):** Manajemen SKU, brand, spesifikasi, garansi, dan upload foto unit.
 - **Stok & Mutasi Cabang + Audit Log (`/inventory`):** Mutasi `IN`, `OUT`, `ADJUST` per cabang beserta riwayat audit otomatis.

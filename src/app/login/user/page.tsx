@@ -37,7 +37,7 @@ export default function CustomerLoginPage() {
         setError(data.error || "Tidak dapat memproses akun.");
         return;
       }
-      router.replace("/account");
+      router.replace("/shop");
     } catch {
       setError("Koneksi gagal. Pastikan server berjalan.");
     } finally {

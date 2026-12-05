@@ -72,7 +72,7 @@ export function AppShell({
         };
         if (!active) return;
         if (data.user.role === "customer") {
-          router.replace("/account");
+          router.replace("/shop");
           return;
         }
         setUser(data.user);
