@@ -48,6 +48,10 @@ export async function GET(req: NextRequest) {
         ...p,
         categoryName: catMap.get(p.categoryId) || "Lainnya",
         totalStock,
+        branchStocks: stocks.map((stock) => ({
+          branchId: stock.branchId,
+          quantity: stock.quantity,
+        })),
       };
     })
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -55,6 +59,9 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     products,
     categories: db.categories,
+    branches: db.branches.filter(
+      (branch) => branch.isActive && (!branchScope || branch.id === branchScope),
+    ),
   });
 }
 

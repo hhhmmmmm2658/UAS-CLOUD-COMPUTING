@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jsonError, requireApiAuth } from "@/lib/api-helpers";
-import { loadDb, saveDb } from "@/lib/db";
+import { applyStockMutation, loadDb, saveDb } from "@/lib/db";
 
 export async function PATCH(
   req: NextRequest,
@@ -21,6 +21,8 @@ export async function PATCH(
       price?: number;
       imageUrl?: string;
       minStockAlert?: number;
+      stockBranchId?: string;
+      stockQuantity?: number;
     };
 
     const db = await loadDb();
@@ -73,7 +75,53 @@ export async function PATCH(
       product.imageUrl = body.imageUrl.trim();
     }
 
-    await saveDb(db, { upsertProducts: [product] });
+    const hasStockBranch = body.stockBranchId !== undefined;
+    const hasStockQuantity = body.stockQuantity !== undefined;
+    if (hasStockBranch !== hasStockQuantity) {
+      return jsonError("Cabang dan jumlah stok harus diisi bersama.", 400);
+    }
+
+    let updatedStock:
+      | ReturnType<typeof applyStockMutation>["stock"]
+      | undefined;
+    let stockLog: ReturnType<typeof applyStockMutation>["log"] | undefined;
+    if (hasStockBranch && hasStockQuantity) {
+      const branchId = body.stockBranchId!;
+      const quantity = Number(body.stockQuantity);
+      if (!db.branches.some((branch) => branch.id === branchId)) {
+        return jsonError("Cabang stok tidak ditemukan.", 404);
+      }
+      if (
+        auth.user.role === "branch_manager" &&
+        branchId !== auth.user.branchId
+      ) {
+        return jsonError(
+          "Manager hanya dapat mengubah stok cabangnya sendiri.",
+          403,
+        );
+      }
+      if (!Number.isInteger(quantity) || quantity < 0) {
+        return jsonError("Jumlah stok harus bilangan bulat minimal 0.", 400);
+      }
+
+      const mutation = applyStockMutation(db, {
+        branchId,
+        productId: product.id,
+        userId: auth.user.id,
+        userName: auth.user.fullName,
+        changeType: "ADJUST",
+        quantity,
+        note: `Perubahan stok dari edit produk ${product.sku}`,
+      });
+      updatedStock = mutation.stock;
+      stockLog = mutation.log;
+    }
+
+    await saveDb(db, {
+      upsertProducts: [product],
+      upsertStocks: updatedStock ? [updatedStock] : [],
+      insertLogs: stockLog ? [stockLog] : [],
+    });
     return NextResponse.json({ product });
   } catch {
     return jsonError("Gagal memperbarui produk.", 400);

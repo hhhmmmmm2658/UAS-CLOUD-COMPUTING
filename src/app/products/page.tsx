@@ -11,17 +11,19 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { formatIdr } from "@/lib/format";
-import type { Category, Product, PublicUser } from "@/lib/types";
+import type { Branch, Category, Product, PublicUser } from "@/lib/types";
 
 interface ProductRow extends Product {
   categoryName: string;
   totalStock: number;
+  branchStocks: Array<{ branchId: string; quantity: number }>;
 }
 
 export default function ProductsPage() {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [branches, setBranches] = useState<Branch[]>([]);
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState("all");
   const [loading, setLoading] = useState(true);
@@ -36,6 +38,8 @@ export default function ProductsPage() {
   const [formCategoryId, setFormCategoryId] = useState("");
   const [price, setPrice] = useState("");
   const [minStockAlert, setMinStockAlert] = useState("5");
+  const [stockBranchId, setStockBranchId] = useState("");
+  const [stockQuantity, setStockQuantity] = useState("0");
   const [imageUrl, setImageUrl] = useState("");
   const [uploading, setUploading] = useState(false);
   const [uploadBucketInfo, setUploadBucketInfo] = useState("");
@@ -57,6 +61,7 @@ export default function ProductsPage() {
     return (await res.json()) as {
       products: ProductRow[];
       categories: Category[];
+      branches: Branch[];
     };
   }, [search, categoryId]);
 
@@ -67,6 +72,7 @@ export default function ProductsPage() {
       if (json) {
         setProducts(json.products);
         setCategories(json.categories);
+        setBranches(json.branches);
       }
     } finally {
       setLoading(false);
@@ -81,6 +87,7 @@ export default function ProductsPage() {
         if (active && json) {
           setProducts(json.products);
           setCategories(json.categories);
+          setBranches(json.branches);
         }
       })
       .finally(() => {
@@ -102,6 +109,8 @@ export default function ProductsPage() {
     setPrice("");
     setMinStockAlert("5");
     setImageUrl("");
+    setStockBranchId(user?.branchId || branches[0]?.id || "");
+    setStockQuantity("0");
     setUploadBucketInfo("");
     setError("");
     setModalOpen(true);
@@ -118,6 +127,14 @@ export default function ProductsPage() {
     setPrice(String(p.price));
     setMinStockAlert(String(p.minStockAlert));
     setImageUrl(p.imageUrl);
+    const defaultBranchId = user?.branchId || branches[0]?.id || "";
+    setStockBranchId(defaultBranchId);
+    setStockQuantity(
+      String(
+        p.branchStocks.find((stock) => stock.branchId === defaultBranchId)
+          ?.quantity ?? 0,
+      ),
+    );
     setUploadBucketInfo("");
     setError("");
     setModalOpen(true);
@@ -155,7 +172,7 @@ export default function ProductsPage() {
     setSaving(true);
     setError("");
     try {
-      const payload = {
+      const payload: Record<string, string | number> = {
         sku,
         brand,
         name,
@@ -166,6 +183,17 @@ export default function ProductsPage() {
         minStockAlert: Number(minStockAlert),
         imageUrl,
       };
+      if (
+        editing &&
+        stockBranchId &&
+        Number(stockQuantity) !==
+          (editing.branchStocks.find(
+            (stock) => stock.branchId === stockBranchId,
+          )?.quantity ?? 0)
+      ) {
+        payload.stockBranchId = stockBranchId;
+        payload.stockQuantity = Number(stockQuantity);
+      }
       const url = editing ? `/api/products/${editing.id}` : "/api/products";
       const method = editing ? "PATCH" : "POST";
       const res = await fetch(url, {
@@ -479,6 +507,65 @@ export default function ProductsPage() {
                   />
                 </div>
               </div>
+
+              {editing && (
+                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-800">
+                      Stok Unit per Cabang
+                    </h4>
+                    <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+                      Atur jumlah akhir stok. Perubahan akan tercatat di audit
+                      mutasi stok.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-slate-700">
+                        Cabang
+                      </label>
+                      <select
+                        required
+                        value={stockBranchId}
+                        onChange={(event) => {
+                          const nextBranchId = event.target.value;
+                          setStockBranchId(nextBranchId);
+                          setStockQuantity(
+                            String(
+                              editing.branchStocks.find(
+                                (stock) => stock.branchId === nextBranchId,
+                              )?.quantity ?? 0,
+                            ),
+                          );
+                        }}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                      >
+                        {branches.map((branch) => (
+                          <option key={branch.id} value={branch.id}>
+                            {branch.code} — {branch.city}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-slate-700">
+                        Jumlah stok akhir (unit)
+                      </label>
+                      <input
+                        required
+                        type="number"
+                        min={0}
+                        step={1}
+                        value={stockQuantity}
+                        onChange={(event) =>
+                          setStockQuantity(event.target.value)
+                        }
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
