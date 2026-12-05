@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Cpu,
   Laptop,
+  LogOut,
   MapPin,
   Minus,
   Plus,
@@ -37,6 +38,10 @@ export default function ShopPage() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [customerSession, setCustomerSession] = useState<boolean | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(
+    null,
+  );
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -44,6 +49,7 @@ export default function ShopPage() {
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [authError, setAuthError] = useState("");
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
 
   const fetchShop = useCallback(async () => {
@@ -95,8 +101,47 @@ export default function ShopPage() {
     };
   }, [fetchShop]);
 
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then(async (res) => {
+        if (res.status === 401) {
+          if (active) setCustomerSession(false);
+          return;
+        }
+        if (!res.ok) {
+          throw new Error("Gagal memeriksa sesi pelanggan.");
+        }
+        const data = (await res.json()) as { user: { role: string } };
+        if (active) setCustomerSession(data.user.role === "customer");
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setCustomerSession(false);
+          setAuthError(
+            error instanceof Error
+              ? error.message
+              : "Gagal memeriksa sesi pelanggan.",
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setSelectedProduct(null);
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [selectedProduct]);
+
   function addToCart(product: ShopProduct) {
     if (product.availableStock <= 0) return;
+    setSelectedProduct(null);
     setConfirmedOrder(null);
     setCheckoutError("");
     setCart((prev) => {
@@ -110,6 +155,21 @@ export default function ShopPage() {
       return [...prev, { product, quantity: 1 }];
     });
     setCartOpen(true);
+  }
+
+  async function handleCustomerLogout() {
+    setAuthError("");
+    try {
+      const res = await fetch("/api/auth/logout", { method: "POST" });
+      if (!res.ok) {
+        throw new Error("Gagal keluar dari akun pelanggan.");
+      }
+      setCustomerSession(false);
+    } catch (error) {
+      setAuthError(
+        error instanceof Error ? error.message : "Gagal keluar dari akun.",
+      );
+    }
   }
 
   function updateCartQty(productId: string, delta: number) {
@@ -199,18 +259,36 @@ export default function ShopPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <Link
-              href="/login/admin"
-              className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors"
-            >
-              Login Admin
-            </Link>
-            <Link
-              href="/login/user"
-              className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
-            >
-              Login User
-            </Link>
+            {customerSession ? (
+              <button
+                type="button"
+                onClick={handleCustomerLogout}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Keluar
+              </button>
+            ) : customerSession === false ? (
+              <>
+                <Link
+                  href="/login/admin"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+                >
+                  Login Admin
+                </Link>
+                <Link
+                  href="/login/user"
+                  className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+                >
+                  Login User
+                </Link>
+              </>
+            ) : null}
+            {authError && (
+              <span role="alert" className="text-xs text-rose-600">
+                {authError}
+              </span>
+            )}
             <button
               onClick={() => setCartOpen(true)}
               className="relative inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
@@ -332,16 +410,26 @@ export default function ShopPage() {
               return (
                 <div
                   key={p.id}
-                  className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between hover:border-indigo-300 transition-colors"
+                  className="group rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between hover:border-indigo-300 transition-colors"
                 >
                   <div>
                     <div className="relative bg-slate-950 aspect-[14/10] overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={p.imageUrl}
-                        alt={p.name}
-                        className="w-full h-full object-cover"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(p)}
+                        aria-label={`Lihat spesifikasi ${p.name}`}
+                        className="absolute inset-0 h-full w-full cursor-zoom-in"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={p.imageUrl}
+                          alt={p.name}
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-slate-950/80 px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
+                          Klik untuk lihat spesifikasi
+                        </span>
+                      </button>
                       <span className="absolute top-3 left-3 rounded-lg bg-slate-900/80 backdrop-blur-xs text-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">
                         {p.brand}
                       </span>
@@ -405,6 +493,89 @@ export default function ShopPage() {
         )}
       </main>
 
+      {selectedProduct && (
+        <div className="fixed inset-0 z-40 flex items-center justify-center p-4">
+          <button
+            type="button"
+            aria-label="Tutup detail produk"
+            onClick={() => setSelectedProduct(null)}
+            className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs"
+          />
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-detail-title"
+            className="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+          >
+            <button
+              type="button"
+              autoFocus
+              aria-label="Tutup detail produk"
+              onClick={() => setSelectedProduct(null)}
+              className="absolute right-3 top-3 z-10 rounded-lg bg-white/90 p-2 text-slate-600 shadow hover:bg-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div className="grid md:grid-cols-2">
+              <div className="relative min-h-64 bg-slate-950">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={selectedProduct.imageUrl}
+                  alt={selectedProduct.name}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+              <div className="space-y-4 p-6 sm:p-8">
+                <span className="inline-flex rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                  {selectedProduct.categoryName}
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {selectedProduct.brand} · {selectedProduct.sku}
+                  </p>
+                  <h2
+                    id="product-detail-title"
+                    className="mt-1 text-xl font-bold text-slate-900"
+                  >
+                    {selectedProduct.name}
+                  </h2>
+                </div>
+                <div className="rounded-xl bg-slate-50 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Spesifikasi
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-700">
+                    {selectedProduct.specs || "Spesifikasi belum tersedia."}
+                  </p>
+                </div>
+                <p className="flex items-center gap-2 text-sm text-emerald-700">
+                  <ShieldCheck className="h-4 w-4 shrink-0" />
+                  {selectedProduct.warranty}
+                </p>
+                <p className="text-sm text-slate-600">
+                  Stok {activeBranch?.code}:{" "}
+                  <strong>{selectedProduct.availableStock} unit</strong>
+                </p>
+                <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                  <p className="text-lg font-bold text-slate-900">
+                    {formatIdr(selectedProduct.price)}
+                  </p>
+                  <button
+                    type="button"
+                    disabled={selectedProduct.availableStock <= 0}
+                    onClick={() => addToCart(selectedProduct)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Plus className="h-4 w-4" />
+                    Masukkan ke keranjang
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
+
       {/* Slide-over Cart & Checkout Drawer */}
       {cartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-xs">
@@ -445,15 +616,7 @@ export default function ShopPage() {
                     <strong>{formatIdr(confirmedOrder.totalAmount)}</strong>
                   </p>
                   <p className="text-xs text-slate-600">
-                    Stok cabang telah otomatis terpotong di Cloud Database. Anda
-                    dapat melihat order ini langsung di{" "}
-                    <Link
-                      href="/orders"
-                      className="font-semibold text-indigo-600 underline"
-                    >
-                      Dashboard Admin → Transaksi
-                    </Link>
-                    .
+                    Pesanan tersimpan dan stok cabang telah otomatis diperbarui.
                   </p>
                 </div>
               ) : cart.length === 0 ? (
