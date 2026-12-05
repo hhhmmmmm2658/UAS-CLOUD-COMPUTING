@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { jsonError, requireApiAuth } from "@/lib/api-helpers";
+import { ADMIN_ROLES, jsonError, requireApiAuth } from "@/lib/api-helpers";
 import { loadDb, resolveAllowedBranchId } from "@/lib/db";
 import { createTransactionalOrder } from "@/lib/order-service";
 import type { OrderChannel } from "@/lib/types";
@@ -7,7 +7,7 @@ import type { OrderChannel } from "@/lib/types";
 const CHANNELS: OrderChannel[] = ["Website", "Shopee", "Tokopedia", "Offline"];
 
 export async function GET(req: NextRequest) {
-  const auth = await requireApiAuth();
+  const auth = await requireApiAuth(ADMIN_ROLES);
   if (auth instanceof NextResponse) return auth;
 
   const { searchParams } = new URL(req.url);
@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const auth = await requireApiAuth();
+  const auth = await requireApiAuth(ADMIN_ROLES);
   if (auth instanceof NextResponse) return auth;
 
   try {

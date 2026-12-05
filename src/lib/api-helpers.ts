@@ -3,6 +3,12 @@ import { getSessionPayload, toPublicUser } from "./auth";
 import { loadDb } from "./db";
 import type { PublicUser, Role } from "./types";
 
+export const ADMIN_ROLES: Role[] = [
+  "super_admin",
+  "branch_manager",
+  "staff",
+];
+
 export interface AuthContext {
   user: PublicUser;
 }

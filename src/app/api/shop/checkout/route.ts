@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getSessionPayload } from "@/lib/auth";
 import { jsonError } from "@/lib/api-helpers";
 import { loadDb } from "@/lib/db";
 import { createTransactionalOrder } from "@/lib/order-service";
@@ -26,14 +27,28 @@ export async function POST(req: NextRequest) {
     }
 
     const displayName = phone ? `${customerName} (${phone})` : customerName;
-    const db = await loadDb();
+    const [db, session] = await Promise.all([loadDb(), getSessionPayload()]);
+    const customer = session?.role === "customer"
+      ? db.users.find(
+          (user) =>
+            user.id === session.userId &&
+            user.role === "customer" &&
+            user.isActive,
+        )
+      : undefined;
+    if (session?.role === "customer" && !customer) {
+      return jsonError("Akun pelanggan tidak ditemukan atau nonaktif.", 401);
+    }
+
     const order = await createTransactionalOrder(db, {
       branchId,
-      customerName: displayName,
+      customerName: customer
+        ? `${customer.fullName}${phone ? ` (${phone})` : ""}`
+        : displayName,
       channel: "Website",
       items,
-      createdBy: "public-web",
-      createdByName: "Storefront Web Checkout",
+      createdBy: customer?.id || "public-web",
+      createdByName: customer?.fullName || "Storefront Web Checkout",
     });
 
     return NextResponse.json({ order }, { status: 201 });

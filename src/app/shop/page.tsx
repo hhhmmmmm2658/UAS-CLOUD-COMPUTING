@@ -200,10 +200,16 @@ export default function ShopPage() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/dashboard"
+              href="/login/admin"
               className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors"
             >
-              Portal Admin / Cloud Ops
+              Login Admin
+            </Link>
+            <Link
+              href="/login/user"
+              className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+            >
+              Login User
             </Link>
             <button
               onClick={() => setCartOpen(true)}

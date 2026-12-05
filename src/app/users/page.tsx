@@ -13,6 +13,9 @@ interface UserRow extends PublicUser {
 export default function UsersPage() {
   const [currentUser, setCurrentUser] = useState<PublicUser | null>(null);
   const [users, setUsers] = useState<UserRow[]>([]);
+  const [userList, setUserList] = useState<"employees" | "customers">(
+    "employees",
+  );
   const [branches, setBranches] = useState<Branch[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -134,6 +137,12 @@ export default function UsersPage() {
     if (res.ok) await loadUsers();
   }
 
+  const visibleUsers = users.filter((user) =>
+    userList === "customers"
+      ? user.role === "customer"
+      : user.role !== "customer",
+  );
+
   return (
     <AppShell
       title="IAM & Manajemen Pengguna"
@@ -153,14 +162,44 @@ export default function UsersPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="flex justify-end">
-            <button
-              onClick={openCreate}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-              Tambah Akun IAM
-            </button>
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="inline-flex w-fit rounded-xl border border-slate-200 bg-white p-1">
+              <button
+                type="button"
+                onClick={() => setUserList("employees")}
+                className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+                  userList === "employees"
+                    ? "bg-indigo-600 text-white"
+                    : "text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                Admin &amp; Staf ({users.filter((user) => user.role !== "customer").length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setUserList("customers")}
+                className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+                  userList === "customers"
+                    ? "bg-emerald-600 text-white"
+                    : "text-slate-600 hover:bg-slate-50"
+                }`}
+              >
+                User / Pelanggan ({users.filter((user) => user.role === "customer").length})
+              </button>
+            </div>
+            {userList === "employees" ? (
+              <button
+                onClick={openCreate}
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              >
+                <Plus className="h-4 w-4" />
+                Tambah Akun Admin/Staf
+              </button>
+            ) : (
+              <p className="text-xs text-slate-500">
+                Akun pelanggan dibuat dari portal <strong>/login/user</strong>.
+              </p>
+            )}
           </div>
 
           <div className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
@@ -187,7 +226,18 @@ export default function UsersPage() {
                       </td>
                     </tr>
                   ) : (
-                    users.map((u) => (
+                    visibleUsers.length === 0 ? (
+                      <tr>
+                        <td
+                          colSpan={6}
+                          className="px-5 py-10 text-center text-slate-400"
+                        >
+                          {userList === "customers"
+                            ? "Belum ada akun pelanggan terdaftar."
+                            : "Belum ada akun admin atau staf."}
+                        </td>
+                      </tr>
+                    ) : visibleUsers.map((u) => (
                       <tr key={u.id} className="hover:bg-slate-50/70">
                         <td className="px-5 py-3.5 font-semibold text-slate-900">
                           {u.fullName}
@@ -217,22 +267,28 @@ export default function UsersPage() {
                           </span>
                         </td>
                         <td className="px-5 py-3.5 text-right">
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              onClick={() => openEdit(u)}
-                              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
-                            >
-                              <Edit3 className="h-4 w-4" />
-                            </button>
-                            {u.id !== currentUser?.id && (
+                          {u.role === "customer" ? (
+                            <span className="text-xs text-slate-400">
+                              Akun pelanggan
+                            </span>
+                          ) : (
+                            <div className="inline-flex items-center gap-1.5">
                               <button
-                                onClick={() => handleDelete(u)}
-                                className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                                onClick={() => openEdit(u)}
+                                className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
                               >
-                                <Trash2 className="h-4 w-4" />
+                                <Edit3 className="h-4 w-4" />
                               </button>
-                            )}
-                          </div>
+                              {u.id !== currentUser?.id && (
+                                <button
+                                  onClick={() => handleDelete(u)}
+                                  className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </button>
+                              )}
+                            </div>
+                          )}
                         </td>
                       </tr>
                     ))

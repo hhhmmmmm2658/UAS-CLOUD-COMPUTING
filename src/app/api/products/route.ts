@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { jsonError, requireApiAuth } from "@/lib/api-helpers";
+import { ADMIN_ROLES, jsonError, requireApiAuth } from "@/lib/api-helpers";
 import {
   loadDb,
   makeId,
@@ -8,7 +8,7 @@ import {
 } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
-  const auth = await requireApiAuth();
+  const auth = await requireApiAuth(ADMIN_ROLES);
   if (auth instanceof NextResponse) return auth;
 
   const { searchParams } = new URL(req.url);

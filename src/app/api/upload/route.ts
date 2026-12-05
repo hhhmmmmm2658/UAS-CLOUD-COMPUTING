@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
-import { jsonError, requireApiAuth } from "@/lib/api-helpers";
+import { ADMIN_ROLES, jsonError, requireApiAuth } from "@/lib/api-helpers";
 import {
   getStorageBucketName,
   getSupabaseAdmin,
@@ -20,7 +20,7 @@ const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 /** Upload assets to Supabase Storage (when configured) or local public/uploads. */
 export async function POST(req: NextRequest) {
-  const auth = await requireApiAuth();
+  const auth = await requireApiAuth(ADMIN_ROLES);
   if (auth instanceof NextResponse) return auth;
 
   try {

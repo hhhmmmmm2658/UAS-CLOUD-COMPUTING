@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { jsonError, requireApiAuth } from "@/lib/api-helpers";
+import { ADMIN_ROLES, jsonError, requireApiAuth } from "@/lib/api-helpers";
 import { applyStockMutation, loadDb, saveDb } from "@/lib/db";
 import type { BranchStock, OrderStatus, StockLog } from "@/lib/types";
 
@@ -15,7 +15,7 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
-  const auth = await requireApiAuth();
+  const auth = await requireApiAuth(ADMIN_ROLES);
   if (auth instanceof NextResponse) return auth;
 
   const { id } = await context.params;

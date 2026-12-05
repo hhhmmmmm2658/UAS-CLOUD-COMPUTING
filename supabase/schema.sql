@@ -6,8 +6,10 @@
 create extension if not exists "pgcrypto";
 
 do $$ begin
-  create type user_role as enum ('super_admin', 'branch_manager', 'staff');
+  create type user_role as enum ('super_admin', 'branch_manager', 'staff', 'customer');
 exception when duplicate_object then null; end $$;
+
+alter type user_role add value if not exists 'customer';
 
 do $$ begin
   create type order_channel as enum ('Website', 'Shopee', 'Tokopedia', 'Offline');

@@ -1,4 +1,4 @@
-export type Role = "super_admin" | "branch_manager" | "staff";
+export type Role = "super_admin" | "branch_manager" | "staff" | "customer";
 
 export type OrderChannel = "Website" | "Shopee" | "Tokopedia" | "Offline";
 

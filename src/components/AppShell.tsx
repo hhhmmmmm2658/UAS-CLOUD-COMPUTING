@@ -63,7 +63,7 @@ export function AppShell({
       try {
         const res = await fetch("/api/auth/me", { cache: "no-store" });
         if (res.status === 401) {
-          router.replace("/login");
+          router.replace("/login/admin");
           return;
         }
         const data = (await res.json()) as {
@@ -71,11 +71,15 @@ export function AppShell({
           branch: Branch | null;
         };
         if (!active) return;
+        if (data.user.role === "customer") {
+          router.replace("/account");
+          return;
+        }
         setUser(data.user);
         setBranch(data.branch);
         onUserLoaded?.(data.user, data.branch);
       } catch {
-        router.replace("/login");
+        router.replace("/login/admin");
       } finally {
         if (active) setLoading(false);
       }
@@ -89,7 +93,7 @@ export function AppShell({
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
-    router.replace("/login");
+    router.replace("/login/admin");
   }
 
   if (loading || !user) {

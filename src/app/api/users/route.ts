@@ -16,7 +16,9 @@ export async function GET() {
     ...toPublicUser(u),
     branchName: u.branchId
       ? branchMap.get(u.branchId)?.name || "-"
-      : "Semua Cabang (Pusat)",
+      : u.role === "customer"
+        ? "Pelanggan Online"
+        : "Semua Cabang (Pusat)",
   }));
 
   return NextResponse.json({
