@@ -57,13 +57,7 @@ const BANK_LIST = [
   { id: "BSI", name: "Bank BSI", va: "9001 0812 9900 123" },
 ] as const;
 
-const QRIS_CHANNELS = [
-  "QRIS Universal (Semua E-Wallet & Bank)",
-  "QRIS via DANA",
-  "QRIS via GoPay",
-  "QRIS via BCA Mobile",
-  "QRIS via Mandiri Livin'",
-] as const;
+const UNIVERSAL_QRIS_LABEL = "QRIS Universal (Semua E-Wallet & Bank)";
 
 export default function ShopPage() {
   const [products, setProducts] = useState<ShopProduct[]>([]);
@@ -86,13 +80,10 @@ export default function ShopPage() {
   const [shippingAddress, setShippingAddress] = useState("");
   const [paymentCategory, setPaymentCategory] =
     useState<PaymentCategory>("qris");
-  const [qrisChannel, setQrisChannel] = useState<string>(QRIS_CHANNELS[0]);
   const [selectedEwallet, setSelectedEwallet] = useState<string>(
     EWALLET_LIST[0].id,
   );
-  const [ewalletUseQris, setEwalletUseQris] = useState(false);
   const [selectedBank, setSelectedBank] = useState<string>(BANK_LIST[0].id);
-  const [bankUseQris, setBankUseQris] = useState(false);
   const [paidAmountInput, setPaidAmountInput] = useState("");
   const [copiedCode, setCopiedCode] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -272,15 +263,11 @@ export default function ShopPage() {
 
   const resolvedPaymentMethod =
     paymentCategory === "qris"
-      ? qrisChannel
+      ? UNIVERSAL_QRIS_LABEL
       : paymentCategory === "ewallet"
-        ? ewalletUseQris
-          ? `QRIS E-Wallet (${activeEwallet.name})`
-          : `E-Wallet ${activeEwallet.name}`
+        ? `E-Wallet ${activeEwallet.name}`
         : paymentCategory === "bank"
-          ? bankUseQris
-            ? `QRIS ${activeBank.name}`
-            : `Transfer ${activeBank.name} (VA)`
+          ? `Transfer ${activeBank.name} (VA)`
           : "COD (Bayar di Tempat)";
 
   const parsedPaidAmount = Number(paidAmountInput.replace(/\D/g, "")) || 0;
@@ -1034,27 +1021,11 @@ export default function ShopPage() {
                         })}
                       </div>
 
-                      {/* QRIS Tab */}
+                      {/* QRIS Universal Tab */}
                       {paymentCategory === "qris" && (
-                        <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-3">
-                          <div className="space-y-1">
-                            <span className="block text-[11px] font-medium text-[var(--text-muted)]">
-                              Pilih Kanal QRIS
-                            </span>
-                            <select
-                              value={qrisChannel}
-                              onChange={(e) => setQrisChannel(e.target.value)}
-                              className="w-full rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-main)] focus:outline-none focus:border-blue-500"
-                            >
-                              {QRIS_CHANNELS.map((ch) => (
-                                <option key={ch} value={ch}>
-                                  {ch}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
+                        <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3">
                           <QrisCard
-                            channelLabel={qrisChannel}
+                            channelLabel={UNIVERSAL_QRIS_LABEL}
                             amount={cartTotal}
                             onSimulateScan={() =>
                               setPaidAmountInput(String(cartTotal))
@@ -1063,7 +1034,7 @@ export default function ShopPage() {
                         </div>
                       )}
 
-                      {/* E-Wallet Tab (with QRIS option inside E-Wallet) */}
+                      {/* E-Wallet Tab */}
                       {paymentCategory === "ewallet" && (
                         <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-3">
                           <div className="grid grid-cols-2 gap-2">
@@ -1086,74 +1057,39 @@ export default function ShopPage() {
                             })}
                           </div>
 
-                          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px]">
+                          <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
+                            <div>
+                              <p className="text-[11px] text-[var(--text-muted)]">
+                                Transfer ke {activeEwallet.name} AuraTech
+                              </p>
+                              <p className="text-sm font-mono font-bold text-[var(--text-main)]">
+                                {activeEwallet.account}
+                              </p>
+                            </div>
                             <button
                               type="button"
-                              onClick={() => setEwalletUseQris(false)}
-                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
-                                !ewalletUseQris
-                                  ? "bg-blue-600 text-white dark:bg-blue-500"
-                                  : "text-[var(--text-muted)]"
-                              }`}
+                              onClick={() =>
+                                handleCopyCode(activeEwallet.account)
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer"
                             >
-                              Nomor {activeEwallet.name}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setEwalletUseQris(true)}
-                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
-                                ewalletUseQris
-                                  ? "bg-blue-600 text-white dark:bg-blue-500"
-                                  : "text-[var(--text-muted)]"
-                              }`}
-                            >
-                              QRIS {activeEwallet.name}
+                              {copiedCode ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                  <span>Tersalin</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5" />
+                                  <span>Salin</span>
+                                </>
+                              )}
                             </button>
                           </div>
-
-                          {ewalletUseQris ? (
-                            <QrisCard
-                              channelLabel={`QRIS ${activeEwallet.name}`}
-                              amount={cartTotal}
-                              onSimulateScan={() =>
-                                setPaidAmountInput(String(cartTotal))
-                              }
-                            />
-                          ) : (
-                            <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
-                              <div>
-                                <p className="text-[11px] text-[var(--text-muted)]">
-                                  Transfer ke {activeEwallet.name} AuraTech
-                                </p>
-                                <p className="text-sm font-mono font-bold text-[var(--text-main)]">
-                                  {activeEwallet.account}
-                                </p>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleCopyCode(activeEwallet.account)
-                                }
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer"
-                              >
-                                {copiedCode ? (
-                                  <>
-                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                                    <span>Tersalin</span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <Copy className="w-3.5 h-3.5" />
-                                    <span>Salin</span>
-                                  </>
-                                )}
-                              </button>
-                            </div>
-                          )}
                         </div>
                       )}
 
-                      {/* Transfer Bank Tab (with VA & QRIS M-Banking option) */}
+                      {/* Transfer Bank Tab */}
                       {paymentCategory === "bank" && (
                         <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-3">
                           <div className="grid grid-cols-3 gap-1.5">
@@ -1176,68 +1112,33 @@ export default function ShopPage() {
                             })}
                           </div>
 
-                          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px]">
+                          <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="text-[11px] text-[var(--text-muted)]">
+                                No. Virtual Account {activeBank.name}
+                              </p>
+                              <p className="text-sm font-mono font-bold text-[var(--text-main)] truncate">
+                                {activeBank.va}
+                              </p>
+                            </div>
                             <button
                               type="button"
-                              onClick={() => setBankUseQris(false)}
-                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
-                                !bankUseQris
-                                  ? "bg-blue-600 text-white dark:bg-blue-500"
-                                  : "text-[var(--text-muted)]"
-                              }`}
+                              onClick={() => handleCopyCode(activeBank.va)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer shrink-0"
                             >
-                              Virtual Account
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setBankUseQris(true)}
-                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
-                                bankUseQris
-                                  ? "bg-blue-600 text-white dark:bg-blue-500"
-                                  : "text-[var(--text-muted)]"
-                              }`}
-                            >
-                              QRIS {activeBank.id}
+                              {copiedCode ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                  <span>Tersalin</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5" />
+                                  <span>Salin VA</span>
+                                </>
+                              )}
                             </button>
                           </div>
-
-                          {bankUseQris ? (
-                            <QrisCard
-                              channelLabel={`QRIS ${activeBank.name}`}
-                              amount={cartTotal}
-                              onSimulateScan={() =>
-                                setPaidAmountInput(String(cartTotal))
-                              }
-                            />
-                          ) : (
-                            <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
-                              <div className="min-w-0">
-                                <p className="text-[11px] text-[var(--text-muted)]">
-                                  No. Virtual Account {activeBank.name}
-                                </p>
-                                <p className="text-sm font-mono font-bold text-[var(--text-main)] truncate">
-                                  {activeBank.va}
-                                </p>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => handleCopyCode(activeBank.va)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer shrink-0"
-                              >
-                                {copiedCode ? (
-                                  <>
-                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                                    <span>Tersalin</span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <Copy className="w-3.5 h-3.5" />
-                                    <span>Salin VA</span>
-                                  </>
-                                )}
-                              </button>
-                            </div>
-                          )}
                         </div>
                       )}
 
