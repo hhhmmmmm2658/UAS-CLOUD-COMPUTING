@@ -27,11 +27,8 @@ export async function PATCH(
       return jsonError("Pengguna tidak ditemukan.", 404);
     }
 
-    if (
-      body.role !== undefined &&
-      !["super_admin", "branch_manager", "staff"].includes(body.role)
-    ) {
-      return jsonError("Role admin/staf tidak valid.", 400);
+    if (body.role !== undefined && body.role !== "super_admin") {
+      return jsonError("Role admin tidak valid.", 400);
     }
 
     if (body.fullName !== undefined && body.fullName.trim()) {

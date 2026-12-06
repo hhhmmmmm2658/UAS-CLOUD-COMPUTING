@@ -4,7 +4,7 @@ import { jsonError, requireApiAuth } from "@/lib/api-helpers";
 import { loadDb, makeId, saveDb } from "@/lib/db";
 import type { Role } from "@/lib/types";
 
-const ROLES: Role[] = ["super_admin", "branch_manager", "staff"];
+const ROLES: Role[] = ["super_admin"];
 
 export async function GET() {
   const auth = await requireApiAuth(["super_admin"]);
@@ -43,24 +43,12 @@ export async function POST(req: NextRequest) {
     const fullName = body.fullName?.trim();
     const email = body.email?.trim().toLowerCase();
     const password = body.password || "";
-    const role = body.role;
-    const branchId = role === "super_admin" ? null : body.branchId || null;
+    const role: Role = body.role || "super_admin";
+    const branchId = null;
 
-    if (
-      !fullName ||
-      !email ||
-      password.length < 6 ||
-      !role ||
-      !ROLES.includes(role)
-    ) {
+    if (!fullName || !email || password.length < 6 || !ROLES.includes(role)) {
       return jsonError(
         "Nama, email, role valid, dan password minimal 6 karakter wajib diisi.",
-        400,
-      );
-    }
-    if (role !== "super_admin" && !branchId) {
-      return jsonError(
-        "Manager Cabang dan Staff wajib ditempatkan pada satu cabang.",
         400,
       );
     }

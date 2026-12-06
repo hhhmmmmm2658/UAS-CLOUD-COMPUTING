@@ -5,7 +5,7 @@ import {
   signSessionToken,
   toPublicUser,
 } from "@/lib/auth";
-import { ADMIN_ROLES, jsonError } from "@/lib/api-helpers";
+import { jsonError } from "@/lib/api-helpers";
 import { loadDb, makeId, saveDb } from "@/lib/db";
 import type { Role } from "@/lib/types";
 
@@ -15,8 +15,6 @@ export async function POST(req: NextRequest) {
     email?: string;
     password?: string;
     portal?: "customer" | "admin";
-    role?: Role;
-    branchId?: string | null;
   };
   try {
     body = (await req.json()) as {
@@ -24,8 +22,6 @@ export async function POST(req: NextRequest) {
       email?: string;
       password?: string;
       portal?: "customer" | "admin";
-      role?: Role;
-      branchId?: string | null;
     };
   } catch {
     return jsonError("Permintaan pendaftaran tidak valid.", 400);
@@ -60,29 +56,7 @@ export async function POST(req: NextRequest) {
     return jsonError("Email tersebut sudah terdaftar.", 409);
   }
 
-  let role: Role = "customer";
-  let branchId: string | null = null;
-
-  if (portal === "admin") {
-    const requestedRole = body.role || "super_admin";
-    if (!ADMIN_ROLES.includes(requestedRole)) {
-      return jsonError(
-        "Peran admin harus super_admin, branch_manager, atau staff.",
-        400,
-      );
-    }
-    role = requestedRole;
-    if (role !== "super_admin") {
-      const requestedBranch = body.branchId?.trim() || "";
-      const validBranch = db.branches.find(
-        (b) => b.id === requestedBranch && b.isActive,
-      );
-      if (!validBranch) {
-        return jsonError("Cabang penugasan wajib dipilih dan aktif.", 400);
-      }
-      branchId = validBranch.id;
-    }
-  }
+  const role: Role = portal === "admin" ? "super_admin" : "customer";
 
   const user = {
     id: makeId("usr"),
@@ -90,12 +64,19 @@ export async function POST(req: NextRequest) {
     email,
     passwordHash: hashPassword(password),
     role,
-    branchId,
+    branchId: null,
     isActive: true,
     createdAt: new Date().toISOString(),
   };
   db.users.push(user);
   await saveDb(db, { upsertUsers: [user] });
+
+  if (portal === "admin") {
+    return NextResponse.json(
+      { user: toPublicUser(user), requiresLogin: true },
+      { status: 201 },
+    );
+  }
 
   const res = NextResponse.json({ user: toPublicUser(user) }, { status: 201 });
   res.cookies.set(getSessionCookieName(), signSessionToken(user), {

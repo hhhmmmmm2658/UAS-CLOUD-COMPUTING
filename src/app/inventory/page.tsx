@@ -144,7 +144,7 @@ export default function InventoryPage() {
   return (
     <AppShell
       title="Stok & Mutasi Cabang"
-      subtitle="Sinkronisasi inventori real-time 4 gudang beserta audit trail mutasi stok"
+      subtitle="Sinkronisasi inventori real-time seluruh cabang beserta audit trail mutasi stok"
       onUserLoaded={(u) => {
         setUser(u);
         if (u.role !== "super_admin" && u.branchId) {

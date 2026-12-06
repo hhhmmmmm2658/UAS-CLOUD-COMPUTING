@@ -2,40 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Building2, Laptop, Lock, Mail, ShieldCheck, User } from "lucide-react";
-import type { Branch, Role } from "@/lib/types";
-
-const DEMO_ACCOUNTS = [
-  {
-    shortLabel: "Demo CEO",
-    label: "CEO / Super Admin (Pusat)",
-    email: "ceo@auracommerce.id",
-    pass: "admin123",
-    primary: true,
-  },
-  {
-    shortLabel: "Demo Manager",
-    label: "Manager Cabang Jakarta",
-    email: "jakarta@auracommerce.id",
-    pass: "manager123",
-    primary: false,
-  },
-  {
-    shortLabel: "Demo Staff",
-    label: "Staff Cabang Bandung",
-    email: "staff@auracommerce.id",
-    pass: "staff123",
-    primary: false,
-  },
-];
-
-const FALLBACK_BRANCHES: Array<Pick<Branch, "id" | "code" | "city">> = [
-  { id: "br-jkt", code: "JKT-01", city: "Jakarta Pusat" },
-  { id: "br-bdg", code: "BDG-02", city: "Bandung" },
-  { id: "br-sby", code: "SBY-03", city: "Surabaya" },
-  { id: "br-mdn", code: "MDN-04", city: "Medan" },
-];
+import { useState } from "react";
+import { Laptop, Lock, Mail, User } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -43,33 +11,14 @@ export default function AdminLoginPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<Exclude<Role, "customer">>("super_admin");
-  const [branchId, setBranchId] = useState("br-jkt");
-  const [branches, setBranches] =
-    useState<Array<Pick<Branch, "id" | "code" | "city">>>(FALLBACK_BRANCHES);
-  const [error, setError] = useState("");
+  const [message, setMessage] = useState<{
+    type: "error" | "success";
+    text: string;
+  } | null>(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-    fetch("/api/shop", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { branches?: Branch[] } | null) => {
-        if (active && data?.branches && data.branches.length > 0) {
-          setBranches(data.branches);
-          setBranchId(data.branches[0].id);
-        }
-      })
-      .catch(() => {
-        // Fallback branches already loaded
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
   async function submitLogin(targetEmail: string, targetPass: string) {
-    setError("");
+    setMessage(null);
     setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
@@ -83,13 +32,16 @@ export default function AdminLoginPage() {
       });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
-        setError(data.error || "Gagal masuk.");
+        setMessage({ type: "error", text: data.error || "Gagal masuk." });
         setLoading(false);
         return;
       }
       router.replace("/dashboard");
     } catch {
-      setError("Koneksi gagal. Pastikan server berjalan.");
+      setMessage({
+        type: "error",
+        text: "Koneksi gagal. Pastikan server berjalan.",
+      });
       setLoading(false);
     }
   }
@@ -101,7 +53,7 @@ export default function AdminLoginPage() {
       return;
     }
 
-    setError("");
+    setMessage(null);
     setLoading(true);
     try {
       const res = await fetch("/api/auth/register", {
@@ -112,19 +64,31 @@ export default function AdminLoginPage() {
           email,
           password,
           portal: "admin",
-          role,
-          branchId: role === "super_admin" ? null : branchId,
         }),
       });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
-        setError(data.error || "Gagal mendaftarkan akun admin.");
+        setMessage({
+          type: "error",
+          text: data.error || "Gagal mendaftarkan akun admin.",
+        });
         setLoading(false);
         return;
       }
-      router.replace("/dashboard");
+
+      setRegistering(false);
+      setFullName("");
+      setPassword("");
+      setMessage({
+        type: "success",
+        text: "Pendaftaran admin berhasil! Silakan login dengan email dan password Anda untuk masuk.",
+      });
     } catch {
-      setError("Koneksi gagal. Pastikan server berjalan.");
+      setMessage({
+        type: "error",
+        text: "Koneksi gagal. Pastikan server berjalan.",
+      });
+    } finally {
       setLoading(false);
     }
   }
@@ -151,7 +115,7 @@ export default function AdminLoginPage() {
             type="button"
             onClick={() => {
               setRegistering(false);
-              setError("");
+              setMessage(null);
             }}
             className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
               !registering
@@ -165,7 +129,7 @@ export default function AdminLoginPage() {
             type="button"
             onClick={() => {
               setRegistering(true);
-              setError("");
+              setMessage(null);
             }}
             className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
               registering
@@ -177,9 +141,15 @@ export default function AdminLoginPage() {
           </button>
         </div>
 
-        {error && (
-          <div className="rounded-lg px-3.5 py-2.5 text-xs border bg-red-500/10 border-red-500/30 text-red-300">
-            {error}
+        {message && (
+          <div
+            className={`rounded-lg px-3.5 py-2.5 text-xs border ${
+              message.type === "error"
+                ? "bg-red-500/10 border-red-500/30 text-red-300"
+                : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+            }`}
+          >
+            {message.text}
           </div>
         )}
 
@@ -253,62 +223,6 @@ export default function AdminLoginPage() {
             </div>
           </div>
 
-          {registering && (
-            <>
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="admin-role"
-                  className="block text-xs font-medium text-slate-400"
-                >
-                  Role Akses (RBAC)
-                </label>
-                <div className="relative">
-                  <ShieldCheck className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <select
-                    id="admin-role"
-                    value={role}
-                    onChange={(e) =>
-                      setRole(e.target.value as Exclude<Role, "customer">)
-                    }
-                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
-                  >
-                    <option value="super_admin">
-                      Super Admin / CEO (Akses Penuh)
-                    </option>
-                    <option value="branch_manager">Manager Cabang</option>
-                    <option value="staff">Staff Operasional</option>
-                  </select>
-                </div>
-              </div>
-
-              {role !== "super_admin" && (
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="admin-branch"
-                    className="block text-xs font-medium text-slate-400"
-                  >
-                    Cabang Penugasan
-                  </label>
-                  <div className="relative">
-                    <Building2 className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <select
-                      id="admin-branch"
-                      value={branchId}
-                      onChange={(e) => setBranchId(e.target.value)}
-                      className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
-                    >
-                      {branches.map((b) => (
-                        <option key={b.id} value={b.id}>
-                          {b.code} &mdash; {b.city}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-
           <button
             type="submit"
             disabled={loading}
@@ -317,7 +231,7 @@ export default function AdminLoginPage() {
             {loading
               ? "Memproses..."
               : registering
-                ? "Daftar & Masuk Admin"
+                ? "Daftar Admin"
                 : "Masuk sebagai Admin"}
           </button>
         </form>
@@ -327,28 +241,18 @@ export default function AdminLoginPage() {
             <p className="text-xs text-center text-slate-400">
               Akses Cepat Akun Demo:
             </p>
-            <div className="grid grid-cols-3 gap-2">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  disabled={loading}
-                  title={acc.label}
-                  onClick={() => {
-                    setEmail(acc.email);
-                    setPassword(acc.pass);
-                    submitLogin(acc.email, acc.pass);
-                  }}
-                  className={`rounded-lg px-2.5 py-2 text-xs cursor-pointer disabled:opacity-50 ${
-                    acc.primary
-                      ? "font-semibold bg-blue-500/15 border border-blue-500/40 hover:bg-blue-500/25 text-blue-300"
-                      : "font-medium bg-[#1a2540] border border-[#24324d] hover:bg-[#223052] text-slate-100"
-                  }`}
-                >
-                  {acc.shortLabel}
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => {
+                setEmail("ceo@auracommerce.id");
+                setPassword("admin123");
+                submitLogin("ceo@auracommerce.id", "admin123");
+              }}
+              className="w-full rounded-lg px-3 py-2 text-xs font-semibold bg-blue-500/15 border border-blue-500/40 hover:bg-blue-500/25 text-blue-300 cursor-pointer disabled:opacity-50"
+            >
+              Demo Super Admin (CEO)
+            </button>
           </div>
         )}
 

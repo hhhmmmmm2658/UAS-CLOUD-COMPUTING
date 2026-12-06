@@ -247,7 +247,7 @@ export function AppShell({
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
               <span>
                 Cloud Synced &bull;{" "}
-                {branch ? `${branch.code} (${branch.city})` : "4 Cabang"}
+                {branch ? `${branch.code} (${branch.city})` : "Multi-Cabang"}
               </span>
             </div>
           </div>

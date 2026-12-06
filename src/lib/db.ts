@@ -49,24 +49,6 @@ export function buildSeedData(): DatabaseSchema {
       phone: "022-4205-3311",
       isActive: true,
     },
-    {
-      id: "br-sby",
-      code: "SBY-03",
-      name: "AuraTech Store Surabaya",
-      city: "Surabaya",
-      address: "Jl. Kusuma Bangsa No. 116, Surabaya",
-      phone: "031-5340-7722",
-      isActive: true,
-    },
-    {
-      id: "br-mdn",
-      code: "MDN-04",
-      name: "AuraTech Store Medan",
-      city: "Medan",
-      address: "Plaza Medan Fair Lt. 4 No. 25, Medan",
-      phone: "061-4150-6644",
-      isActive: true,
-    },
   ];
 
   const categories: Category[] = [
@@ -198,36 +180,6 @@ export function buildSeedData(): DatabaseSchema {
       isActive: true,
       createdAt: daysAgoIso(45),
     },
-    {
-      id: "usr-jkt",
-      fullName: "Nadia Kusuma",
-      email: "jakarta@auracommerce.id",
-      passwordHash: hashPassword("manager123"),
-      role: "branch_manager",
-      branchId: "br-jkt",
-      isActive: true,
-      createdAt: daysAgoIso(40),
-    },
-    {
-      id: "usr-bdg",
-      fullName: "Dimas Wijaya",
-      email: "staff@auracommerce.id",
-      passwordHash: hashPassword("staff123"),
-      role: "staff",
-      branchId: "br-bdg",
-      isActive: true,
-      createdAt: daysAgoIso(35),
-    },
-    {
-      id: "usr-sby",
-      fullName: "Sinta Maharani",
-      email: "surabaya@auracommerce.id",
-      passwordHash: hashPassword("manager123"),
-      role: "branch_manager",
-      branchId: "br-sby",
-      isActive: true,
-      createdAt: daysAgoIso(32),
-    },
   ];
 
   const stockMatrix: Record<string, Record<string, number>> = {
@@ -250,26 +202,6 @@ export function buildSeedData(): DatabaseSchema {
       "prd-6": 3, // Low stock alert
       "prd-7": 19,
       "prd-8": 14,
-    },
-    "br-sby": {
-      "prd-1": 4, // Low stock alert
-      "prd-2": 13,
-      "prd-3": 7,
-      "prd-4": 10,
-      "prd-5": 9,
-      "prd-6": 8,
-      "prd-7": 8, // Low stock alert
-      "prd-8": 16,
-    },
-    "br-mdn": {
-      "prd-1": 6,
-      "prd-2": 10,
-      "prd-3": 3, // Low stock alert
-      "prd-4": 9,
-      "prd-5": 11,
-      "prd-6": 6,
-      "prd-7": 14,
-      "prd-8": 10,
     },
   };
 
@@ -318,7 +250,7 @@ export function buildSeedData(): DatabaseSchema {
     },
     {
       num: "ORD-2026-0103",
-      branchId: "br-sby",
+      branchId: "br-jkt",
       customerName: "Hendrik Gunawan",
       channel: "Tokopedia",
       status: "Selesai",
@@ -339,7 +271,7 @@ export function buildSeedData(): DatabaseSchema {
     },
     {
       num: "ORD-2026-0105",
-      branchId: "br-mdn",
+      branchId: "br-bdg",
       customerName: "Rizky Ramadhan",
       channel: "Offline",
       status: "Selesai",
@@ -369,7 +301,7 @@ export function buildSeedData(): DatabaseSchema {
     },
     {
       num: "ORD-2026-0108",
-      branchId: "br-sby",
+      branchId: "br-bdg",
       customerName: "Dewi Anggraini",
       channel: "Tokopedia",
       status: "Diproses",
@@ -452,8 +384,8 @@ export function buildSeedData(): DatabaseSchema {
     id: "log-seed-restock-1",
     branchId: "br-jkt",
     productId: "prd-2",
-    userId: "usr-jkt",
-    userName: "Nadia Kusuma",
+    userId: "usr-admin",
+    userName: "Raka Pratama (CEO)",
     changeType: "IN",
     quantityChange: 10,
     note: "Restock MacBook Air M3 dari distributor resmi",
@@ -618,6 +550,41 @@ async function seedSupabaseIfNeeded(): Promise<void> {
   assertSupabaseSuccess(logsResult.error, "seeding stock logs");
 }
 
+let supabaseLegacyCleaned = false;
+
+async function cleanupLegacySupabaseRows(): Promise<void> {
+  if (supabaseLegacyCleaned) return;
+  const sb = getSupabaseAdmin();
+  if (!sb) return;
+  supabaseLegacyCleaned = true;
+
+  // Remove legacy Manager/Staff users and extra regional seed branches (SBY-03, MDN-04)
+  await sb
+    .from("users_profile")
+    .delete()
+    .in("role", ["branch_manager", "staff"]);
+
+  const extraBranchIds = ["br-sby", "br-mdn"];
+  await sb
+    .from("orders")
+    .delete()
+    .in("id", ["ord-3", "ord-5", "ord-8"])
+    .in("branch_id", extraBranchIds);
+
+  const { error: delBranchErr } = await sb
+    .from("branches")
+    .delete()
+    .in("id", extraBranchIds);
+
+  if (delBranchErr) {
+    // Fallback if user-created orders reference those branches
+    await sb
+      .from("branches")
+      .update({ is_active: false })
+      .in("id", extraBranchIds);
+  }
+}
+
 /** Load complete database snapshot from Supabase (if configured) or local JSON. */
 export async function loadDb(): Promise<DatabaseSchema> {
   if (!isSupabaseConfigured()) {
@@ -625,6 +592,7 @@ export async function loadDb(): Promise<DatabaseSchema> {
   }
   const sb = getSupabaseAdmin()!;
   await seedSupabaseIfNeeded();
+  await cleanupLegacySupabaseRows();
 
   const [
     branchesRes,

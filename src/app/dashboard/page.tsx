@@ -166,7 +166,7 @@ export default function DashboardPage() {
                 onChange={(e) => setBranchId(e.target.value)}
                 className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-1.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
               >
-                <option value="all">Semua Cabang (4 Gudang)</option>
+                <option value="all">Semua Cabang</option>
                 {data?.branches.map((b) => (
                   <option key={b.id} value={b.id}>
                     {b.code} &mdash; {b.name}
@@ -350,7 +350,7 @@ export default function DashboardPage() {
                   Distribusi Omzet &amp; Stok per Cabang
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Agregasi real-time dari 4 gudang regional
+                  Agregasi real-time dari cabang aktif
                 </p>
               </div>
               <div className="space-y-3">

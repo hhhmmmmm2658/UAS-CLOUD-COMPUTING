@@ -24,7 +24,7 @@ export default function UsersPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<Role>("staff");
+  const [role, setRole] = useState<Role>("super_admin");
   const [branchId, setBranchId] = useState("");
   const [isActive, setIsActive] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -75,7 +75,7 @@ export default function UsersPage() {
     setFullName("");
     setEmail("");
     setPassword("");
-    setRole("staff");
+    setRole("super_admin");
     setBranchId(branches[0]?.id || "br-jkt");
     setIsActive(true);
     setError("");
@@ -146,7 +146,7 @@ export default function UsersPage() {
   return (
     <AppShell
       title="IAM & Manajemen Pengguna"
-      subtitle="Kontrol akses berbasis peran (RBAC) untuk Super Admin, Manager Cabang, Staff, dan Pelanggan"
+      subtitle="Kontrol akses berbasis peran (RBAC) untuk Super Admin dan Pelanggan"
       onUserLoaded={(u) => setCurrentUser(u)}
     >
       {currentUser && currentUser.role !== "super_admin" ? (
@@ -173,8 +173,7 @@ export default function UsersPage() {
                     : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                Admin &amp; Staf (
-                {users.filter((user) => user.role !== "customer").length})
+                Admin ({users.filter((user) => user.role !== "customer").length})
               </button>
               <button
                 type="button"
@@ -197,7 +196,7 @@ export default function UsersPage() {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>Tambah Akun Admin/Staf</span>
+                <span>Tambah Akun Admin</span>
               </button>
             ) : (
               <p className="text-xs text-slate-400">
@@ -388,8 +387,6 @@ export default function UsersPage() {
                     className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   >
                     <option value="super_admin">Super Admin (CEO)</option>
-                    <option value="branch_manager">Manager Cabang</option>
-                    <option value="staff">Staff Operasional</option>
                   </select>
                 </div>
 
