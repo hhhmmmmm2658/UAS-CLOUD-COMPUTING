@@ -5,20 +5,27 @@ import {
   signSessionToken,
   toPublicUser,
 } from "@/lib/auth";
-import { jsonError } from "@/lib/api-helpers";
+import { ADMIN_ROLES, jsonError } from "@/lib/api-helpers";
 import { loadDb, makeId, saveDb } from "@/lib/db";
+import type { Role } from "@/lib/types";
 
 export async function POST(req: NextRequest) {
   let body: {
     fullName?: string;
     email?: string;
     password?: string;
+    portal?: "customer" | "admin";
+    role?: Role;
+    branchId?: string | null;
   };
   try {
     body = (await req.json()) as {
       fullName?: string;
       email?: string;
       password?: string;
+      portal?: "customer" | "admin";
+      role?: Role;
+      branchId?: string | null;
     };
   } catch {
     return jsonError("Permintaan pendaftaran tidak valid.", 400);
@@ -27,6 +34,11 @@ export async function POST(req: NextRequest) {
   const fullName = body.fullName?.trim();
   const email = body.email?.trim().toLowerCase();
   const password = body.password || "";
+  const portal = body.portal || "customer";
+
+  if (!["customer", "admin"].includes(portal)) {
+    return jsonError("Portal pendaftaran tidak valid.", 400);
+  }
 
   if (
     !fullName ||
@@ -48,13 +60,37 @@ export async function POST(req: NextRequest) {
     return jsonError("Email tersebut sudah terdaftar.", 409);
   }
 
+  let role: Role = "customer";
+  let branchId: string | null = null;
+
+  if (portal === "admin") {
+    const requestedRole = body.role || "super_admin";
+    if (!ADMIN_ROLES.includes(requestedRole)) {
+      return jsonError(
+        "Peran admin harus super_admin, branch_manager, atau staff.",
+        400,
+      );
+    }
+    role = requestedRole;
+    if (role !== "super_admin") {
+      const requestedBranch = body.branchId?.trim() || "";
+      const validBranch = db.branches.find(
+        (b) => b.id === requestedBranch && b.isActive,
+      );
+      if (!validBranch) {
+        return jsonError("Cabang penugasan wajib dipilih dan aktif.", 400);
+      }
+      branchId = validBranch.id;
+    }
+  }
+
   const user = {
     id: makeId("usr"),
     fullName,
     email,
     passwordHash: hashPassword(password),
-    role: "customer" as const,
-    branchId: null,
+    role,
+    branchId,
     isActive: true,
     createdAt: new Date().toISOString(),
   };
