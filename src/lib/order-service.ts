@@ -14,6 +14,35 @@ import type {
 } from "./types";
 
 /**
+ * Generate the next collision-free sequential order number based on the highest
+ * existing sequence number rather than array length (which shrinks on deletes).
+ */
+function buildNextOrderNumber(orders: Order[]): string {
+  const year = new Date().getFullYear();
+  let maxSeq = 100;
+  const used = new Set<string>();
+
+  for (const existing of orders) {
+    used.add(existing.orderNumber);
+    const match = existing.orderNumber.match(/^ORD-\d{4}-(\d+)/);
+    if (match) {
+      const seq = Number(match[1]);
+      if (Number.isFinite(seq) && seq > maxSeq) {
+        maxSeq = seq;
+      }
+    }
+  }
+
+  let seq = maxSeq + 1;
+  let candidate = `ORD-${year}-${String(seq).padStart(4, "0")}`;
+  while (used.has(candidate)) {
+    seq += 1;
+    candidate = `ORD-${year}-${String(seq).padStart(4, "0")}`;
+  }
+  return candidate;
+}
+
+/**
  * Validate branch stock, deduct units atomically, log stock mutations,
  * and persist a new order to the active storage backend.
  */
@@ -84,8 +113,7 @@ export async function createTransactionalOrder(
     });
   }
 
-  const nextSeq = db.orders.length + 101;
-  const orderNumber = `ORD-2026-${String(nextSeq).padStart(4, "0")}`;
+  const orderNumber = buildNextOrderNumber(db.orders);
   const totalAmount = orderItems.reduce((sum, item) => sum + item.subtotal, 0);
   const now = new Date().toISOString();
 
