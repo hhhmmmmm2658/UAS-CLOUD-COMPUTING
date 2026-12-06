@@ -1056,6 +1056,9 @@ export default function ShopPage() {
                           <QrisCard
                             channelLabel={qrisChannel}
                             amount={cartTotal}
+                            onSimulateScan={() =>
+                              setPaidAmountInput(String(cartTotal))
+                            }
                           />
                         </div>
                       )}
@@ -1112,6 +1115,9 @@ export default function ShopPage() {
                             <QrisCard
                               channelLabel={`QRIS ${activeEwallet.name}`}
                               amount={cartTotal}
+                              onSimulateScan={() =>
+                                setPaidAmountInput(String(cartTotal))
+                              }
                             />
                           ) : (
                             <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
@@ -1199,6 +1205,9 @@ export default function ShopPage() {
                             <QrisCard
                               channelLabel={`QRIS ${activeBank.name}`}
                               amount={cartTotal}
+                              onSimulateScan={() =>
+                                setPaidAmountInput(String(cartTotal))
+                              }
                             />
                           ) : (
                             <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
