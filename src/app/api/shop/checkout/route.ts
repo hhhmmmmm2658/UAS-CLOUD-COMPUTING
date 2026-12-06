@@ -61,9 +61,7 @@ export async function POST(req: NextRequest) {
 
     const order = await createTransactionalOrder(db, {
       branchId,
-      customerName: customer
-        ? `${customer.fullName}${phone ? ` (${phone})` : ""}`
-        : displayName,
+      customerName: displayName,
       shippingAddress,
       paymentMethod,
       paidAmount,
