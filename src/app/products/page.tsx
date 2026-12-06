@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
-  CloudUpload,
-  Edit3,
   Plus,
   Search,
-  Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
@@ -225,28 +223,28 @@ export default function ProductsPage() {
 
   return (
     <AppShell
-      title="Katalog Laptop & Periferal"
-      subtitle="Master SKU terpusat beserta spesifikasi, garansi resmi, dan foto aset Cloud Object Storage"
+      title="Manajemen Produk & Katalog"
+      subtitle="CRUD katalog laptop, spesifikasi resmi, Cloud Object Storage, dan total stok"
       onUserLoaded={(u) => setUser(u)}
     >
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-          <div className="flex flex-1 flex-wrap items-center gap-3">
-            <div className="relative flex-1 min-w-[220px]">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-2.5" />
+      <div className="space-y-4">
+        <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 space-y-3">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari laptop, brand, spek, atau SKU..."
-                className="w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
               />
             </div>
 
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none"
+              className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
             >
               <option value="all">Semua Kategori</option>
               {categories.map((c) => (
@@ -255,39 +253,60 @@ export default function ProductsPage() {
                 </option>
               ))}
             </select>
+
+            {canManage && (
+              <button
+                type="button"
+                onClick={openCreate}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-500 hover:bg-blue-600 text-white cursor-pointer shrink-0"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Tambah Produk</span>
+              </button>
+            )}
           </div>
 
-          {canManage && (
-            <button
-              onClick={openCreate}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white transition-colors cursor-pointer shrink-0"
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>Menampilkan {products.length} unit katalog laptop</span>
+            <span
+              className={`px-2 py-0.5 rounded-md font-medium border ${
+                canDelete
+                  ? "bg-blue-500/15 text-blue-400 border-blue-500/30"
+                  : "bg-amber-500/15 text-amber-400 border-amber-500/30"
+              }`}
             >
-              <Plus className="h-4 w-4" />
-              Tambah Laptop / Unit
-            </button>
-          )}
+              {canDelete
+                ? "Role Super Admin: Akses penuh (termasuk Hapus Produk)"
+                : "Role Cabang: Hapus permanen dikunci (RBAC aktif)"}
+            </span>
+          </div>
         </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-[#131c31] border border-[#24324d] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse min-w-[820px]">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  <th className="px-5 py-3.5">Unit &amp; Spesifikasi</th>
-                  <th className="px-5 py-3.5">SKU</th>
-                  <th className="px-5 py-3.5">Kategori</th>
-                  <th className="px-5 py-3.5">Harga Resmi</th>
-                  <th className="px-5 py-3.5">Total Stok</th>
-                  <th className="px-5 py-3.5">Garansi</th>
-                  {canManage && <th className="px-5 py-3.5 text-right">Aksi</th>}
+                <tr className="border-b border-[#24324d] bg-[#0e1629] text-xs text-slate-400">
+                  <th className="py-3 px-4 font-medium">Produk &amp; SKU</th>
+                  <th className="py-3 px-3 font-medium">Kategori</th>
+                  <th className="py-3 px-3 font-medium text-right">
+                    Harga Resmi
+                  </th>
+                  <th className="py-3 px-3 font-medium text-center">
+                    Total Stok
+                  </th>
+                  <th className="py-3 px-3 font-medium">Garansi</th>
+                  {canManage && (
+                    <th className="py-3 px-4 font-medium text-right">Aksi</th>
+                  )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-[#1e293b] text-sm">
                 {loading ? (
                   <tr>
                     <td
-                      colSpan={7}
-                      className="px-5 py-10 text-center text-slate-400"
+                      colSpan={6}
+                      className="py-8 text-center text-xs text-slate-400"
                     >
                       Memuat katalog laptop...
                     </td>
@@ -295,71 +314,85 @@ export default function ProductsPage() {
                 ) : products.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={7}
-                      className="px-5 py-10 text-center text-slate-400"
+                      colSpan={6}
+                      className="py-8 text-center text-xs text-slate-400"
                     >
-                      Tidak ada unit yang sesuai filter.
+                      Tidak ada produk yang cocok dengan filter.
                     </td>
                   </tr>
                 ) : (
                   products.map((p) => (
-                    <tr key={p.id} className="hover:bg-slate-50/70">
-                      <td className="px-5 py-3.5">
+                    <tr
+                      key={p.id}
+                      className="hover:bg-[#1a2540]/60 transition-colors"
+                    >
+                      <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={p.imageUrl}
                             alt={p.name}
-                            className="h-12 w-14 rounded-xl object-cover border border-slate-200 bg-slate-900 shrink-0"
+                            className="w-10 h-10 rounded-lg object-cover border border-[#24324d] bg-[#0b1120] shrink-0"
                           />
                           <div className="min-w-0 max-w-xs">
-                            <p className="font-semibold text-slate-900 truncate">
+                            <div className="font-semibold text-sm text-slate-100 truncate">
                               {p.name}
-                            </p>
-                            <p className="text-[11px] text-slate-500 truncate">
-                              {p.brand} • {p.specs || "Spesifikasi standar"}
-                            </p>
+                            </div>
+                            <div className="text-xs font-mono text-slate-400 truncate">
+                              {p.sku} &bull; {p.brand}
+                            </div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">
-                        {p.sku}
+                      <td className="py-3 px-3 text-xs font-medium text-slate-200 whitespace-nowrap">
+                        {p.categoryName}
                       </td>
-                      <td className="px-5 py-3.5">
-                        <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 whitespace-nowrap">
-                          {p.categoryName}
-                        </span>
-                      </td>
-                      <td className="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">
+                      <td className="py-3 px-3 text-right text-xs font-semibold tabular-nums text-emerald-400 whitespace-nowrap">
                         {formatIdr(p.price)}
                       </td>
-                      <td className="px-5 py-3.5 whitespace-nowrap">
-                        <span className="font-semibold text-indigo-700">
+                      <td className="py-3 px-3 text-center whitespace-nowrap">
+                        <span
+                          className={`text-xs px-2 py-0.5 rounded-full font-medium border tabular-nums ${
+                            p.totalStock <= 0
+                              ? "bg-red-500/15 text-red-400 border-red-500/30"
+                              : p.totalStock <= p.minStockAlert
+                                ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
+                                : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                          }`}
+                        >
                           {p.totalStock} unit
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-500">
+                      <td className="py-3 px-3 text-xs text-slate-400 whitespace-nowrap">
                         {p.warranty}
                       </td>
                       {canManage && (
-                        <td className="px-5 py-3.5 text-right">
+                        <td className="py-3 px-4 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5">
                             <button
+                              type="button"
                               onClick={() => openEdit(p)}
-                              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
-                              title="Edit Unit"
+                              className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                             >
-                              <Edit3 className="h-4 w-4" />
+                              Edit
                             </button>
-                            {canDelete && (
-                              <button
-                                onClick={() => handleDelete(p)}
-                                className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                                title="Hapus Unit"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </button>
-                            )}
+                            <button
+                              type="button"
+                              disabled={!canDelete}
+                              onClick={() => handleDelete(p)}
+                              title={
+                                canDelete
+                                  ? "Hapus produk"
+                                  : "Hanya Super Admin yang dapat menghapus produk"
+                              }
+                              className={`px-2.5 py-1 rounded-md text-xs font-medium border ${
+                                canDelete
+                                  ? "bg-red-500/15 text-red-400 border-red-500/30 hover:bg-red-500/25 cursor-pointer"
+                                  : "border-[#24324d] text-slate-500 opacity-45 cursor-not-allowed"
+                              }`}
+                            >
+                              Hapus
+                            </button>
                           </div>
                         </td>
                       )}
@@ -373,33 +406,74 @@ export default function ProductsPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900">
-                {editing ? "Edit Unit Laptop / Produk" : "Tambah Unit Baru"}
-              </h3>
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+            <div className="px-5 py-4 border-b border-[#24324d] flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-slate-50">
+                  {editing ? "Edit Unit Laptop / Produk" : "Tambah Produk Baru"}
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Data tersimpan ke database cloud &amp; foto ke Object Storage
+                </p>
+              </div>
               <button
+                type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 cursor-pointer"
+                aria-label="Tutup"
               >
-                <X className="h-5 w-5" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             <form
               onSubmit={handleSave}
-              className="p-6 space-y-4 overflow-y-auto"
+              className="p-5 space-y-4 overflow-y-auto"
             >
               {error && (
-                <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+                <div className="rounded-lg px-3 py-2 text-xs bg-red-500/10 border border-red-500/30 text-red-300">
                   {error}
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+              {/* Cloud Object Storage Upload */}
+              <div className="flex items-center gap-4 p-3 rounded-lg bg-[#0b1120] border border-[#24324d]">
+                {imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={imageUrl}
+                    alt="Preview"
+                    className="w-14 h-14 rounded-lg object-cover border border-[#24324d] shrink-0"
+                  />
+                ) : (
+                  <div className="w-14 h-14 rounded-lg bg-[#131c31] border border-[#24324d] flex items-center justify-center text-slate-500 shrink-0">
+                    <Upload className="w-5 h-5" />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
+                    <Upload className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Foto Produk (Cloud Object Storage)</span>
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileUpload}
+                    disabled={uploading}
+                    className="block w-full text-xs text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-[#1a2540] file:text-slate-200 cursor-pointer"
+                  />
+                  {uploadBucketInfo && (
+                    <p className="text-xs font-mono truncate text-emerald-400">
+                      {uploadBucketInfo}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     SKU Unit
                   </label>
                   <input
@@ -407,11 +481,11 @@ export default function ProductsPage() {
                     value={sku}
                     onChange={(e) => setSku(e.target.value)}
                     placeholder="LPT-ASUS-009"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono uppercase focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm font-mono uppercase text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Brand
                   </label>
                   <input
@@ -419,32 +493,32 @@ export default function ProductsPage() {
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
                     placeholder="ASUS ROG / Apple / Lenovo"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Nama Model
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
+                    Nama Model Laptop
                   </label>
                   <input
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="ASUS Zenbook 14 OLED"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Kategori
                   </label>
                   <select
                     value={formCategoryId}
                     onChange={(e) => setFormCategoryId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -455,22 +529,22 @@ export default function ProductsPage() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-400">
                   Spesifikasi Ringkas (CPU / GPU / RAM / SSD / Layar)
                 </label>
                 <input
                   value={specs}
                   onChange={(e) => setSpecs(e.target.value)}
                   placeholder='Intel Core Ultra 7 • 16GB RAM • 1TB SSD • 14" OLED'
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Harga Resmi (IDR)
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
+                    Harga Resmi (Rp)
                   </label>
                   <input
                     required
@@ -479,12 +553,12 @@ export default function ProductsPage() {
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder="15999000"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm tabular-nums text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Min. Alert Stok
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
+                    Min. Alert
                   </label>
                   <input
                     required
@@ -492,36 +566,36 @@ export default function ProductsPage() {
                     min={0}
                     value={minStockAlert}
                     onChange={(e) => setMinStockAlert(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm tabular-nums text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Garansi
                   </label>
                   <input
                     value={warranty}
                     onChange={(e) => setWarranty(e.target.value)}
                     placeholder="2 Tahun Resmi"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
 
               {editing && (
-                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div className="space-y-3 rounded-lg border border-[#24324d] bg-[#0b1120] p-3.5">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-800">
+                    <h4 className="text-xs font-bold text-slate-100">
                       Stok Unit per Cabang
                     </h4>
-                    <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                      Atur jumlah akhir stok. Perubahan akan tercatat di audit
-                      mutasi stok.
+                    <p className="mt-0.5 text-[11px] text-slate-400">
+                      Atur jumlah akhir stok. Perubahan tercatat di audit mutasi
+                      stok.
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    <div className="space-y-1">
+                      <label className="block text-xs font-medium text-slate-400">
                         Cabang
                       </label>
                       <select
@@ -538,18 +612,18 @@ export default function ProductsPage() {
                             ),
                           );
                         }}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full rounded-lg bg-[#131c31] border border-[#24324d] px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
                       >
                         {branches.map((branch) => (
                           <option key={branch.id} value={branch.id}>
-                            {branch.code} — {branch.city}
+                            {branch.code} &mdash; {branch.city}
                           </option>
                         ))}
                       </select>
                     </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700">
-                        Jumlah stok akhir (unit)
+                    <div className="space-y-1">
+                      <label className="block text-xs font-medium text-slate-400">
+                        Jumlah Stok Akhir
                       </label>
                       <input
                         required
@@ -560,60 +634,27 @@ export default function ProductsPage() {
                         onChange={(event) =>
                           setStockQuantity(event.target.value)
                         }
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full rounded-lg bg-[#131c31] border border-[#24324d] px-3 py-2 text-xs tabular-nums text-slate-100 focus:outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
                 </div>
               )}
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Foto Produk (Cloud Object Storage)
-                </label>
-                <div className="flex items-center gap-3">
-                  {imageUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={imageUrl}
-                      alt="Preview"
-                      className="h-14 w-16 rounded-xl object-cover border border-slate-200 shrink-0"
-                    />
-                  )}
-                  <label className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/40 px-4 py-3 text-xs font-medium text-indigo-700 hover:bg-indigo-50 cursor-pointer">
-                    <CloudUpload className="h-4 w-4" />
-                    {uploading
-                      ? "Mengunggah ke Object Storage..."
-                      : "Pilih Foto Laptop (JPG/PNG/WebP)"}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleFileUpload}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-                {uploadBucketInfo && (
-                  <p className="text-[11px] text-emerald-600 mt-1 font-mono">
-                    ✓ {uploadBucketInfo}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="pt-3 border-t border-[#24324d] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving || uploading}
-                  className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-500 hover:bg-blue-600 text-white disabled:opacity-50 cursor-pointer"
                 >
-                  {saving ? "Menyimpan..." : "Simpan Unit"}
+                  {saving ? "Menyimpan..." : "Simpan Produk"}
                 </button>
               </div>
             </form>

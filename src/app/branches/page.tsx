@@ -3,11 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   Building2,
-  Edit3,
   MapPin,
   Phone,
   Plus,
-  Trash2,
   X,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
@@ -126,108 +124,111 @@ export default function BranchesPage() {
   return (
     <AppShell
       title="Cabang & Gudang Distribusi"
-      subtitle="Pengelolaan jaringan gudang pusat dan regional PT Aura Commerce Indonesia"
+      subtitle="Pengelolaan jaringan gudang pusat dan regional PT AuraTech Commerce Indonesia"
       onUserLoaded={(u) => setUser(u)}
     >
-      <div className="space-y-6">
+      <div className="space-y-4">
         {isAdmin && (
           <div className="flex justify-end">
             <button
+              type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
             >
-              <Plus className="h-4 w-4" />
-              Tambah Cabang Baru
+              <Plus className="w-4 h-4" />
+              <span>Tambah Cabang Baru</span>
             </button>
           </div>
         )}
 
         {loading ? (
-          <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center text-slate-400">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-10 text-center text-xs text-slate-400">
             Memuat data cabang...
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {branches.map((b) => (
               <div
                 key={b.id}
-                className="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-4"
+                className="bg-[#131c31] border border-[#24324d] rounded-xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="h-11 w-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                        <Building2 className="h-5 w-5" />
+                      <div className="w-10 h-10 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0">
+                        <Building2 className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold bg-slate-100 text-slate-800 px-2 py-0.5 rounded">
+                          <span className="font-mono text-xs font-semibold bg-[#0b1120] border border-[#24324d] text-blue-400 px-2 py-0.5 rounded-md">
                             {b.code}
                           </span>
                           <span
-                            className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                            className={`text-xs px-2 py-0.5 rounded-md font-medium border ${
                               b.isActive
-                                ? "bg-emerald-50 text-emerald-700"
-                                : "bg-slate-100 text-slate-500"
+                                ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                                : "bg-red-500/15 text-red-400 border-red-500/30"
                             }`}
                           >
                             {b.isActive ? "Aktif" : "Nonaktif"}
                           </span>
                         </div>
-                        <h3 className="text-base font-bold text-slate-900 mt-1">
+                        <h3 className="text-sm font-bold text-slate-50 mt-1">
                           {b.name}
                         </h3>
                       </div>
                     </div>
 
                     {isAdmin && (
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1.5">
                         <button
+                          type="button"
                           onClick={() => openEdit(b)}
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
-                          title="Edit Cabang"
+                          className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                         >
-                          <Edit3 className="h-4 w-4" />
+                          Edit
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleDelete(b)}
-                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                          title="Hapus Cabang"
+                          className="px-2.5 py-1 rounded-md text-xs font-medium bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 cursor-pointer"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          Hapus
                         </button>
                       </div>
                     )}
                   </div>
 
-                  <div className="space-y-1 text-xs text-slate-600">
+                  <div className="space-y-1 text-xs text-slate-400">
                     <p className="flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                      {b.address} ({b.city})
+                      <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                      <span>
+                        {b.address} ({b.city})
+                      </span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                      {b.phone}
+                      <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                      <span>{b.phone}</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100">
+                <div className="grid grid-cols-3 gap-3 pt-3.5 border-t border-[#24324d]">
                   <div>
                     <p className="text-[11px] text-slate-400">Stok Gudang</p>
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold tabular-nums text-slate-100">
                       {b.totalUnits} unit
                     </p>
                   </div>
                   <div>
                     <p className="text-[11px] text-slate-400">Order Valid</p>
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold tabular-nums text-slate-100">
                       {b.totalOrders} order
                     </p>
                   </div>
                   <div>
                     <p className="text-[11px] text-slate-400">Total Omzet</p>
-                    <p className="text-sm font-bold text-indigo-700">
+                    <p className="text-sm font-bold tabular-nums text-emerald-400">
                       {formatIdr(b.totalRevenue)}
                     </p>
                   </div>
@@ -239,29 +240,30 @@ export default function BranchesPage() {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#24324d] flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-50">
                 {editing ? "Edit Cabang" : "Tambah Cabang Baru"}
               </h3>
               <button
+                type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 cursor-pointer"
               >
-                <X className="h-5 w-5" />
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSave} className="p-6 space-y-4">
+            <form onSubmit={handleSave} className="p-5 space-y-4">
               {error && (
-                <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+                <div className="rounded-lg px-3 py-2 text-xs bg-red-500/10 border border-red-500/30 text-red-300">
                   {error}
                 </div>
               )}
 
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Kode Cabang
                   </label>
                   <input
@@ -269,11 +271,11 @@ export default function BranchesPage() {
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="SMG-05"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono uppercase"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm font-mono uppercase text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Kota
                   </label>
                   <input
@@ -281,13 +283,13 @@ export default function BranchesPage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Semarang"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-400">
                   Nama Cabang / Gudang
                 </label>
                 <input
@@ -295,57 +297,58 @@ export default function BranchesPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Cabang Semarang Tengah"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-400">
                   Alamat Lengkap
                 </label>
                 <input
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Jl. Pandanaran No. 45"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-400">
                   Telepon
                 </label>
                 <input
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="024-8310-9900"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               {editing && (
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-medium text-slate-200 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isActive}
                     onChange={(e) => setIsActive(e.target.checked)}
+                    className="accent-blue-500"
                   />
-                  Cabang Berstatus Aktif
+                  <span>Cabang Berstatus Aktif</span>
                 </label>
               )}
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="pt-3 border-t border-[#24324d] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-500 hover:bg-blue-600 text-white disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Menyimpan..." : "Simpan Cabang"}
                 </button>

@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
-  CloudUpload,
   Eye,
   Plus,
   Search,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
@@ -217,8 +217,8 @@ export default function OrdersPage() {
 
   return (
     <AppShell
-      title="Transaksi & Order Omnichannel"
-      subtitle="Pencatatan order otomatis memotong stok cabang secara transaksional (anti-overselling)"
+      title="Pesanan & Order Omnichannel"
+      subtitle="Transaksi pembelian laptop yang otomatis memotong stok cabang secara transaksional"
       onUserLoaded={(u) => {
         setUser(u);
         if (u.role !== "super_admin" && u.branchId) {
@@ -226,18 +226,18 @@ export default function OrdersPage() {
         }
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-4">
         {/* Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+        <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-1 flex-wrap items-center gap-2.5">
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-2.5" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari No. Order atau pelanggan..."
-                className="w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -245,7 +245,7 @@ export default function OrdersPage() {
               <select
                 value={branchId}
                 onChange={(e) => setBranchId(e.target.value)}
-                className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none"
+                className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
               >
                 <option value="all">Semua Cabang</option>
                 {branches.map((b) => (
@@ -259,7 +259,7 @@ export default function OrdersPage() {
             <select
               value={channelFilter}
               onChange={(e) => setChannelFilter(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none"
+              className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
             >
               <option value="all">Semua Kanal</option>
               {CHANNELS.map((c) => (
@@ -272,7 +272,7 @@ export default function OrdersPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none"
+              className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
             >
               <option value="all">Semua Status</option>
               {STATUSES.map((s) => (
@@ -284,35 +284,36 @@ export default function OrdersPage() {
           </div>
 
           <button
+            type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors cursor-pointer shrink-0"
           >
-            <Plus className="h-4 w-4" />
-            Buat Order Baru
+            <Plus className="w-4 h-4" />
+            <span>Buat Order Baru</span>
           </button>
         </div>
 
         {/* Orders Table */}
-        <div className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-[#131c31] border border-[#24324d] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse min-w-[780px]">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  <th className="px-5 py-3.5">No. Order</th>
-                  <th className="px-5 py-3.5">Pelanggan</th>
-                  <th className="px-5 py-3.5">Cabang &amp; Kanal</th>
-                  <th className="px-5 py-3.5">Total</th>
-                  <th className="px-5 py-3.5">Status</th>
-                  <th className="px-5 py-3.5">Tanggal</th>
-                  <th className="px-5 py-3.5 text-right">Aksi</th>
+                <tr className="border-b border-[#24324d] bg-[#0e1629] text-xs text-slate-400">
+                  <th className="py-3 px-4 font-medium">Order</th>
+                  <th className="py-3 px-3 font-medium">Pelanggan</th>
+                  <th className="py-3 px-3 font-medium">Cabang &amp; Kanal</th>
+                  <th className="py-3 px-3 font-medium text-right">Total</th>
+                  <th className="py-3 px-3 font-medium">Status</th>
+                  <th className="py-3 px-3 font-medium">Waktu</th>
+                  <th className="py-3 px-4 font-medium text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-[#1e293b] text-xs sm:text-sm">
                 {loading ? (
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-5 py-10 text-center text-slate-400"
+                      className="py-8 text-center text-xs text-slate-400"
                     >
                       Memuat transaksi...
                     </td>
@@ -321,37 +322,40 @@ export default function OrdersPage() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-5 py-10 text-center text-slate-400"
+                      className="py-8 text-center text-xs text-slate-400"
                     >
                       Belum ada order yang cocok dengan filter.
                     </td>
                   </tr>
                 ) : (
                   orders.map((o) => (
-                    <tr key={o.id} className="hover:bg-slate-50/70">
-                      <td className="px-5 py-3.5 font-mono text-xs font-bold text-slate-900">
+                    <tr
+                      key={o.id}
+                      className="hover:bg-[#1a2540]/60 transition-colors"
+                    >
+                      <td className="py-3 px-4 font-mono text-xs text-blue-400 font-semibold whitespace-nowrap">
                         {o.orderNumber}
                       </td>
-                      <td className="px-5 py-3.5">
-                        <p className="font-semibold text-slate-900">
+                      <td className="py-3 px-3">
+                        <div className="font-semibold text-xs text-slate-100">
                           {o.customerName}
-                        </p>
-                        <p className="text-xs text-slate-500">
+                        </div>
+                        <div className="text-xs text-slate-400">
                           {o.items.length} item produk
-                        </p>
+                        </div>
                       </td>
-                      <td className="px-5 py-3.5">
-                        <span className="font-mono text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded mr-1.5">
+                      <td className="py-3 px-3 whitespace-nowrap">
+                        <span className="font-mono text-xs font-semibold bg-[#1a2540] border border-[#24324d] text-slate-200 px-2 py-0.5 rounded mr-1.5">
                           {o.branchCode}
                         </span>
-                        <span className="text-xs text-slate-600">
+                        <span className="text-xs text-slate-300">
                           {o.channel}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 font-bold text-slate-900">
+                      <td className="py-3 px-3 text-right font-semibold tabular-nums text-emerald-400 whitespace-nowrap">
                         {formatIdr(o.totalAmount)}
                       </td>
-                      <td className="px-5 py-3.5">
+                      <td className="py-3 px-3">
                         <select
                           value={o.status}
                           onChange={(e) =>
@@ -360,34 +364,40 @@ export default function OrdersPage() {
                               e.target.value as OrderStatus,
                             )
                           }
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer ${ORDER_STATUS_CLASSES[o.status]}`}
+                          className={`rounded-md border px-2 py-1 text-xs font-semibold cursor-pointer bg-[#0b1120] ${ORDER_STATUS_CLASSES[o.status]}`}
                         >
                           {STATUSES.map((st) => (
-                            <option key={st} value={st}>
+                            <option
+                              key={st}
+                              value={st}
+                              className="bg-[#0b1120] text-slate-100"
+                            >
                               {st}
                             </option>
                           ))}
                         </select>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">
+                      <td className="py-3 px-3 text-xs font-mono text-slate-400 whitespace-nowrap">
                         {formatDateTime(o.createdAt)}
                       </td>
-                      <td className="px-5 py-3.5 text-right">
+                      <td className="py-3 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
                           <button
+                            type="button"
                             onClick={() => setDetailOrder(o)}
-                            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
+                            className="p-1.5 rounded-md bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                             title="Lihat Detail Order"
                           >
-                            <Eye className="h-4 w-4" />
+                            <Eye className="w-4 h-4" />
                           </button>
                           {user?.role === "super_admin" && (
                             <button
+                              type="button"
                               onClick={() => handleDeleteOrder(o)}
-                              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                              className="p-1.5 rounded-md bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 cursor-pointer"
                               title="Hapus Order"
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           )}
                         </div>
@@ -403,50 +413,51 @@ export default function OrdersPage() {
 
       {/* Create Order Modal */}
       {createOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-2xl rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl w-full max-w-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="px-5 py-4 border-b border-[#24324d] flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-50">
                 Buat Transaksi Order Baru
               </h3>
               <button
+                type="button"
                 onClick={() => setCreateOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 cursor-pointer"
               >
-                <X className="h-5 w-5" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             <form
               onSubmit={handleCreateOrder}
-              className="p-6 space-y-4 overflow-y-auto"
+              className="p-5 space-y-4 overflow-y-auto"
             >
               {error && (
-                <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+                <div className="rounded-lg px-3 py-2 text-xs bg-red-500/10 border border-red-500/30 text-red-300">
                   {error}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Cabang Pemroses
                   </label>
                   <select
                     value={formBranchId}
                     disabled={user?.role !== "super_admin"}
                     onChange={(e) => setFormBranchId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white disabled:bg-slate-100"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 disabled:opacity-60 focus:outline-none focus:border-blue-500"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>
-                        {b.code} — {b.city}
+                        {b.code} &mdash; {b.city}
                       </option>
                     ))}
                   </select>
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Nama Pelanggan
                   </label>
                   <input
@@ -454,11 +465,11 @@ export default function OrdersPage() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Contoh: Nadia Pratama"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Kanal Penjualan
                   </label>
                   <select
@@ -466,7 +477,7 @@ export default function OrdersPage() {
                     onChange={(e) =>
                       setChannel(e.target.value as OrderChannel)
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   >
                     {CHANNELS.map((c) => (
                       <option key={c} value={c}>
@@ -480,7 +491,7 @@ export default function OrdersPage() {
               {/* Order Items */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-slate-700">
+                  <label className="text-xs font-medium text-slate-400">
                     Item Produk (Otomatis Cek &amp; Potong Stok Cabang)
                   </label>
                   <button
@@ -491,7 +502,7 @@ export default function OrdersPage() {
                         { productId: products[0]?.id || "", quantity: 1 },
                       ])
                     }
-                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+                    className="text-xs font-semibold text-blue-400 hover:text-blue-300 cursor-pointer"
                   >
                     + Tambah Baris
                   </button>
@@ -502,7 +513,7 @@ export default function OrdersPage() {
                   return (
                     <div
                       key={idx}
-                      className="flex flex-wrap sm:flex-nowrap items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 p-2.5"
+                      className="flex flex-wrap sm:flex-nowrap items-center gap-2 rounded-lg bg-[#0b1120] border border-[#24324d] p-2.5"
                     >
                       <select
                         value={row.productId}
@@ -511,13 +522,13 @@ export default function OrdersPage() {
                           next[idx].productId = e.target.value;
                           setItems(next);
                         }}
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+                        className="flex-1 rounded-lg bg-[#131c31] border border-[#24324d] px-2.5 py-1.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                       >
                         {products.map((p) => {
                           const s = getStockQty(formBranchId, p.id);
                           return (
                             <option key={p.id} value={p.id}>
-                              {p.name} ({formatIdr(p.price)}) — Stok: {s}
+                              {p.name} ({formatIdr(p.price)}) &mdash; Stok: {s}
                             </option>
                           );
                         })}
@@ -532,7 +543,7 @@ export default function OrdersPage() {
                           next[idx].quantity = Number(e.target.value);
                           setItems(next);
                         }}
-                        className="w-20 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-center"
+                        className="w-20 rounded-lg bg-[#131c31] border border-[#24324d] px-2.5 py-1.5 text-sm text-center tabular-nums text-slate-100 focus:outline-none focus:border-blue-500"
                       />
                       {items.length > 1 && (
                         <button
@@ -540,9 +551,9 @@ export default function OrdersPage() {
                           onClick={() =>
                             setItems(items.filter((_, i) => i !== idx))
                           }
-                          className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50"
+                          className="rounded-lg p-1.5 text-red-400 hover:bg-red-500/15 cursor-pointer"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       )}
                     </div>
@@ -551,13 +562,13 @@ export default function OrdersPage() {
               </div>
 
               {/* Optional Receipt Upload */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Bukti Pembayaran / Resi (Opsional — Cloud Object Storage)
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-slate-400">
+                  Bukti Pembayaran / Resi (Opsional &mdash; Cloud Object Storage)
                 </label>
                 <div className="flex items-center gap-3">
-                  <label className="inline-flex items-center gap-2 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/40 px-4 py-2 text-xs font-medium text-indigo-700 hover:bg-indigo-50 cursor-pointer">
-                    <CloudUpload className="h-4 w-4" />
+                  <label className="inline-flex items-center gap-2 rounded-lg border border-dashed border-blue-500/40 bg-blue-500/10 px-4 py-2 text-xs font-medium text-blue-300 hover:bg-blue-500/20 cursor-pointer">
+                    <Upload className="w-4 h-4" />
                     {uploadingReceipt
                       ? "Mengunggah..."
                       : receiptUrl
@@ -571,17 +582,17 @@ export default function OrdersPage() {
                     />
                   </label>
                   {receiptUrl && (
-                    <span className="text-xs text-emerald-600 font-medium">
-                      ✓ Tersimpan di Cloud Storage
+                    <span className="text-xs text-emerald-400 font-medium">
+                      Tersimpan di Cloud Storage
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-between pt-3 border-t border-[#24324d]">
                 <div>
-                  <span className="text-xs text-slate-500">Total Tagihan:</span>
-                  <p className="text-lg font-bold text-indigo-700">
+                  <span className="text-xs text-slate-400">Total Tagihan:</span>
+                  <p className="text-lg font-bold text-emerald-400 tabular-nums">
                     {formatIdr(computedTotal)}
                   </p>
                 </div>
@@ -589,14 +600,14 @@ export default function OrdersPage() {
                   <button
                     type="button"
                     onClick={() => setCreateOpen(false)}
-                    className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={saving || uploadingReceipt}
-                    className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
+                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-500 hover:bg-blue-600 text-white disabled:opacity-50 cursor-pointer"
                   >
                     {saving ? "Memproses..." : "Simpan & Potong Stok"}
                   </button>
@@ -609,52 +620,56 @@ export default function OrdersPage() {
 
       {/* Detail Order Modal */}
       {detailOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#24324d] flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-900 font-mono">
+                <h3 className="text-base font-bold text-blue-400 font-mono">
                   {detailOrder.orderNumber}
                 </h3>
-                <p className="text-xs text-slate-500">
-                  {detailOrder.branchName} • {detailOrder.channel}
+                <p className="text-xs text-slate-400">
+                  {detailOrder.branchName} &bull; {detailOrder.channel}
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setDetailOrder(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 cursor-pointer"
               >
-                <X className="h-5 w-5" />
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 space-y-4 text-sm">
+            <div className="p-5 space-y-4 text-xs sm:text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-500">Pelanggan</span>
-                <span className="font-semibold text-slate-900">
+                <span className="text-slate-400">Pelanggan</span>
+                <span className="font-semibold text-slate-100">
                   {detailOrder.customerName}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Diinput oleh</span>
-                <span className="text-slate-700">
+                <span className="text-slate-400">Diinput oleh</span>
+                <span className="text-slate-200">
                   {detailOrder.createdByName}
                 </span>
               </div>
 
-              <div className="border-t border-slate-100 pt-3 space-y-2">
+              <div className="border-t border-[#24324d] pt-3 space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Rincian Produk
                 </p>
                 {detailOrder.items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between text-xs py-1 border-b border-slate-100 last:border-0"
+                    className="flex justify-between text-xs py-1.5 border-b border-[#1e293b] last:border-0"
                   >
-                    <span>
-                      <strong>{item.quantity}x</strong> {item.productName}{" "}
-                      <span className="text-slate-400">({item.sku})</span>
+                    <span className="text-slate-200">
+                      <strong className="text-blue-400">{item.quantity}x</strong>{" "}
+                      {item.productName}{" "}
+                      <span className="font-mono text-slate-400">
+                        ({item.sku})
+                      </span>
                     </span>
-                    <span className="font-semibold">
+                    <span className="font-semibold tabular-nums text-emerald-400">
                       {formatIdr(item.subtotal)}
                     </span>
                   </div>
@@ -662,22 +677,22 @@ export default function OrdersPage() {
               </div>
 
               {detailOrder.receiptImageUrl && (
-                <div className="border-t border-slate-100 pt-3">
-                  <p className="text-xs font-semibold text-slate-500 mb-2">
+                <div className="border-t border-[#24324d] pt-3">
+                  <p className="text-xs font-semibold text-slate-400 mb-2">
                     Bukti Resi (Cloud Object Storage)
                   </p>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={detailOrder.receiptImageUrl}
                     alt="Bukti Resi"
-                    className="max-h-48 rounded-xl border border-slate-200 object-contain"
+                    className="max-h-48 rounded-lg border border-[#24324d] object-contain bg-[#0b1120]"
                   />
                 </div>
               )}
 
-              <div className="flex justify-between items-center pt-3 border-t border-slate-200">
-                <span className="font-semibold text-slate-700">Total</span>
-                <span className="text-lg font-bold text-indigo-700">
+              <div className="flex justify-between items-center pt-3 border-t border-[#24324d]">
+                <span className="font-semibold text-slate-300">Total</span>
+                <span className="text-lg font-bold text-emerald-400 tabular-nums">
                   {formatIdr(detailOrder.totalAmount)}
                 </span>
               </div>

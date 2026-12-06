@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, Cloud, Lock, UserPlus } from "lucide-react";
+import { Laptop, Lock, Mail, User } from "lucide-react";
 
 export default function CustomerLoginPage() {
   const router = useRouter();
@@ -46,82 +46,115 @@ export default function CustomerLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10">
-      <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-2xl sm:p-9">
-        <Link href="/shop" className="mb-8 flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white">
-            <Cloud className="h-6 w-6" />
-          </span>
-          <span>
-            <span className="block font-bold text-slate-900">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#0b1120] text-slate-100">
+      <div className="w-full max-w-md bg-[#131c31] border border-[#24324d] rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+        <div className="text-center space-y-2">
+          <Link href="/shop" className="inline-flex flex-col items-center gap-2">
+            <div className="w-12 h-12 rounded-xl bg-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
+              <Laptop className="w-6 h-6" />
+            </div>
+            <h1 className="text-xl font-bold tracking-tight text-slate-50">
               AuraTech Store
-            </span>
-            <span className="block text-xs text-slate-500">
-              Portal Pelanggan
-            </span>
-          </span>
-        </Link>
+            </h1>
+          </Link>
+          <p className="text-xs text-slate-400">
+            PT AuraTech Commerce Indonesia &mdash; Portal Pelanggan Toko Laptop
+          </p>
+        </div>
 
-        <h1 className="text-2xl font-bold text-slate-900">
-          {registering ? "Buat akun pelanggan" : "Login pelanggan"}
-        </h1>
-        <p className="mt-2 text-sm leading-6 text-slate-500">
-          Gunakan portal ini untuk akun pelanggan. Akun admin dan staf masuk
-          melalui portal terpisah.
-        </p>
+        <div className="grid grid-cols-2 p-1 rounded-lg bg-[#0b1120] border border-[#24324d] text-xs">
+          <button
+            type="button"
+            onClick={() => {
+              setRegistering(false);
+              setError("");
+            }}
+            className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+              !registering
+                ? "bg-blue-500 text-white"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            Masuk (Login)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setRegistering(true);
+              setError("");
+            }}
+            className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+              registering
+                ? "bg-blue-500 text-white"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            Daftar Akun
+          </button>
+        </div>
 
         {error && (
-          <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          <div className="rounded-lg px-3.5 py-2.5 text-xs border bg-red-500/10 border-red-500/30 text-red-300">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           {registering && (
-            <div>
+            <div className="space-y-1.5">
               <label
                 htmlFor="fullName"
-                className="mb-1.5 block text-xs font-semibold text-slate-700"
+                className="block text-xs font-medium text-slate-400"
               >
-                Nama lengkap
+                Nama Lengkap
               </label>
-              <input
-                id="fullName"
-                required
-                maxLength={120}
-                autoComplete="name"
-                value={fullName}
-                onChange={(event) => setFullName(event.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-              />
+              <div className="relative">
+                <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  id="fullName"
+                  required
+                  maxLength={120}
+                  autoComplete="name"
+                  value={fullName}
+                  onChange={(event) => setFullName(event.target.value)}
+                  placeholder="Masukkan nama lengkap"
+                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                />
+              </div>
             </div>
           )}
-          <div>
+
+          <div className="space-y-1.5">
             <label
               htmlFor="email"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
+              className="block text-xs font-medium text-slate-400"
             >
               Email
             </label>
-            <input
-              id="email"
-              required
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-              placeholder="nama@email.com"
-            />
+            <div className="relative">
+              <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                id="email"
+                required
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="nama@email.com"
+                className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+              />
+            </div>
           </div>
-          <div>
+
+          <div className="space-y-1.5">
             <label
               htmlFor="password"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
+              className="block text-xs font-medium text-slate-400"
             >
               Password {registering && "(minimal 6 karakter)"}
             </label>
             <div className="relative">
+              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 id="password"
                 required
@@ -130,53 +163,42 @@ export default function CustomerLoginPage() {
                 autoComplete={registering ? "new-password" : "current-password"}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                placeholder="Masukkan sandi"
+                className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
               />
-              <Lock className="absolute right-3.5 top-3 h-4 w-4 text-slate-400" />
             </div>
           </div>
+
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60"
+            className="w-full rounded-lg py-2.5 text-sm font-semibold bg-blue-500 hover:bg-blue-600 text-white transition-colors disabled:opacity-50 cursor-pointer"
           >
             {loading
               ? "Memproses..."
               : registering
-                ? "Daftar dan masuk"
-                : "Masuk sebagai pelanggan"}
-            {registering ? (
-              <UserPlus className="h-4 w-4" />
-            ) : (
-              <ArrowRight className="h-4 w-4" />
-            )}
+                ? "Daftar & Masuk ke Toko"
+                : "Masuk sebagai Pelanggan"}
           </button>
         </form>
 
-        <button
-          type="button"
-          onClick={() => {
-            setRegistering(!registering);
-            setError("");
-          }}
-          className="mt-5 w-full text-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
-        >
-          {registering
-            ? "Sudah punya akun? Login"
-            : "Belum punya akun? Daftar pelanggan"}
-        </button>
-        <div className="mt-6 flex justify-between border-t border-slate-100 pt-5 text-xs">
-          <Link href="/shop" className="font-semibold text-slate-500 hover:text-indigo-600">
-            Kembali ke toko
+        <div className="pt-3 border-t border-[#24324d] flex justify-between text-xs">
+          <Link href="/shop" className="text-slate-400 hover:text-slate-200">
+            &larr; Kembali ke Toko
           </Link>
           <Link
             href="/login/admin"
-            className="font-semibold text-slate-500 hover:text-indigo-600"
+            className="font-semibold text-blue-400 hover:text-blue-300"
           >
-            Portal admin
+            Portal Admin
           </Link>
         </div>
-      </section>
-    </main>
+
+        <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-1">
+          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          <span>Toko Laptop Resmi &bull; Akses Aman HTTPS</span>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Edit3, Plus, ShieldAlert, Trash2, X } from "lucide-react";
+import { Plus, ShieldAlert, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ROLE_BADGE_CLASSES, ROLE_LABELS } from "@/lib/format";
 import type { Branch, PublicUser, Role } from "@/lib/types";
@@ -146,145 +146,157 @@ export default function UsersPage() {
   return (
     <AppShell
       title="IAM & Manajemen Pengguna"
-      subtitle="Kontrol akses berbasis peran (Role-Based Access Control) sesuai arsitektur keamanan cloud"
+      subtitle="Kontrol akses berbasis peran (RBAC) untuk Super Admin, Manager Cabang, Staff, dan Pelanggan"
       onUserLoaded={(u) => setCurrentUser(u)}
     >
       {currentUser && currentUser.role !== "super_admin" ? (
-        <div className="rounded-2xl bg-rose-50 border border-rose-200 p-8 text-center space-y-2">
-          <ShieldAlert className="h-8 w-8 text-rose-600 mx-auto" />
-          <h2 className="text-base font-bold text-rose-900">
+        <div className="bg-[#131c31] border border-red-500/30 rounded-xl p-8 text-center space-y-2">
+          <ShieldAlert className="w-8 h-8 text-red-400 mx-auto" />
+          <h2 className="text-base font-bold text-slate-50">
             Akses Dibatasi Kebijakan IAM
           </h2>
-          <p className="text-sm text-rose-700">
-            Hanya peran <strong>Super Admin (CEO)</strong> yang diizinkan
-            mengelola akun dan hak akses pengguna.
+          <p className="text-xs sm:text-sm text-slate-400">
+            Hanya peran <strong className="text-slate-100">Super Admin (CEO)</strong>{" "}
+            yang diizinkan mengelola akun dan hak akses pengguna.
           </p>
         </div>
       ) : (
-        <div className="space-y-6">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div className="inline-flex w-fit rounded-xl border border-slate-200 bg-white p-1">
+        <div className="space-y-4">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="inline-flex w-fit rounded-lg border border-[#24324d] bg-[#0b1120] p-1">
               <button
                 type="button"
                 onClick={() => setUserList("employees")}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   userList === "employees"
-                    ? "bg-indigo-600 text-white"
-                    : "text-slate-600 hover:bg-slate-50"
+                    ? "bg-blue-500 text-white"
+                    : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                Admin &amp; Staf ({users.filter((user) => user.role !== "customer").length})
+                Admin &amp; Staf (
+                {users.filter((user) => user.role !== "customer").length})
               </button>
               <button
                 type="button"
                 onClick={() => setUserList("customers")}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   userList === "customers"
-                    ? "bg-emerald-600 text-white"
-                    : "text-slate-600 hover:bg-slate-50"
+                    ? "bg-blue-500 text-white"
+                    : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                User / Pelanggan ({users.filter((user) => user.role === "customer").length})
+                User / Pelanggan (
+                {users.filter((user) => user.role === "customer").length})
               </button>
             </div>
+
             {userList === "employees" ? (
               <button
+                type="button"
                 onClick={openCreate}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
               >
-                <Plus className="h-4 w-4" />
-                Tambah Akun Admin/Staf
+                <Plus className="w-4 h-4" />
+                <span>Tambah Akun Admin/Staf</span>
               </button>
             ) : (
-              <p className="text-xs text-slate-500">
-                Akun pelanggan dibuat dari portal <strong>/login/user</strong>.
+              <p className="text-xs text-slate-400">
+                Akun pelanggan dibuat dari portal{" "}
+                <strong className="font-mono text-blue-400">/login/user</strong>.
               </p>
             )}
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full text-left border-collapse min-w-[760px]">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    <th className="px-5 py-3.5">Nama Lengkap</th>
-                    <th className="px-5 py-3.5">Email</th>
-                    <th className="px-5 py-3.5">Peran (RBAC)</th>
-                    <th className="px-5 py-3.5">Penempatan Cabang</th>
-                    <th className="px-5 py-3.5">Status</th>
-                    <th className="px-5 py-3.5 text-right">Aksi</th>
+                  <tr className="border-b border-[#24324d] bg-[#0e1629] text-xs text-slate-400">
+                    <th className="py-3 px-4 font-medium">Nama Lengkap</th>
+                    <th className="py-3 px-3 font-medium">Email</th>
+                    <th className="py-3 px-3 font-medium">Peran (RBAC)</th>
+                    <th className="py-3 px-3 font-medium">Penempatan Cabang</th>
+                    <th className="py-3 px-3 font-medium text-center">
+                      Status
+                    </th>
+                    <th className="py-3 px-4 font-medium text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
+                <tbody className="divide-y divide-[#1e293b] text-xs sm:text-sm">
                   {loading ? (
                     <tr>
                       <td
                         colSpan={6}
-                        className="px-5 py-10 text-center text-slate-400"
+                        className="py-8 text-center text-xs text-slate-400"
                       >
                         Memuat pengguna...
                       </td>
                     </tr>
+                  ) : visibleUsers.length === 0 ? (
+                    <tr>
+                      <td
+                        colSpan={6}
+                        className="py-8 text-center text-xs text-slate-400"
+                      >
+                        {userList === "customers"
+                          ? "Belum ada akun pelanggan terdaftar."
+                          : "Belum ada akun admin atau staf."}
+                      </td>
+                    </tr>
                   ) : (
-                    visibleUsers.length === 0 ? (
-                      <tr>
-                        <td
-                          colSpan={6}
-                          className="px-5 py-10 text-center text-slate-400"
-                        >
-                          {userList === "customers"
-                            ? "Belum ada akun pelanggan terdaftar."
-                            : "Belum ada akun admin atau staf."}
-                        </td>
-                      </tr>
-                    ) : visibleUsers.map((u) => (
-                      <tr key={u.id} className="hover:bg-slate-50/70">
-                        <td className="px-5 py-3.5 font-semibold text-slate-900">
+                    visibleUsers.map((u) => (
+                      <tr
+                        key={u.id}
+                        className="hover:bg-[#1a2540]/60 transition-colors"
+                      >
+                        <td className="py-3 px-4 font-semibold text-xs text-slate-100">
                           {u.fullName}
                         </td>
-                        <td className="px-5 py-3.5 text-xs text-slate-600">
+                        <td className="py-3 px-3 text-xs font-mono text-slate-400">
                           {u.email}
                         </td>
-                        <td className="px-5 py-3.5">
+                        <td className="py-3 px-3">
                           <span
-                            className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md border ${ROLE_BADGE_CLASSES[u.role]}`}
+                            className={`inline-block text-xs font-medium px-2 py-0.5 rounded-md border ${ROLE_BADGE_CLASSES[u.role]}`}
                           >
                             {ROLE_LABELS[u.role]}
                           </span>
                         </td>
-                        <td className="px-5 py-3.5 text-xs text-slate-700">
+                        <td className="py-3 px-3 text-xs text-slate-300">
                           {u.branchName}
                         </td>
-                        <td className="px-5 py-3.5">
+                        <td className="py-3 px-3 text-center">
                           <span
-                            className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
+                            className={`text-xs px-2 py-0.5 rounded-md font-medium border ${
                               u.isActive
-                                ? "bg-emerald-50 text-emerald-700"
-                                : "bg-slate-100 text-slate-500"
+                                ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                                : "bg-red-500/15 text-red-400 border-red-500/30"
                             }`}
                           >
                             {u.isActive ? "Aktif" : "Nonaktif"}
                           </span>
                         </td>
-                        <td className="px-5 py-3.5 text-right">
+                        <td className="py-3 px-4 text-right whitespace-nowrap">
                           {u.role === "customer" ? (
-                            <span className="text-xs text-slate-400">
+                            <span className="text-xs text-slate-500">
                               Akun pelanggan
                             </span>
                           ) : (
                             <div className="inline-flex items-center gap-1.5">
                               <button
+                                type="button"
                                 onClick={() => openEdit(u)}
-                                className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
+                                className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                               >
-                                <Edit3 className="h-4 w-4" />
+                                Edit
                               </button>
                               {u.id !== currentUser?.id && (
                                 <button
+                                  type="button"
                                   onClick={() => handleDelete(u)}
-                                  className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                                  className="px-2.5 py-1 rounded-md text-xs font-medium bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 cursor-pointer"
                                 >
-                                  <Trash2 className="h-4 w-4" />
+                                  Hapus
                                 </button>
                               )}
                             </div>
@@ -301,41 +313,42 @@ export default function UsersPage() {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#131c31] border border-[#24324d] rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#24324d] flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-50">
                 {editing ? "Edit Akun Pengguna" : "Tambah Akun IAM"}
               </h3>
               <button
+                type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 cursor-pointer"
               >
-                <X className="h-5 w-5" />
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSave} className="p-6 space-y-4">
+            <form onSubmit={handleSave} className="p-5 space-y-4">
               {error && (
-                <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+                <div className="rounded-lg px-3 py-2 text-xs bg-red-500/10 border border-red-500/30 text-red-300">
                   {error}
                 </div>
               )}
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-400">
                   Nama Lengkap
                 </label>
                 <input
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               {!editing && (
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Email Perusahaan
                   </label>
                   <input
@@ -344,13 +357,13 @@ export default function UsersPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nama@auracommerce.id"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               )}
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-slate-400">
                   {editing
                     ? "Password Baru (Kosongkan jika tidak diubah)"
                     : "Password (Min. 6 karakter)"}
@@ -360,19 +373,19 @@ export default function UsersPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-slate-400">
                     Peran (Role)
                   </label>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as Role)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+                    className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   >
                     <option value="super_admin">Super Admin (CEO)</option>
                     <option value="branch_manager">Manager Cabang</option>
@@ -381,18 +394,18 @@ export default function UsersPage() {
                 </div>
 
                 {role !== "super_admin" && (
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <div className="space-y-1">
+                    <label className="block text-xs font-medium text-slate-400">
                       Cabang Tugas
                     </label>
                     <select
                       value={branchId}
                       onChange={(e) => setBranchId(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+                      className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                     >
                       {branches.map((b) => (
                         <option key={b.id} value={b.id}>
-                          {b.code} — {b.city}
+                          {b.code} &mdash; {b.city}
                         </option>
                       ))}
                     </select>
@@ -401,28 +414,29 @@ export default function UsersPage() {
               </div>
 
               {editing && (
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-medium text-slate-200 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isActive}
                     onChange={(e) => setIsActive(e.target.checked)}
+                    className="accent-blue-500"
                   />
-                  Akun Aktif
+                  <span>Akun Aktif</span>
                 </label>
               )}
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="pt-3 border-t border-[#24324d] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-500 hover:bg-blue-600 text-white disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Menyimpan..." : "Simpan Akun"}
                 </button>
