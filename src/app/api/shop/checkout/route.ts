@@ -13,6 +13,7 @@ export async function POST(req: NextRequest) {
       phone?: string;
       shippingAddress?: string;
       paymentMethod?: string;
+      paidAmount?: number;
       items?: Array<{ productId: string; quantity: number }>;
     };
 
@@ -21,6 +22,8 @@ export async function POST(req: NextRequest) {
     const phone = body.phone?.trim();
     const shippingAddress = body.shippingAddress?.trim();
     const paymentMethod = body.paymentMethod?.trim();
+    const isCod = paymentMethod?.toUpperCase().startsWith("COD") ?? false;
+    const paidAmount = isCod ? undefined : Number(body.paidAmount);
     const items = Array.isArray(body.items) ? body.items : [];
 
     if (
@@ -32,6 +35,12 @@ export async function POST(req: NextRequest) {
     ) {
       return jsonError(
         "Cabang, nama pembeli, alamat rumah, metode pembayaran, dan minimal 1 unit laptop wajib diisi.",
+        400,
+      );
+    }
+    if (!isCod && (!Number.isFinite(paidAmount) || (paidAmount ?? 0) <= 0)) {
+      return jsonError(
+        "Silakan ketik nominal pembayaran sesuai total tagihan.",
         400,
       );
     }
@@ -57,6 +66,8 @@ export async function POST(req: NextRequest) {
         : displayName,
       shippingAddress,
       paymentMethod,
+      paidAmount,
+      paymentStatus: isCod ? "Bayar di Tempat (COD)" : "Lunas",
       channel: "Website",
       items,
       createdBy: customer?.id || "public-web",

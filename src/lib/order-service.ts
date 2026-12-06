@@ -53,6 +53,8 @@ export async function createTransactionalOrder(
     customerName: string;
     shippingAddress?: string;
     paymentMethod?: string;
+    paidAmount?: number;
+    paymentStatus?: string;
     channel: OrderChannel;
     receiptImageUrl?: string;
     items: Array<{ productId: string; quantity: number }>;
@@ -65,6 +67,8 @@ export async function createTransactionalOrder(
     customerName,
     shippingAddress,
     paymentMethod,
+    paidAmount,
+    paymentStatus,
     channel,
     receiptImageUrl,
     items: rawItems,
@@ -119,6 +123,13 @@ export async function createTransactionalOrder(
 
   const orderNumber = buildNextOrderNumber(db.orders);
   const totalAmount = orderItems.reduce((sum, item) => sum + item.subtotal, 0);
+  if (paidAmount !== undefined) {
+    if (!Number.isFinite(paidAmount) || paidAmount < totalAmount) {
+      throw new Error(
+        `Nominal pembayaran kurang dari total tagihan (Rp ${totalAmount.toLocaleString("id-ID")}).`,
+      );
+    }
+  }
   const now = new Date().toISOString();
 
   const mutatedStocks: BranchStock[] = [];
@@ -145,6 +156,8 @@ export async function createTransactionalOrder(
     customerName,
     shippingAddress: shippingAddress?.trim() || "",
     paymentMethod: paymentMethod?.trim() || "",
+    paidAmount,
+    paymentStatus: paymentStatus?.trim() || "",
     channel,
     status: "Pending" as OrderStatus,
     totalAmount,

@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
+  Banknote,
+  Building2,
+  Check,
   CheckCircle2,
+  Copy,
   Cpu,
   CreditCard,
   Laptop,
@@ -11,14 +15,17 @@ import {
   MapPin,
   Minus,
   Plus,
+  QrCode,
   RefreshCw,
   Search,
   ShieldCheck,
   ShoppingBag,
   ShoppingCart,
   Trash2,
+  Wallet,
   X,
 } from "lucide-react";
+import { QrisCard } from "@/components/QrisCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { formatIdr } from "@/lib/format";
 import type { Branch, Category, Order, Product } from "@/lib/types";
@@ -33,39 +40,30 @@ interface CartItem {
   quantity: number;
 }
 
-const PAYMENT_GROUPS: Array<{
-  label: string;
-  options: Array<{ value: string; hint: string }>;
-}> = [
-  {
-    label: "E-Wallet",
-    options: [
-      { value: "DANA", hint: "Bayar instan via aplikasi DANA (0812-8800-9900)" },
-      { value: "GoPay", hint: "Bayar instan via GoPay / Gojek" },
-      { value: "OVO", hint: "Bayar instan via aplikasi OVO" },
-      { value: "ShopeePay", hint: "Bayar instan via ShopeePay" },
-      { value: "QRIS (Semua E-Wallet)", hint: "Scan QRIS dari semua e-wallet & mobile banking" },
-    ],
-  },
-  {
-    label: "Transfer Bank",
-    options: [
-      { value: "Transfer Bank BCA", hint: "BCA Virtual Account • 8801 0812 9900 123" },
-      { value: "Transfer Bank Mandiri", hint: "Mandiri Virtual Account • 8902 0812 9900 123" },
-      { value: "Transfer Bank BRI", hint: "BRI BRIVA • 7701 0812 9900 123" },
-      { value: "Transfer Bank BNI", hint: "BNI Virtual Account • 9880 0812 9900 123" },
-      { value: "Transfer Bank BSI", hint: "BSI Virtual Account • 9001 0812 9900 123" },
-    ],
-  },
-  {
-    label: "Lainnya",
-    options: [
-      { value: "COD (Bayar di Tempat)", hint: "Bayar tunai/QRIS saat kurir mengantar laptop ke rumah" },
-    ],
-  },
-];
+type PaymentCategory = "qris" | "ewallet" | "bank" | "cod";
 
-const ALL_PAYMENT_OPTIONS = PAYMENT_GROUPS.flatMap((g) => g.options);
+const EWALLET_LIST = [
+  { id: "DANA", name: "DANA", account: "0812-8800-9900" },
+  { id: "GoPay", name: "GoPay", account: "0812-8800-9901" },
+  { id: "OVO", name: "OVO", account: "0812-8800-9902" },
+  { id: "ShopeePay", name: "ShopeePay", account: "0812-8800-9903" },
+] as const;
+
+const BANK_LIST = [
+  { id: "BCA", name: "Bank BCA", va: "8801 0812 9900 123" },
+  { id: "Mandiri", name: "Bank Mandiri", va: "8902 0812 9900 123" },
+  { id: "BRI", name: "Bank BRI", va: "7701 0812 9900 123" },
+  { id: "BNI", name: "Bank BNI", va: "9880 0812 9900 123" },
+  { id: "BSI", name: "Bank BSI", va: "9001 0812 9900 123" },
+] as const;
+
+const QRIS_CHANNELS = [
+  "QRIS Universal (Semua E-Wallet & Bank)",
+  "QRIS via DANA",
+  "QRIS via GoPay",
+  "QRIS via BCA Mobile",
+  "QRIS via Mandiri Livin'",
+] as const;
 
 export default function ShopPage() {
   const [products, setProducts] = useState<ShopProduct[]>([]);
@@ -86,9 +84,17 @@ export default function ShopPage() {
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [shippingAddress, setShippingAddress] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<string>(
-    ALL_PAYMENT_OPTIONS[0].value,
+  const [paymentCategory, setPaymentCategory] =
+    useState<PaymentCategory>("qris");
+  const [qrisChannel, setQrisChannel] = useState<string>(QRIS_CHANNELS[0]);
+  const [selectedEwallet, setSelectedEwallet] = useState<string>(
+    EWALLET_LIST[0].id,
   );
+  const [ewalletUseQris, setEwalletUseQris] = useState(false);
+  const [selectedBank, setSelectedBank] = useState<string>(BANK_LIST[0].id);
+  const [bankUseQris, setBankUseQris] = useState(false);
+  const [paidAmountInput, setPaidAmountInput] = useState("");
+  const [copiedCode, setCopiedCode] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
   const [authError, setAuthError] = useState("");
@@ -251,9 +257,52 @@ export default function ShopPage() {
     setCart([]);
   }
 
+  const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
+  const cartTotal = cart.reduce(
+    (sum, i) => sum + i.product.price * i.quantity,
+    0,
+  );
+  const activeBranch = branches.find((b) => b.id === branchId);
+  const availableSkuCount = products.filter((p) => p.availableStock > 0).length;
+
+  const activeEwallet =
+    EWALLET_LIST.find((w) => w.id === selectedEwallet) ?? EWALLET_LIST[0];
+  const activeBank =
+    BANK_LIST.find((b) => b.id === selectedBank) ?? BANK_LIST[0];
+
+  const resolvedPaymentMethod =
+    paymentCategory === "qris"
+      ? qrisChannel
+      : paymentCategory === "ewallet"
+        ? ewalletUseQris
+          ? `QRIS E-Wallet (${activeEwallet.name})`
+          : `E-Wallet ${activeEwallet.name}`
+        : paymentCategory === "bank"
+          ? bankUseQris
+            ? `QRIS ${activeBank.name}`
+            : `Transfer ${activeBank.name} (VA)`
+          : "COD (Bayar di Tempat)";
+
+  const parsedPaidAmount = Number(paidAmountInput.replace(/\D/g, "")) || 0;
+  const isCod = paymentCategory === "cod";
+
+  function handleCopyCode(text: string) {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 1800);
+  }
+
   async function handleCheckout(e: React.FormEvent) {
     e.preventDefault();
     if (cart.length === 0) return;
+
+    if (!isCod && parsedPaidAmount < cartTotal) {
+      setCheckoutError(
+        `Nominal pembayaran kurang. Masukkan minimal ${formatIdr(cartTotal)}.`,
+      );
+      return;
+    }
+
     setSubmitting(true);
     setCheckoutError("");
     try {
@@ -265,7 +314,8 @@ export default function ShopPage() {
           customerName,
           phone,
           shippingAddress,
-          paymentMethod,
+          paymentMethod: resolvedPaymentMethod,
+          paidAmount: isCod ? undefined : parsedPaidAmount,
           items: cart.map((c) => ({
             productId: c.product.id,
             quantity: c.quantity,
@@ -282,7 +332,7 @@ export default function ShopPage() {
       setCustomerName("");
       setPhone("");
       setShippingAddress("");
-      setPaymentMethod(ALL_PAYMENT_OPTIONS[0].value);
+      setPaidAmountInput("");
       const refreshed = await fetchShop();
       setProducts(refreshed.products);
     } catch (err) {
@@ -293,14 +343,6 @@ export default function ShopPage() {
       setSubmitting(false);
     }
   }
-
-  const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
-  const cartTotal = cart.reduce(
-    (sum, i) => sum + i.product.price * i.quantity,
-    0,
-  );
-  const activeBranch = branches.find((b) => b.id === branchId);
-  const availableSkuCount = products.filter((p) => p.availableStock > 0).length;
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col">
@@ -798,12 +840,39 @@ export default function ShopPage() {
                         {confirmedOrder.orderNumber}
                       </strong>
                     </p>
+                    {confirmedOrder.paymentStatus && (
+                      <p>
+                        Status Pembayaran:{" "}
+                        <span className="inline-block px-2 py-0.5 rounded font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                          {confirmedOrder.paymentStatus}
+                        </span>
+                      </p>
+                    )}
                     {confirmedOrder.paymentMethod && (
                       <p>
                         Metode Pembayaran:{" "}
                         <strong className="text-[var(--text-main)]">
                           {confirmedOrder.paymentMethod}
                         </strong>
+                      </p>
+                    )}
+                    {typeof confirmedOrder.paidAmount === "number" && (
+                      <p>
+                        Nominal Dibayar:{" "}
+                        <strong className="tabular-nums text-[var(--text-main)]">
+                          {formatIdr(confirmedOrder.paidAmount)}
+                        </strong>
+                        {confirmedOrder.paidAmount >
+                          confirmedOrder.totalAmount && (
+                          <span className="text-[var(--text-muted)] ml-1.5">
+                            (Kembalian:{" "}
+                            {formatIdr(
+                              confirmedOrder.paidAmount -
+                                confirmedOrder.totalAmount,
+                            )}
+                            )
+                          </span>
+                        )}
                       </p>
                     )}
                     {confirmedOrder.shippingAddress && (
@@ -926,37 +995,310 @@ export default function ShopPage() {
                         className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-2 text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-medium text-[var(--text-muted)]">
+                    <div className="space-y-2.5 pt-1">
+                      <label className="block text-xs font-semibold text-[var(--text-main)]">
                         Metode Pembayaran{" "}
                         <span className="text-red-500">*</span>
                       </label>
-                      <div className="relative">
-                        <CreditCard className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
-                        <select
-                          required
-                          value={paymentMethod}
-                          onChange={(e) => setPaymentMethod(e.target.value)}
-                          className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] pl-9 pr-3 py-2 text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
-                        >
-                          {PAYMENT_GROUPS.map((group) => (
-                            <optgroup key={group.label} label={group.label}>
-                              {group.options.map((opt) => (
-                                <option key={opt.value} value={opt.value}>
-                                  {opt.value}
+
+                      {/* 4 Category Tabs: QRIS, E-Wallet, Transfer Bank, COD */}
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {(
+                          [
+                            { id: "qris", label: "QRIS", icon: QrCode },
+                            { id: "ewallet", label: "E-Wallet", icon: Wallet },
+                            { id: "bank", label: "Bank", icon: Building2 },
+                            { id: "cod", label: "COD", icon: Banknote },
+                          ] as const
+                        ).map((cat) => {
+                          const Icon = cat.icon;
+                          const active = paymentCategory === cat.id;
+                          return (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onClick={() => {
+                                setPaymentCategory(cat.id);
+                                setCheckoutError("");
+                              }}
+                              className={`flex flex-col items-center justify-center gap-1 rounded-lg border py-2 px-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-blue-600 border-blue-600 text-white dark:bg-blue-500 dark:border-blue-500"
+                                  : "bg-[var(--bg-page)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-blue-400"
+                              }`}
+                            >
+                              <Icon className="w-4 h-4" />
+                              <span>{cat.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* QRIS Tab */}
+                      {paymentCategory === "qris" && (
+                        <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-3">
+                          <div className="space-y-1">
+                            <span className="block text-[11px] font-medium text-[var(--text-muted)]">
+                              Pilih Kanal QRIS
+                            </span>
+                            <select
+                              value={qrisChannel}
+                              onChange={(e) => setQrisChannel(e.target.value)}
+                              className="w-full rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-main)] focus:outline-none focus:border-blue-500"
+                            >
+                              {QRIS_CHANNELS.map((ch) => (
+                                <option key={ch} value={ch}>
+                                  {ch}
                                 </option>
                               ))}
-                            </optgroup>
-                          ))}
-                        </select>
-                      </div>
-                      <p className="text-[11px] text-blue-600 dark:text-blue-400">
-                        {
-                          ALL_PAYMENT_OPTIONS.find(
-                            (o) => o.value === paymentMethod,
-                          )?.hint
-                        }
-                      </p>
+                            </select>
+                          </div>
+                          <QrisCard
+                            channelLabel={qrisChannel}
+                            amount={cartTotal}
+                          />
+                        </div>
+                      )}
+
+                      {/* E-Wallet Tab (with QRIS option inside E-Wallet) */}
+                      {paymentCategory === "ewallet" && (
+                        <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-3">
+                          <div className="grid grid-cols-2 gap-2">
+                            {EWALLET_LIST.map((w) => {
+                              const active = selectedEwallet === w.id;
+                              return (
+                                <button
+                                  key={w.id}
+                                  type="button"
+                                  onClick={() => setSelectedEwallet(w.id)}
+                                  className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                                    active
+                                      ? "bg-blue-50 border-blue-500 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+                                      : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-main)] hover:border-blue-400"
+                                  }`}
+                                >
+                                  {w.name}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px]">
+                            <button
+                              type="button"
+                              onClick={() => setEwalletUseQris(false)}
+                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
+                                !ewalletUseQris
+                                  ? "bg-blue-600 text-white dark:bg-blue-500"
+                                  : "text-[var(--text-muted)]"
+                              }`}
+                            >
+                              Nomor {activeEwallet.name}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEwalletUseQris(true)}
+                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
+                                ewalletUseQris
+                                  ? "bg-blue-600 text-white dark:bg-blue-500"
+                                  : "text-[var(--text-muted)]"
+                              }`}
+                            >
+                              QRIS {activeEwallet.name}
+                            </button>
+                          </div>
+
+                          {ewalletUseQris ? (
+                            <QrisCard
+                              channelLabel={`QRIS ${activeEwallet.name}`}
+                              amount={cartTotal}
+                            />
+                          ) : (
+                            <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
+                              <div>
+                                <p className="text-[11px] text-[var(--text-muted)]">
+                                  Transfer ke {activeEwallet.name} AuraTech
+                                </p>
+                                <p className="text-sm font-mono font-bold text-[var(--text-main)]">
+                                  {activeEwallet.account}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleCopyCode(activeEwallet.account)
+                                }
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer"
+                              >
+                                {copiedCode ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                    <span>Tersalin</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Salin</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Transfer Bank Tab (with VA & QRIS M-Banking option) */}
+                      {paymentCategory === "bank" && (
+                        <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-3">
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {BANK_LIST.map((b) => {
+                              const active = selectedBank === b.id;
+                              return (
+                                <button
+                                  key={b.id}
+                                  type="button"
+                                  onClick={() => setSelectedBank(b.id)}
+                                  className={`rounded-lg border px-2 py-2 text-center text-xs font-semibold transition-colors cursor-pointer ${
+                                    active
+                                      ? "bg-blue-50 border-blue-500 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+                                      : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-main)] hover:border-blue-400"
+                                  }`}
+                                >
+                                  {b.id}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px]">
+                            <button
+                              type="button"
+                              onClick={() => setBankUseQris(false)}
+                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
+                                !bankUseQris
+                                  ? "bg-blue-600 text-white dark:bg-blue-500"
+                                  : "text-[var(--text-muted)]"
+                              }`}
+                            >
+                              Virtual Account
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setBankUseQris(true)}
+                              className={`py-1.5 rounded-md font-semibold cursor-pointer ${
+                                bankUseQris
+                                  ? "bg-blue-600 text-white dark:bg-blue-500"
+                                  : "text-[var(--text-muted)]"
+                              }`}
+                            >
+                              QRIS {activeBank.id}
+                            </button>
+                          </div>
+
+                          {bankUseQris ? (
+                            <QrisCard
+                              channelLabel={`QRIS ${activeBank.name}`}
+                              amount={cartTotal}
+                            />
+                          ) : (
+                            <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2">
+                              <div className="min-w-0">
+                                <p className="text-[11px] text-[var(--text-muted)]">
+                                  No. Virtual Account {activeBank.name}
+                                </p>
+                                <p className="text-sm font-mono font-bold text-[var(--text-main)] truncate">
+                                  {activeBank.va}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyCode(activeBank.va)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer shrink-0"
+                              >
+                                {copiedCode ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                    <span>Tersalin</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Salin VA</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* COD Tab */}
+                      {paymentCategory === "cod" && (
+                        <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 text-xs text-[var(--text-muted)] leading-relaxed">
+                          <strong className="text-[var(--text-main)] block mb-0.5">
+                            Bayar di Tempat (COD)
+                          </strong>
+                          Pembayaran tunai atau QRIS langsung ke kurir resmi
+                          AuraTech saat unit laptop tiba di alamat rumah Anda.
+                        </div>
+                      )}
+
+                      {/* Editable Payment Amount Input (for non-COD) */}
+                      {!isCod && (
+                        <div className="rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <label
+                              htmlFor="paid-amount-input"
+                              className="text-xs font-semibold text-[var(--text-main)] flex items-center gap-1.5"
+                            >
+                              <CreditCard className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                              <span>Ketik Nominal Pembayaran (Rp)</span>
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPaidAmountInput(String(cartTotal))
+                              }
+                              className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 cursor-pointer"
+                            >
+                              Isi Nominal Pas
+                            </button>
+                          </div>
+                          <input
+                            id="paid-amount-input"
+                            type="number"
+                            min={1}
+                            required
+                            value={paidAmountInput}
+                            onChange={(e) => setPaidAmountInput(e.target.value)}
+                            placeholder={`Ketik ${cartTotal}`}
+                            className="w-full rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 text-sm font-bold tabular-nums text-[var(--text-main)] focus:outline-none focus:border-blue-500"
+                          />
+                          {!paidAmountInput ? (
+                            <p className="text-[11px] text-[var(--text-muted)]">
+                              Masukkan nominal bayar minimal{" "}
+                              <strong className="text-[var(--text-main)]">
+                                {formatIdr(cartTotal)}
+                              </strong>
+                            </p>
+                          ) : parsedPaidAmount < cartTotal ? (
+                            <p className="text-[11px] font-medium text-red-600 dark:text-red-400">
+                              Nominal masih kurang{" "}
+                              {formatIdr(cartTotal - parsedPaidAmount)}
+                            </p>
+                          ) : parsedPaidAmount === cartTotal ? (
+                            <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                              Nominal pas! Siap melakukan pembayaran via{" "}
+                              {resolvedPaymentMethod}.
+                            </p>
+                          ) : (
+                            <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                              Nominal valid &bull; Kembalian:{" "}
+                              {formatIdr(parsedPaidAmount - cartTotal)}
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </form>
                 </>
@@ -982,7 +1324,9 @@ export default function ShopPage() {
                   <CheckCircle2 className="w-4 h-4" />
                   {submitting
                     ? "Memproses Order ke Cloud..."
-                    : `Checkout ${formatIdr(cartTotal)}`}
+                    : isCod
+                      ? `Buat Pesanan COD (${formatIdr(cartTotal)})`
+                      : `Bayar & Buat Pesanan (${formatIdr(cartTotal)})`}
                 </button>
               </div>
             )}

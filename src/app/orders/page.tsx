@@ -666,6 +666,19 @@ export default function OrdersPage() {
                   </span>
                   <span className="font-semibold text-blue-600 dark:text-blue-400">
                     {detailOrder.paymentMethod}
+                    {detailOrder.paymentStatus
+                      ? ` (${detailOrder.paymentStatus})`
+                      : ""}
+                  </span>
+                </div>
+              )}
+              {typeof detailOrder.paidAmount === "number" && (
+                <div className="flex justify-between">
+                  <span className="text-[var(--text-muted)]">
+                    Nominal Dibayar
+                  </span>
+                  <span className="font-semibold tabular-nums text-[var(--text-main)]">
+                    {formatIdr(detailOrder.paidAmount)}
                   </span>
                 </div>
               )}

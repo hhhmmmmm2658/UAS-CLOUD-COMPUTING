@@ -555,13 +555,17 @@ async function cleanupLegacySupabaseRows(): Promise<void> {
 function encodeOrderReceiptMeta(o: Order): string {
   const paymentMethod = o.paymentMethod?.trim() || "";
   const shippingAddress = o.shippingAddress?.trim() || "";
+  const paidAmount = typeof o.paidAmount === "number" ? o.paidAmount : undefined;
+  const paymentStatus = o.paymentStatus?.trim() || "";
   const receiptImageUrl = o.receiptImageUrl?.trim() || "";
-  if (!paymentMethod && !shippingAddress) {
+  if (!paymentMethod && !shippingAddress && paidAmount === undefined && !paymentStatus) {
     return receiptImageUrl;
   }
   return `meta:${JSON.stringify({
     paymentMethod,
     shippingAddress,
+    paidAmount,
+    paymentStatus,
     receiptImageUrl,
   })}`;
 }
@@ -569,6 +573,8 @@ function encodeOrderReceiptMeta(o: Order): string {
 function decodeOrderReceiptMeta(raw: string | null | undefined): {
   paymentMethod: string;
   shippingAddress: string;
+  paidAmount?: number;
+  paymentStatus: string;
   receiptImageUrl: string;
 } {
   const val = raw || "";
@@ -577,18 +583,29 @@ function decodeOrderReceiptMeta(raw: string | null | undefined): {
       const parsed = JSON.parse(val.slice(5)) as {
         paymentMethod?: string;
         shippingAddress?: string;
+        paidAmount?: number;
+        paymentStatus?: string;
         receiptImageUrl?: string;
       };
       return {
         paymentMethod: parsed.paymentMethod || "",
         shippingAddress: parsed.shippingAddress || "",
+        paidAmount:
+          typeof parsed.paidAmount === "number" ? parsed.paidAmount : undefined,
+        paymentStatus: parsed.paymentStatus || "",
         receiptImageUrl: parsed.receiptImageUrl || "",
       };
     } catch {
       // Fallback to raw string if malformed
     }
   }
-  return { paymentMethod: "", shippingAddress: "", receiptImageUrl: val };
+  return {
+    paymentMethod: "",
+    shippingAddress: "",
+    paidAmount: undefined,
+    paymentStatus: "",
+    receiptImageUrl: val,
+  };
 }
 
 /** Load complete database snapshot from Supabase (if configured) or local JSON. */
@@ -698,6 +715,8 @@ export async function loadDb(): Promise<DatabaseSchema> {
         customerName: o.customer_name,
         shippingAddress: meta.shippingAddress,
         paymentMethod: meta.paymentMethod,
+        paidAmount: meta.paidAmount,
+        paymentStatus: meta.paymentStatus,
         channel: o.channel as OrderChannel,
         status: o.status as OrderStatus,
         totalAmount: Number(o.total_amount),
