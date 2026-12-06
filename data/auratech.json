@@ -9,36 +9,6 @@
       "branchId": null,
       "isActive": true,
       "createdAt": "2026-10-19T03:15:00.000Z"
-    },
-    {
-      "id": "usr-jkt",
-      "fullName": "Nadia Kusuma",
-      "email": "jakarta@auracommerce.id",
-      "passwordHash": "9ca86b8647e15b930a2301eeb5fae8f3:e06eb0beb13bee382a71c2e33ff8e177e943134d9c40efe8a1e8396462dabfe422ce406d910e1d87f22c0f43f43b15d2cf9736eabd8aa8ae1f40d90c21dc548f",
-      "role": "branch_manager",
-      "branchId": "br-jkt",
-      "isActive": true,
-      "createdAt": "2026-10-24T03:15:00.000Z"
-    },
-    {
-      "id": "usr-bdg",
-      "fullName": "Dimas Wijaya",
-      "email": "staff@auracommerce.id",
-      "passwordHash": "a7a6bdf14278836d25b45c9fec1a2a4f:2646693e16de3b4b592b361c462e0ae6902d35899855bbf9717db0aa12f4e6bfb5f33af28ed39405319b396c738856aceced30aaacef2b15182b64b60497d1a8",
-      "role": "staff",
-      "branchId": "br-bdg",
-      "isActive": true,
-      "createdAt": "2026-10-29T03:15:00.000Z"
-    },
-    {
-      "id": "usr-sby",
-      "fullName": "Sinta Maharani",
-      "email": "surabaya@auracommerce.id",
-      "passwordHash": "3b828f655b65fbb067483b82b2936960:ec0d20913b5f8b8d972a4a61ab5bfb4fc952c55b7157a9a7950eb9c6b02c48b5708b7a1945b79660fedd38d5dccbe82b654727481300c902c76004b7e4150185",
-      "role": "branch_manager",
-      "branchId": "br-sby",
-      "isActive": true,
-      "createdAt": "2026-11-01T03:15:00.000Z"
     }
   ],
   "branches": [
@@ -58,24 +28,6 @@
       "city": "Bandung",
       "address": "Bandung Electronic Center (BEC) Lt. 1 Blok B-12",
       "phone": "022-4205-3311",
-      "isActive": true
-    },
-    {
-      "id": "br-sby",
-      "code": "SBY-03",
-      "name": "AuraTech Store Surabaya",
-      "city": "Surabaya",
-      "address": "Jl. Kusuma Bangsa No. 116, Surabaya",
-      "phone": "031-5340-7722",
-      "isActive": true
-    },
-    {
-      "id": "br-mdn",
-      "code": "MDN-04",
-      "name": "AuraTech Store Medan",
-      "city": "Medan",
-      "address": "Plaza Medan Fair Lt. 4 No. 25, Medan",
-      "phone": "061-4150-6644",
       "isActive": true
     }
   ],
@@ -319,118 +271,6 @@
       "productId": "prd-8",
       "quantity": 14,
       "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-1",
-      "branchId": "br-sby",
-      "productId": "prd-1",
-      "quantity": 4,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-2",
-      "branchId": "br-sby",
-      "productId": "prd-2",
-      "quantity": 13,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-3",
-      "branchId": "br-sby",
-      "productId": "prd-3",
-      "quantity": 7,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-4",
-      "branchId": "br-sby",
-      "productId": "prd-4",
-      "quantity": 10,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-5",
-      "branchId": "br-sby",
-      "productId": "prd-5",
-      "quantity": 9,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-6",
-      "branchId": "br-sby",
-      "productId": "prd-6",
-      "quantity": 8,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-7",
-      "branchId": "br-sby",
-      "productId": "prd-7",
-      "quantity": 8,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-sby-prd-8",
-      "branchId": "br-sby",
-      "productId": "prd-8",
-      "quantity": 16,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-1",
-      "branchId": "br-mdn",
-      "productId": "prd-1",
-      "quantity": 6,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-2",
-      "branchId": "br-mdn",
-      "productId": "prd-2",
-      "quantity": 10,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-3",
-      "branchId": "br-mdn",
-      "productId": "prd-3",
-      "quantity": 3,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-4",
-      "branchId": "br-mdn",
-      "productId": "prd-4",
-      "quantity": 9,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-5",
-      "branchId": "br-mdn",
-      "productId": "prd-5",
-      "quantity": 11,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-6",
-      "branchId": "br-mdn",
-      "productId": "prd-6",
-      "quantity": 6,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-7",
-      "branchId": "br-mdn",
-      "productId": "prd-7",
-      "quantity": 14,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-mdn-prd-8",
-      "branchId": "br-mdn",
-      "productId": "prd-8",
-      "quantity": 10,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
     }
   ],
   "orders": [
@@ -494,7 +334,7 @@
     {
       "id": "ord-3",
       "orderNumber": "ORD-2026-0103",
-      "branchId": "br-sby",
+      "branchId": "br-jkt",
       "customerName": "Hendrik Gunawan",
       "channel": "Tokopedia",
       "status": "Selesai",
@@ -551,7 +391,7 @@
     {
       "id": "ord-5",
       "orderNumber": "ORD-2026-0105",
-      "branchId": "br-mdn",
+      "branchId": "br-bdg",
       "customerName": "Rizky Ramadhan",
       "channel": "Offline",
       "status": "Selesai",
@@ -632,7 +472,7 @@
     {
       "id": "ord-8",
       "orderNumber": "ORD-2026-0108",
-      "branchId": "br-sby",
+      "branchId": "br-jkt",
       "customerName": "Dewi Anggraini",
       "channel": "Tokopedia",
       "status": "Diproses",
@@ -746,28 +586,6 @@
       "createdAt": "2026-11-23T05:15:00.000Z"
     },
     {
-      "id": "log-seed-2-0",
-      "branchId": "br-sby",
-      "productId": "prd-1",
-      "userId": "usr-admin",
-      "userName": "Raka Pratama (CEO)",
-      "changeType": "OUT",
-      "quantityChange": -1,
-      "note": "Order ORD-2026-0103 (Tokopedia)",
-      "createdAt": "2026-11-24T06:15:00.000Z"
-    },
-    {
-      "id": "log-seed-2-1",
-      "branchId": "br-sby",
-      "productId": "prd-8",
-      "userId": "usr-admin",
-      "userName": "Raka Pratama (CEO)",
-      "changeType": "OUT",
-      "quantityChange": -1,
-      "note": "Order ORD-2026-0103 (Tokopedia)",
-      "createdAt": "2026-11-24T06:15:00.000Z"
-    },
-    {
       "id": "log-seed-3-0",
       "branchId": "br-jkt",
       "productId": "prd-3",
@@ -777,17 +595,6 @@
       "quantityChange": -2,
       "note": "Order ORD-2026-0104 (Offline)",
       "createdAt": "2026-11-26T07:15:00.000Z"
-    },
-    {
-      "id": "log-seed-4-0",
-      "branchId": "br-mdn",
-      "productId": "prd-5",
-      "userId": "usr-admin",
-      "userName": "Raka Pratama (CEO)",
-      "changeType": "OUT",
-      "quantityChange": -1,
-      "note": "Order ORD-2026-0105 (Offline)",
-      "createdAt": "2026-11-27T08:15:00.000Z"
     },
     {
       "id": "log-seed-5-0",
@@ -821,28 +628,6 @@
       "quantityChange": -1,
       "note": "Order ORD-2026-0107 (Website)",
       "createdAt": "2026-11-30T04:15:00.000Z"
-    },
-    {
-      "id": "log-seed-7-0",
-      "branchId": "br-sby",
-      "productId": "prd-5",
-      "userId": "usr-admin",
-      "userName": "Raka Pratama (CEO)",
-      "changeType": "OUT",
-      "quantityChange": -1,
-      "note": "Order ORD-2026-0108 (Tokopedia)",
-      "createdAt": "2026-12-01T05:15:00.000Z"
-    },
-    {
-      "id": "log-seed-7-1",
-      "branchId": "br-sby",
-      "productId": "prd-8",
-      "userId": "usr-admin",
-      "userName": "Raka Pratama (CEO)",
-      "changeType": "OUT",
-      "quantityChange": -1,
-      "note": "Order ORD-2026-0108 (Tokopedia)",
-      "createdAt": "2026-12-01T05:15:00.000Z"
     },
     {
       "id": "log-seed-8-0",
