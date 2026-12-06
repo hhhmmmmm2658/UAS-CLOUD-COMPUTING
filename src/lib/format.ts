@@ -44,16 +44,25 @@ export const ROLE_LABELS: Record<Role, string> = {
 };
 
 export const ROLE_BADGE_CLASSES: Record<Role, string> = {
-  super_admin: "bg-blue-500/15 text-blue-400 border-blue-500/30",
-  branch_manager: "bg-amber-500/15 text-amber-400 border-amber-500/30",
-  staff: "bg-[#1a2540] text-slate-300 border-[#24324d]",
-  customer: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+  super_admin:
+    "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/30",
+  branch_manager:
+    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30",
+  staff:
+    "bg-slate-100 text-slate-700 border-slate-200 dark:bg-[#1a2540] dark:text-slate-300 dark:border-[#24324d]",
+  customer:
+    "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30",
 };
 
 export const ORDER_STATUS_CLASSES: Record<OrderStatus, string> = {
-  Pending: "bg-amber-500/15 text-amber-400 border-amber-500/30",
-  Diproses: "bg-blue-500/15 text-blue-400 border-blue-500/30",
-  Dikirim: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  Selesai: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-  Batal: "bg-red-500/15 text-red-400 border-red-500/30",
+  Pending:
+    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30",
+  Diproses:
+    "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/30",
+  Dikirim:
+    "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30",
+  Selesai:
+    "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30",
+  Batal:
+    "bg-red-50 text-red-700 border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30",
 };

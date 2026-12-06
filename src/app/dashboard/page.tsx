@@ -154,17 +154,17 @@ export default function DashboardPage() {
     >
       <div className="space-y-6">
         {/* Filter & Refresh Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#131c31] border border-[#24324d] rounded-xl p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4">
           <div className="flex items-center gap-3">
-            <Building2 className="w-4 h-4 text-blue-400" />
-            <span className="text-xs font-medium text-slate-400">
+            <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <span className="text-xs font-medium text-[var(--text-muted)]">
               Cakupan Cabang:
             </span>
             {user?.role === "super_admin" ? (
               <select
                 value={branchId}
                 onChange={(e) => setBranchId(e.target.value)}
-                className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-1.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                className="rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs sm:text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
               >
                 <option value="all">Semua Cabang</option>
                 {data?.branches.map((b) => (
@@ -174,7 +174,7 @@ export default function DashboardPage() {
                 ))}
               </select>
             ) : (
-              <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-blue-500/15 text-blue-400 border border-blue-500/30">
+              <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/30">
                 Cabang Terkunci Sesuai IAM
               </span>
             )}
@@ -183,7 +183,7 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/reports"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Laporan</span>
@@ -192,7 +192,7 @@ export default function DashboardPage() {
               type="button"
               onClick={() => loadDashboard(branchId)}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-500 hover:bg-blue-600 text-white transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white transition-colors cursor-pointer disabled:opacity-50"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -204,80 +204,80 @@ export default function DashboardPage() {
 
         {/* 4 KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 space-y-2">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 Total Omzet Valid
               </span>
-              <span className="text-xs px-2 py-0.5 rounded-md font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span className="text-xs px-2 py-0.5 rounded-md font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30">
                 Omzet
               </span>
             </div>
-            <div className="text-2xl font-bold tabular-nums text-slate-50">
+            <div className="text-2xl font-bold tabular-nums text-[var(--text-main)]">
               {data ? formatIdr(data.kpis.totalRevenue) : "—"}
             </div>
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-[var(--text-muted)]">
               Dari {data?.kpis.totalOrdersCount ?? 0} order valid tercatat
             </div>
           </div>
 
-          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 space-y-2">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 Order Berjalan
               </span>
-              <span className="text-xs px-2 py-0.5 rounded-md font-medium bg-blue-500/15 text-blue-400 border border-blue-500/30">
+              <span className="text-xs px-2 py-0.5 rounded-md font-medium bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:border-blue-500/30">
                 Aktif
               </span>
             </div>
-            <div className="text-2xl font-bold tabular-nums text-slate-50">
+            <div className="text-2xl font-bold tabular-nums text-[var(--text-main)]">
               {data ? data.kpis.activeOrdersCount : "—"}
             </div>
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-[var(--text-muted)]">
               Pending, Diproses, atau Dikirim
             </div>
           </div>
 
-          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 space-y-2">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 Laptop Terlaris
               </span>
-              <span className="text-xs px-2 py-0.5 rounded-md font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span className="text-xs px-2 py-0.5 rounded-md font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30">
                 Top SKU
               </span>
             </div>
-            <div className="text-base font-bold text-slate-50 truncate pt-1">
+            <div className="text-base font-bold text-[var(--text-main)] truncate pt-1">
               {data?.kpis.topProduct?.name || "Belum ada penjualan"}
             </div>
-            <div className="text-xs text-slate-400 tabular-nums">
+            <div className="text-xs text-[var(--text-muted)] tabular-nums">
               {data?.kpis.topProduct
                 ? `${data.kpis.topProduct.qty} unit • ${formatShortIdr(data.kpis.topProduct.revenue)}`
                 : "0 unit terjual"}
             </div>
           </div>
 
-          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 space-y-2">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 Stok Menipis / Habis
               </span>
               <span
                 className={`text-xs px-2 py-0.5 rounded-md font-medium border ${
                   (data?.kpis.lowStockCount ?? 0) > 0
-                    ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
-                    : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                    ? "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30"
+                    : "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30"
                 }`}
               >
                 Alert
               </span>
             </div>
-            <div className="text-2xl font-bold tabular-nums text-slate-50">
+            <div className="text-2xl font-bold tabular-nums text-[var(--text-main)]">
               {data ? data.kpis.lowStockCount : "—"} SKU
             </div>
             <Link
               href="/inventory"
-              className="inline-block text-xs font-medium text-blue-400 hover:underline"
+              className="inline-block text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
             >
               Lihat detail stok kritis &rarr;
             </Link>
@@ -287,19 +287,19 @@ export default function DashboardPage() {
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* 14-day Revenue Bar Chart */}
-          <div className="lg:col-span-7 bg-[#131c31] border border-[#24324d] rounded-xl p-5 space-y-4">
+          <div className="lg:col-span-7 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold text-slate-100">
+                <h2 className="text-sm font-semibold text-[var(--text-main)]">
                   Tren Penjualan 14 Hari Terakhir
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--text-muted)]">
                   Arahkan kursor ke batang grafik untuk melihat omzet harian
                 </p>
               </div>
               {hoveredDay !== null && data?.dailyTrend[hoveredDay] && (
-                <div className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-1.5 text-xs text-slate-200 tabular-nums">
-                  <span className="font-semibold text-blue-400">
+                <div className="rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs text-[var(--text-main)] tabular-nums">
+                  <span className="font-semibold text-blue-600 dark:text-blue-400">
                     {data.dailyTrend[hoveredDay].label}:
                   </span>{" "}
                   {formatIdr(data.dailyTrend[hoveredDay].revenue)} (
@@ -308,7 +308,7 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <div className="h-52 flex items-end gap-1.5 sm:gap-2 pt-4 border-b border-[#24324d] pb-2">
+            <div className="h-52 flex items-end gap-1.5 sm:gap-2 pt-4 border-b border-[var(--border-subtle)] pb-2">
               {data?.dailyTrend.map((day, idx) => {
                 const heightPct = Math.max(
                   Math.round((day.revenue / maxDailyRev) * 100),
@@ -327,7 +327,7 @@ export default function DashboardPage() {
                         className={`w-full max-w-[32px] rounded-t-md transition-all ${
                           day.revenue > 0
                             ? "bg-blue-500 group-hover:bg-blue-400"
-                            : "bg-[#0b1120]"
+                            : "bg-[var(--bg-page)]"
                         }`}
                       />
                     </div>
@@ -335,7 +335,7 @@ export default function DashboardPage() {
                 );
               })}
             </div>
-            <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
               <span>{data?.dailyTrend[0]?.label}</span>
               <span>{data?.dailyTrend[6]?.label}</span>
               <span>{data?.dailyTrend[13]?.label}</span>
@@ -343,13 +343,13 @@ export default function DashboardPage() {
           </div>
 
           {/* Branch Performance + Channels */}
-          <div className="lg:col-span-5 bg-[#131c31] border border-[#24324d] rounded-xl p-5 space-y-5">
+          <div className="lg:col-span-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-5">
             <div className="space-y-3">
               <div>
-                <h2 className="text-sm font-semibold text-slate-100">
+                <h2 className="text-sm font-semibold text-[var(--text-main)]">
                   Distribusi Omzet &amp; Stok per Cabang
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--text-muted)]">
                   Agregasi real-time dari cabang aktif
                 </p>
               </div>
@@ -364,15 +364,15 @@ export default function DashboardPage() {
                   return (
                     <div key={b.branchId} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-slate-200">
+                        <span className="font-medium text-[var(--text-main)]">
                           {b.code}{" "}
-                          <span className="text-slate-400">({b.city})</span>
+                          <span className="text-[var(--text-muted)]">({b.city})</span>
                         </span>
-                        <span className="font-mono tabular-nums text-slate-300">
+                        <span className="font-mono tabular-nums text-[var(--text-muted)]">
                           {formatShortIdr(b.revenue)} &bull; {b.totalUnits} unit
                         </span>
                       </div>
-                      <div className="w-full h-2.5 rounded-full bg-[#0b1120] overflow-hidden">
+                      <div className="w-full h-2.5 rounded-full bg-[var(--bg-page)] overflow-hidden">
                         <div
                           style={{ width: `${widthPct}%` }}
                           className={`h-full rounded-full transition-all duration-300 ${barClass}`}
@@ -384,20 +384,20 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#24324d]">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
+            <div className="pt-4 border-t border-[var(--border-subtle)]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
                 Kanal Omnichannel
               </h3>
               <div className="grid grid-cols-2 gap-2">
                 {data?.channelCounts.map((ch) => (
                   <div
                     key={ch.channel}
-                    className="rounded-lg bg-[#0b1120] border border-[#24324d] p-2.5"
+                    className="rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] p-2.5"
                   >
-                    <p className="text-xs font-semibold text-slate-100">
+                    <p className="text-xs font-semibold text-[var(--text-main)]">
                       {ch.channel}
                     </p>
-                    <p className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
+                    <p className="text-[11px] text-[var(--text-muted)] mt-0.5 tabular-nums">
                       {ch.count} order &bull; {formatShortIdr(ch.revenue)}
                     </p>
                   </div>
@@ -410,19 +410,19 @@ export default function DashboardPage() {
         {/* Bottom Row: Low Stock Alerts + Recent Orders & Stock Logs */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Recent Orders */}
-          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-5 space-y-3">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-slate-100">
+                <h2 className="text-sm font-semibold text-[var(--text-main)]">
                   Transaksi Order Terbaru
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--text-muted)]">
                   Order terbaru yang memotong stok cabang
                 </p>
               </div>
               <Link
                 href="/orders"
-                className="text-xs font-medium text-blue-400 hover:underline"
+                className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
               >
                 Lihat semua
               </Link>
@@ -431,26 +431,26 @@ export default function DashboardPage() {
               {data?.recentOrders.map((o) => (
                 <div
                   key={o.id}
-                  className="p-3 rounded-lg bg-[#0b1120] border border-[#24324d] flex items-center justify-between gap-3"
+                  className="p-3 rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-semibold text-blue-400">
+                      <span className="text-xs font-mono font-semibold text-blue-600 dark:text-blue-400">
                         {o.orderNumber}
                       </span>
-                      <span className="text-[10px] font-mono font-semibold bg-[#1a2540] border border-[#24324d] text-slate-200 px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] font-mono font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] px-1.5 py-0.5 rounded">
                         {o.branchCode}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[var(--text-muted)]">
                         {o.channel}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 truncate mt-0.5">
+                    <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
                       {o.customerName} &bull; {formatDateTime(o.createdAt)}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-xs font-bold text-emerald-400 tabular-nums">
+                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                       {formatIdr(o.totalAmount)}
                     </p>
                     <span
@@ -465,26 +465,26 @@ export default function DashboardPage() {
           </div>
 
           {/* Low Stock & Audit Trail */}
-          <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-5 space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-4">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-100">
+                  <h2 className="text-sm font-semibold text-[var(--text-main)]">
                     Peringatan Stok Menipis
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[var(--text-muted)]">
                     Stok di bawah batas minimum cabang
                   </p>
                 </div>
                 <Link
                   href="/inventory"
-                  className="text-xs font-medium text-blue-400 hover:underline"
+                  className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   Restock cabang
                 </Link>
               </div>
               {data?.lowStocks.length === 0 ? (
-                <div className="p-4 rounded-lg bg-[#0b1120] border border-[#24324d] text-xs text-center text-slate-400">
+                <div className="p-4 rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] text-xs text-center text-[var(--text-muted)]">
                   Semua stok laptop di cabang dalam kondisi aman.
                 </div>
               ) : (
@@ -492,17 +492,17 @@ export default function DashboardPage() {
                   {data?.lowStocks.slice(0, 4).map((item) => (
                     <div
                       key={item.id}
-                      className="p-2.5 rounded-lg bg-[#0b1120] border border-[#24324d] flex items-center justify-between gap-2"
+                      className="p-2.5 rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-100 truncate">
+                        <p className="text-xs font-semibold text-[var(--text-main)] truncate">
                           {item.productName}
                         </p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-[var(--text-muted)]">
                           {item.branchCode} &bull; SKU {item.sku}
                         </p>
                       </div>
-                      <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0 tabular-nums">
+                      <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30 shrink-0 tabular-nums">
                         Sisa {item.quantity} (Min {item.minStockAlert})
                       </span>
                     </div>
@@ -511,29 +511,29 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#24324d] space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Aktivitas Mutasi Stok Terakhir
               </h3>
               <div className="space-y-2">
                 {data?.recentLogs.slice(0, 4).map((log) => (
                   <div
                     key={log.id}
-                    className="flex items-center justify-between text-xs py-1.5 border-b border-[#1e293b] last:border-0"
+                    className="flex items-center justify-between text-xs py-1.5 border-b border-[var(--border-row)] last:border-0"
                   >
                     <div className="min-w-0 pr-3">
-                      <span className="font-semibold text-slate-100">
+                      <span className="font-semibold text-[var(--text-main)]">
                         [{log.branchCode}] {log.productName}
                       </span>
-                      <p className="text-[11px] text-slate-400 truncate">
+                      <p className="text-[11px] text-[var(--text-muted)] truncate">
                         {log.note} &bull; {log.userName}
                       </p>
                     </div>
                     <span
                       className={`px-2 py-0.5 rounded-md font-mono font-semibold border shrink-0 tabular-nums ${
                         log.quantityChange >= 0
-                          ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
-                          : "bg-red-500/15 text-red-400 border-red-500/30"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30"
+                          : "bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30"
                       }`}
                     >
                       {log.quantityChange >= 0

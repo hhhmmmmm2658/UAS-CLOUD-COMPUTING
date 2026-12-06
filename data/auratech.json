@@ -46,11 +46,6 @@
       "id": "cat-business",
       "name": "Laptop Bisnis & Creator",
       "slug": "laptop-bisnis-creator"
-    },
-    {
-      "id": "cat-acc",
-      "name": "Aksesoris & Periferal",
-      "slug": "aksesoris"
     }
   ],
   "products": [
@@ -131,32 +126,6 @@
       "imageUrl": "/api/placeholder?sku=LPT-MSI-006&label=MSI+Prestige+14&bg=334155",
       "minStockAlert": 5,
       "createdAt": "2026-11-15T03:15:00.000Z"
-    },
-    {
-      "id": "prd-7",
-      "sku": "ACC-LOG-007",
-      "brand": "Logitech",
-      "name": "Logitech MX Master 3S Wireless",
-      "specs": "8000 DPI Darkfield • Quiet Click • Multi-Device USB-C",
-      "warranty": "1 Tahun Resmi Logitech",
-      "categoryId": "cat-acc",
-      "price": 1599000,
-      "imageUrl": "/api/placeholder?sku=ACC-LOG-007&label=MX+Master+3S&bg=1e293b",
-      "minStockAlert": 10,
-      "createdAt": "2026-11-18T03:15:00.000Z"
-    },
-    {
-      "id": "prd-8",
-      "sku": "ACC-KEY-008",
-      "brand": "Keychron",
-      "name": "Keychron K2 Pro Mechanical QMK",
-      "specs": "75% Wireless Bluetooth/Wired • Hot-Swap Brown • PBT Keycaps",
-      "warranty": "1 Tahun Resmi",
-      "categoryId": "cat-acc",
-      "price": 1650000,
-      "imageUrl": "/api/placeholder?sku=ACC-KEY-008&label=Keychron+K2+Pro&bg=4c1d95",
-      "minStockAlert": 8,
-      "createdAt": "2026-11-21T03:15:00.000Z"
     }
   ],
   "branchStocks": [
@@ -203,20 +172,6 @@
       "updatedAt": "2026-12-02T03:15:00.000Z"
     },
     {
-      "id": "stk-br-jkt-prd-7",
-      "branchId": "br-jkt",
-      "productId": "prd-7",
-      "quantity": 30,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-jkt-prd-8",
-      "branchId": "br-jkt",
-      "productId": "prd-8",
-      "quantity": 24,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
       "id": "stk-br-bdg-prd-1",
       "branchId": "br-bdg",
       "productId": "prd-1",
@@ -257,20 +212,6 @@
       "productId": "prd-6",
       "quantity": 3,
       "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-bdg-prd-7",
-      "branchId": "br-bdg",
-      "productId": "prd-7",
-      "quantity": 19,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
-    },
-    {
-      "id": "stk-br-bdg-prd-8",
-      "branchId": "br-bdg",
-      "productId": "prd-8",
-      "quantity": 14,
-      "updatedAt": "2026-12-02T03:15:00.000Z"
     }
   ],
   "orders": [
@@ -281,7 +222,7 @@
       "customerName": "Budi Santoso",
       "channel": "Website",
       "status": "Selesai",
-      "totalAmount": 19098000,
+      "totalAmount": 17499000,
       "receiptImageUrl": "",
       "items": [
         {
@@ -292,15 +233,6 @@
           "quantity": 1,
           "unitPrice": 17499000,
           "subtotal": 17499000
-        },
-        {
-          "id": "oi-0-1",
-          "productId": "prd-7",
-          "productName": "Logitech MX Master 3S Wireless",
-          "sku": "ACC-LOG-007",
-          "quantity": 1,
-          "unitPrice": 1599000,
-          "subtotal": 1599000
         }
       ],
       "createdBy": "usr-admin",
@@ -338,7 +270,7 @@
       "customerName": "Hendrik Gunawan",
       "channel": "Tokopedia",
       "status": "Selesai",
-      "totalAmount": 28649000,
+      "totalAmount": 26999000,
       "receiptImageUrl": "",
       "items": [
         {
@@ -349,15 +281,6 @@
           "quantity": 1,
           "unitPrice": 26999000,
           "subtotal": 26999000
-        },
-        {
-          "id": "oi-2-1",
-          "productId": "prd-8",
-          "productName": "Keychron K2 Pro Mechanical QMK",
-          "sku": "ACC-KEY-008",
-          "quantity": 1,
-          "unitPrice": 1650000,
-          "subtotal": 1650000
         }
       ],
       "createdBy": "usr-admin",
@@ -419,7 +342,7 @@
       "customerName": "Maya Lestari",
       "channel": "Website",
       "status": "Dikirim",
-      "totalAmount": 17898000,
+      "totalAmount": 16299000,
       "receiptImageUrl": "",
       "items": [
         {
@@ -430,15 +353,6 @@
           "quantity": 1,
           "unitPrice": 16299000,
           "subtotal": 16299000
-        },
-        {
-          "id": "oi-5-1",
-          "productId": "prd-7",
-          "productName": "Logitech MX Master 3S Wireless",
-          "sku": "ACC-LOG-007",
-          "quantity": 1,
-          "unitPrice": 1599000,
-          "subtotal": 1599000
         }
       ],
       "createdBy": "usr-admin",
@@ -476,7 +390,7 @@
       "customerName": "Dewi Anggraini",
       "channel": "Tokopedia",
       "status": "Diproses",
-      "totalAmount": 13149000,
+      "totalAmount": 11499000,
       "receiptImageUrl": "",
       "items": [
         {
@@ -487,15 +401,6 @@
           "quantity": 1,
           "unitPrice": 11499000,
           "subtotal": 11499000
-        },
-        {
-          "id": "oi-7-1",
-          "productId": "prd-8",
-          "productName": "Keychron K2 Pro Mechanical QMK",
-          "sku": "ACC-KEY-008",
-          "quantity": 1,
-          "unitPrice": 1650000,
-          "subtotal": 1650000
         }
       ],
       "createdBy": "usr-admin",
@@ -564,17 +469,6 @@
       "createdAt": "2026-11-21T04:15:00.000Z"
     },
     {
-      "id": "log-seed-0-1",
-      "branchId": "br-jkt",
-      "productId": "prd-7",
-      "userId": "usr-admin",
-      "userName": "Raka Pratama (CEO)",
-      "changeType": "OUT",
-      "quantityChange": -1,
-      "note": "Order ORD-2026-0101 (Website)",
-      "createdAt": "2026-11-21T04:15:00.000Z"
-    },
-    {
       "id": "log-seed-1-0",
       "branchId": "br-bdg",
       "productId": "prd-4",
@@ -600,17 +494,6 @@
       "id": "log-seed-5-0",
       "branchId": "br-jkt",
       "productId": "prd-6",
-      "userId": "usr-admin",
-      "userName": "Raka Pratama (CEO)",
-      "changeType": "OUT",
-      "quantityChange": -1,
-      "note": "Order ORD-2026-0106 (Website)",
-      "createdAt": "2026-11-29T09:15:00.000Z"
-    },
-    {
-      "id": "log-seed-5-1",
-      "branchId": "br-jkt",
-      "productId": "prd-7",
       "userId": "usr-admin",
       "userName": "Raka Pratama (CEO)",
       "changeType": "OUT",

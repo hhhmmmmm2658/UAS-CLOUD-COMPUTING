@@ -18,6 +18,7 @@ import {
   Warehouse,
   X,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ROLE_LABELS } from "@/lib/format";
 import type { Branch, PublicUser } from "@/lib/types";
 
@@ -30,7 +31,7 @@ interface AppShellProps {
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard Analitik", icon: LayoutDashboard },
-  { href: "/products", label: "Produk & Katalog", icon: Package },
+  { href: "/products", label: "Katalog Laptop", icon: Package },
   { href: "/inventory", label: "Stok & Mutasi Cabang", icon: Warehouse },
   { href: "/orders", label: "Transaksi & Order", icon: ShoppingBag },
   { href: "/branches", label: "Cabang & Gudang", icon: Building2 },
@@ -97,7 +98,7 @@ export function AppShell({
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0b1120] text-slate-400 text-sm">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-page)] text-[var(--text-muted)] text-sm">
         Memuat AuraTech Ops...
       </div>
     );
@@ -115,17 +116,17 @@ export function AppShell({
     .toUpperCase();
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#0e1629] text-slate-100">
-      <div className="p-4 border-b border-[#24324d] flex items-center justify-between gap-2">
+    <div className="flex h-full flex-col bg-[var(--bg-header)] text-[var(--text-main)]">
+      <div className="p-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
         <Link href="/dashboard" className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-lg bg-blue-500 text-white flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-blue-600 dark:bg-blue-500 text-white flex items-center justify-center shrink-0">
             <Laptop className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="font-bold text-sm truncate text-slate-50">
+            <div className="font-bold text-sm truncate text-[var(--text-main)]">
               AuraTech Ops
             </div>
-            <div className="text-xs truncate text-slate-400">
+            <div className="text-xs truncate text-[var(--text-muted)]">
               PT AuraTech Commerce ID
             </div>
           </div>
@@ -133,7 +134,7 @@ export function AppShell({
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="lg:hidden p-1.5 rounded-md text-slate-400 hover:text-slate-100 cursor-pointer"
+          className="lg:hidden p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
           aria-label="Tutup Menu"
         >
           <X className="w-5 h-5" />
@@ -151,8 +152,8 @@ export function AppShell({
               onClick={() => setMobileOpen(false)}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                 active
-                  ? "bg-blue-500/15 text-blue-400 font-semibold"
-                  : "text-slate-400 hover:text-slate-100 hover:bg-[#131c31]"
+                  ? "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400 font-semibold"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)]"
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -162,10 +163,10 @@ export function AppShell({
         })}
       </nav>
 
-      <div className="p-3 border-t border-[#24324d] space-y-2.5">
+      <div className="p-3 border-t border-[var(--border-subtle)] space-y-2.5">
         <Link
           href="/shop"
-          className="w-full px-3 py-2 rounded-lg text-xs font-semibold bg-blue-500/15 border border-blue-500/30 text-blue-300 hover:bg-blue-500/25 flex items-center justify-center gap-1.5"
+          className="w-full px-3 py-2 rounded-lg text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 dark:bg-blue-500/15 dark:border-blue-500/30 dark:text-blue-300 dark:hover:bg-blue-500/25 flex items-center justify-center gap-1.5"
         >
           <Box className="w-3.5 h-3.5" />
           <span>Buka Toko Laptop</span>
@@ -174,14 +175,14 @@ export function AppShell({
 
         <div className="flex items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+            <div className="w-8 h-8 rounded-full bg-blue-600 dark:bg-blue-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
               {initials || "AT"}
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold truncate text-slate-100">
+              <div className="text-xs font-semibold truncate text-[var(--text-main)]">
                 {user.fullName}
               </div>
-              <div className="text-xs truncate text-slate-400">
+              <div className="text-xs truncate text-[var(--text-muted)]">
                 {ROLE_LABELS[user.role]}
                 {branch ? ` • ${branch.code}` : ""}
               </div>
@@ -191,7 +192,7 @@ export function AppShell({
             type="button"
             onClick={handleLogout}
             title="Keluar / Ganti Akun"
-            className="p-1.5 rounded-md border border-[#24324d] text-slate-400 hover:text-slate-100 cursor-pointer shrink-0"
+            className="p-1.5 rounded-md border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-red-600 dark:hover:text-red-400 cursor-pointer shrink-0"
           >
             <LogOut className="w-4 h-4" />
           </button>
@@ -201,9 +202,9 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#0b1120] text-slate-100">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden lg:block w-64 shrink-0 border-r border-[#24324d] lg:sticky lg:top-0 lg:h-screen">
+      <aside className="no-print hidden lg:block w-64 shrink-0 border-r border-[var(--border-subtle)] lg:sticky lg:top-0 lg:h-screen">
         {sidebarContent}
       </aside>
 
@@ -212,9 +213,9 @@ export function AppShell({
         <div className="no-print fixed inset-0 z-40 flex lg:hidden">
           <div
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
           />
-          <div className="relative z-50 w-64 h-full border-r border-[#24324d]">
+          <div className="relative z-50 w-64 h-full border-r border-[var(--border-subtle)]">
             {sidebarContent}
           </div>
         </div>
@@ -222,29 +223,32 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="no-print sticky top-0 z-20 bg-[#0b1120]/95 backdrop-blur border-b border-[#24324d] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <header className="no-print sticky top-0 z-20 bg-[var(--bg-header)]/95 backdrop-blur border-b border-[var(--border-subtle)] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-[#24324d] text-slate-200 cursor-pointer"
+              className="lg:hidden p-2 rounded-lg border border-[var(--border-subtle)] text-[var(--text-main)] cursor-pointer"
               aria-label="Buka Menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-bold tracking-tight truncate text-slate-50">
+              <h1 className="text-base sm:text-lg font-bold tracking-tight truncate text-[var(--text-main)]">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-xs text-slate-400 truncate">{subtitle}</p>
+                <p className="text-xs text-[var(--text-muted)] truncate">
+                  {subtitle}
+                </p>
               )}
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#131c31] border border-[#24324d] text-xs text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+            <ThemeToggle />
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0" />
               <span>
                 Cloud Synced &bull;{" "}
                 {branch ? `${branch.code} (${branch.city})` : "Multi-Cabang"}

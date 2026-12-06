@@ -59,7 +59,6 @@ export function buildSeedData(): DatabaseSchema {
       name: "Laptop Bisnis & Creator",
       slug: "laptop-bisnis-creator",
     },
-    { id: "cat-acc", name: "Aksesoris & Periferal", slug: "aksesoris" },
   ];
 
   const products: Product[] = [
@@ -141,32 +140,6 @@ export function buildSeedData(): DatabaseSchema {
       minStockAlert: 5,
       createdAt: daysAgoIso(18),
     },
-    {
-      id: "prd-7",
-      sku: "ACC-LOG-007",
-      brand: "Logitech",
-      name: "Logitech MX Master 3S Wireless",
-      specs: "8000 DPI Darkfield • Quiet Click • Multi-Device USB-C",
-      warranty: "1 Tahun Resmi Logitech",
-      categoryId: "cat-acc",
-      price: 1599000,
-      imageUrl: "/api/placeholder?sku=ACC-LOG-007&label=MX+Master+3S&bg=1e293b",
-      minStockAlert: 10,
-      createdAt: daysAgoIso(15),
-    },
-    {
-      id: "prd-8",
-      sku: "ACC-KEY-008",
-      brand: "Keychron",
-      name: "Keychron K2 Pro Mechanical QMK",
-      specs: "75% Wireless Bluetooth/Wired • Hot-Swap Brown • PBT Keycaps",
-      warranty: "1 Tahun Resmi",
-      categoryId: "cat-acc",
-      price: 1650000,
-      imageUrl: "/api/placeholder?sku=ACC-KEY-008&label=Keychron+K2+Pro&bg=4c1d95",
-      minStockAlert: 8,
-      createdAt: daysAgoIso(12),
-    },
   ];
 
   const users: UserProfile[] = [
@@ -190,8 +163,6 @@ export function buildSeedData(): DatabaseSchema {
       "prd-4": 4, // Low stock alert
       "prd-5": 18,
       "prd-6": 11,
-      "prd-7": 30,
-      "prd-8": 24,
     },
     "br-bdg": {
       "prd-1": 8,
@@ -200,8 +171,6 @@ export function buildSeedData(): DatabaseSchema {
       "prd-4": 12,
       "prd-5": 15,
       "prd-6": 3, // Low stock alert
-      "prd-7": 19,
-      "prd-8": 14,
     },
   };
 
@@ -234,10 +203,7 @@ export function buildSeedData(): DatabaseSchema {
       channel: "Website",
       status: "Selesai",
       daysAgo: 12,
-      items: [
-        { productId: "prd-2", qty: 1 },
-        { productId: "prd-7", qty: 1 },
-      ],
+      items: [{ productId: "prd-2", qty: 1 }],
     },
     {
       num: "ORD-2026-0102",
@@ -255,10 +221,7 @@ export function buildSeedData(): DatabaseSchema {
       channel: "Tokopedia",
       status: "Selesai",
       daysAgo: 9,
-      items: [
-        { productId: "prd-1", qty: 1 },
-        { productId: "prd-8", qty: 1 },
-      ],
+      items: [{ productId: "prd-1", qty: 1 }],
     },
     {
       num: "ORD-2026-0104",
@@ -285,10 +248,7 @@ export function buildSeedData(): DatabaseSchema {
       channel: "Website",
       status: "Dikirim",
       daysAgo: 4,
-      items: [
-        { productId: "prd-6", qty: 1 },
-        { productId: "prd-7", qty: 1 },
-      ],
+      items: [{ productId: "prd-6", qty: 1 }],
     },
     {
       num: "ORD-2026-0107",
@@ -306,10 +266,7 @@ export function buildSeedData(): DatabaseSchema {
       channel: "Tokopedia",
       status: "Diproses",
       daysAgo: 2,
-      items: [
-        { productId: "prd-5", qty: 1 },
-        { productId: "prd-8", qty: 1 },
-      ],
+      items: [{ productId: "prd-5", qty: 1 }],
     },
     {
       num: "ORD-2026-0109",
@@ -583,6 +540,16 @@ async function cleanupLegacySupabaseRows(): Promise<void> {
       .update({ is_active: false })
       .in("id", extraBranchIds);
   }
+
+  // Remove non-laptop accessories (Logitech mouse, Keychron keyboard, Accessories category)
+  const nonLaptopIds = ["prd-7", "prd-8"];
+  await sb
+    .from("order_items")
+    .delete()
+    .in("product_id", nonLaptopIds)
+    .like("order_id", "ord-%");
+  await sb.from("products").delete().in("id", nonLaptopIds);
+  await sb.from("categories").delete().eq("id", "cat-acc");
 }
 
 /** Load complete database snapshot from Supabase (if configured) or local JSON. */

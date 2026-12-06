@@ -154,15 +154,15 @@ export default function InventoryPage() {
     >
       <div className="space-y-6">
         {/* Filters */}
-        <div className="bg-[#131c31] border border-[#24324d] rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           <div className="relative flex-1 min-w-0">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari produk, SKU, atau cabang..."
-              className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+              className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] pl-9 pr-3 py-2 text-xs sm:text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
             />
           </div>
 
@@ -171,7 +171,7 @@ export default function InventoryPage() {
               <select
                 value={branchId}
                 onChange={(e) => setBranchId(e.target.value)}
-                className="rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                className="rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-2 text-xs sm:text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
               >
                 <option value="all">Semua Cabang</option>
                 {branches.map((b) => (
@@ -182,7 +182,7 @@ export default function InventoryPage() {
               </select>
             )}
 
-            <label className="inline-flex items-center gap-2 rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-xs font-medium text-slate-200 cursor-pointer">
+            <label className="inline-flex items-center gap-2 rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-main)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={onlyLow}
@@ -195,11 +195,11 @@ export default function InventoryPage() {
         </div>
 
         {/* Stock Table */}
-        <div className="bg-[#131c31] border border-[#24324d] rounded-xl overflow-hidden">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[760px]">
               <thead>
-                <tr className="border-b border-[#24324d] bg-[#0e1629] text-xs text-slate-400">
+                <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-header)] text-xs text-[var(--text-muted)]">
                   <th className="py-3 px-4 font-medium">Cabang</th>
                   <th className="py-3 px-3 font-medium">Produk &amp; SKU</th>
                   <th className="py-3 px-3 font-medium text-center">
@@ -212,12 +212,12 @@ export default function InventoryPage() {
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1e293b] text-xs sm:text-sm">
+              <tbody className="divide-y divide-[var(--border-row)] text-xs sm:text-sm">
                 {loading ? (
                   <tr>
                     <td
                       colSpan={6}
-                      className="py-8 text-center text-xs text-slate-400"
+                      className="py-8 text-center text-xs text-[var(--text-muted)]"
                     >
                       Memuat stok cabang...
                     </td>
@@ -226,7 +226,7 @@ export default function InventoryPage() {
                   <tr>
                     <td
                       colSpan={6}
-                      className="py-8 text-center text-xs text-slate-400"
+                      className="py-8 text-center text-xs text-[var(--text-muted)]"
                     >
                       Tidak ada data stok sesuai filter.
                     </td>
@@ -235,36 +235,36 @@ export default function InventoryPage() {
                   stocks.map((s) => (
                     <tr
                       key={s.id}
-                      className="hover:bg-[#1a2540]/60 transition-colors"
+                      className="hover:bg-[var(--bg-elevated)]/60 transition-colors"
                     >
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <span className="font-mono text-xs font-semibold bg-[#1a2540] border border-[#24324d] text-blue-400 px-2 py-0.5 rounded-md">
+                        <span className="font-mono text-xs font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-md">
                           {s.branchCode}
                         </span>
                       </td>
                       <td className="py-3 px-3">
-                        <div className="font-semibold text-xs text-slate-100">
+                        <div className="font-semibold text-xs text-[var(--text-main)]">
                           {s.productName}
                         </div>
-                        <div className="text-xs font-mono text-slate-400">
+                        <div className="text-xs font-mono text-[var(--text-muted)]">
                           {s.sku}
                         </div>
                       </td>
-                      <td className="py-3 px-3 text-center font-bold tabular-nums text-slate-100">
+                      <td className="py-3 px-3 text-center font-bold tabular-nums text-[var(--text-main)]">
                         {s.quantity} unit
                       </td>
                       <td className="py-3 px-3 text-center whitespace-nowrap">
                         {s.isLow ? (
-                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-red-500/15 text-red-400 border border-red-500/30">
+                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30">
                             Kritis (min {s.minStockAlert})
                           </span>
                         ) : (
-                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30">
                             Aman
                           </span>
                         )}
                       </td>
-                      <td className="py-3 px-3 text-xs font-mono text-slate-400 whitespace-nowrap">
+                      <td className="py-3 px-3 text-xs font-mono text-[var(--text-muted)] whitespace-nowrap">
                         {formatDateTime(s.updatedAt)}
                       </td>
                       {canAdjust && (
@@ -272,7 +272,7 @@ export default function InventoryPage() {
                           <button
                             type="button"
                             onClick={() => openAdjustModal(s)}
-                            className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
+                            className="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer"
                           >
                             +/- Stok
                           </button>
@@ -287,12 +287,12 @@ export default function InventoryPage() {
         </div>
 
         {/* Audit Trail */}
-        <div className="bg-[#131c31] border border-[#24324d] rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#24324d]">
-            <h2 className="text-sm font-semibold text-slate-100">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-[var(--border-subtle)]">
+            <h2 className="text-sm font-semibold text-[var(--text-main)]">
               Riwayat Mutasi Stok Real-Time
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--text-muted)]">
               Audit trail lengkap setiap penambahan (IN), keluar (OUT), dan
               stock opname (ADJUST)
             </p>
@@ -300,7 +300,7 @@ export default function InventoryPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[740px]">
               <thead>
-                <tr className="border-b border-[#24324d] bg-[#0e1629] text-xs text-slate-400">
+                <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-header)] text-xs text-[var(--text-muted)]">
                   <th className="py-3 px-4 font-medium">Waktu</th>
                   <th className="py-3 px-3 font-medium">Cabang</th>
                   <th className="py-3 px-3 font-medium">Produk</th>
@@ -313,29 +313,29 @@ export default function InventoryPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1e293b] text-xs">
+              <tbody className="divide-y divide-[var(--border-row)] text-xs">
                 {logs.map((log) => (
                   <tr
                     key={log.id}
-                    className="hover:bg-[#1a2540]/60 transition-colors"
+                    className="hover:bg-[var(--bg-elevated)]/60 transition-colors"
                   >
-                    <td className="py-3 px-4 font-mono text-slate-400 whitespace-nowrap">
+                    <td className="py-3 px-4 font-mono text-[var(--text-muted)] whitespace-nowrap">
                       {formatDateTime(log.createdAt)}
                     </td>
-                    <td className="py-3 px-3 font-mono font-semibold text-blue-400">
+                    <td className="py-3 px-3 font-mono font-semibold text-blue-600 dark:text-blue-400">
                       {log.branchCode}
                     </td>
-                    <td className="py-3 px-3 font-medium text-slate-100">
+                    <td className="py-3 px-3 font-medium text-[var(--text-main)]">
                       {log.productName}
                     </td>
                     <td className="py-3 px-3 text-center">
                       <span
                         className={`text-xs px-2 py-0.5 rounded-md font-mono font-semibold border ${
                           log.changeType === "IN"
-                            ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30"
                             : log.changeType === "OUT"
-                              ? "bg-red-500/15 text-red-400 border-red-500/30"
-                              : "bg-amber-500/15 text-amber-400 border-amber-500/30"
+                              ? "bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30"
+                              : "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30"
                         }`}
                       >
                         {log.changeType}
@@ -344,17 +344,17 @@ export default function InventoryPage() {
                     <td
                       className={`py-3 px-3 text-right font-mono font-bold tabular-nums ${
                         log.quantityChange >= 0
-                          ? "text-emerald-400"
-                          : "text-red-400"
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-red-600 dark:text-red-400"
                       }`}
                     >
                       {log.quantityChange >= 0
                         ? `+${log.quantityChange}`
                         : log.quantityChange}
                     </td>
-                    <td className="py-3 px-4 text-slate-400">
+                    <td className="py-3 px-4 text-[var(--text-muted)]">
                       {log.note}{" "}
-                      <span className="text-slate-300">({log.userName})</span>
+                      <span className="text-[var(--text-muted)]">({log.userName})</span>
                     </td>
                   </tr>
                 ))}
@@ -367,20 +367,20 @@ export default function InventoryPage() {
       {/* Adjust Stock Modal */}
       {adjustTarget && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#131c31] border border-[#24324d] rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#24324d] flex items-center justify-between">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-50">
+                <h3 className="text-base font-bold text-[var(--text-main)]">
                   Mutasi Stok ({adjustTarget.branchCode})
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--text-muted)]">
                   {adjustTarget.sku} &mdash; {adjustTarget.productName}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAdjustTarget(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 cursor-pointer"
+                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -388,16 +388,16 @@ export default function InventoryPage() {
 
             <form onSubmit={handleAdjustSubmit} className="p-5 space-y-4">
               {error && (
-                <div className="rounded-lg px-3 py-2 text-xs bg-red-500/10 border border-red-500/30 text-red-300">
+                <div className="rounded-lg px-3 py-2 text-xs bg-red-50 border border-red-200 text-red-700 dark:bg-red-500/10 dark:border-red-500/30 dark:text-red-300">
                   {error}
                 </div>
               )}
 
-              <div className="flex items-center justify-between p-3 rounded-lg bg-[#0b1120] border border-[#24324d] text-xs">
-                <span className="text-slate-400">
+              <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] text-xs">
+                <span className="text-[var(--text-muted)]">
                   Stok di {adjustTarget.branchName}
                 </span>
-                <span className="font-bold text-sm tabular-nums text-slate-100">
+                <span className="font-bold text-sm tabular-nums text-[var(--text-main)]">
                   {adjustTarget.quantity} unit
                 </span>
               </div>
@@ -411,8 +411,8 @@ export default function InventoryPage() {
                   }}
                   className={`py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                     changeType === "IN"
-                      ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40"
-                      : "border-[#24324d] text-slate-400 hover:text-slate-200"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/40"
+                      : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
                   + Restock (IN)
@@ -425,8 +425,8 @@ export default function InventoryPage() {
                   }}
                   className={`py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                     changeType === "OUT"
-                      ? "bg-red-500/15 text-red-400 border-red-500/40"
-                      : "border-[#24324d] text-slate-400 hover:text-slate-200"
+                      ? "bg-red-50 text-red-700 border-red-300 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/40"
+                      : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
                   - Keluar (OUT)
@@ -439,8 +439,8 @@ export default function InventoryPage() {
                   }}
                   className={`py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                     changeType === "ADJUST"
-                      ? "bg-amber-500/15 text-amber-400 border-amber-500/40"
-                      : "border-[#24324d] text-slate-400 hover:text-slate-200"
+                      ? "bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/40"
+                      : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                   }`}
                 >
                   Opname
@@ -448,7 +448,7 @@ export default function InventoryPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-400">
+                <label className="block text-xs font-medium text-[var(--text-muted)]">
                   {changeType === "ADJUST"
                     ? "Jumlah Stok Fisik Baru"
                     : "Jumlah Unit"}
@@ -459,12 +459,12 @@ export default function InventoryPage() {
                   min={changeType === "ADJUST" ? 0 : 1}
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
-                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm tabular-nums text-slate-100 focus:outline-none focus:border-blue-500"
+                  className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-2 text-sm tabular-nums text-[var(--text-main)] focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-400">
+                <label className="block text-xs font-medium text-[var(--text-muted)]">
                   Catatan Audit
                 </label>
                 <input
@@ -472,22 +472,22 @@ export default function InventoryPage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Contoh: Kiriman restock dari gudang pusat"
-                  className="w-full rounded-lg bg-[#0b1120] border border-[#24324d] px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                  className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-2 text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
                 />
               </div>
 
-              <div className="pt-3 border-t border-[#24324d] flex justify-end gap-2">
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setAdjustTarget(null)}
-                  className="px-4 py-2 rounded-lg text-xs font-medium bg-[#1a2540] border border-[#24324d] text-slate-200 hover:bg-[#223052] cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-elevated-hover)] cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-500 hover:bg-blue-600 text-white disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Memproses..." : "Konfirmasi Mutasi"}
                 </button>
