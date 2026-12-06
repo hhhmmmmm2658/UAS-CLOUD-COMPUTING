@@ -11,17 +11,27 @@ export async function POST(req: NextRequest) {
       branchId?: string;
       customerName?: string;
       phone?: string;
+      shippingAddress?: string;
+      paymentMethod?: string;
       items?: Array<{ productId: string; quantity: number }>;
     };
 
     const branchId = body.branchId?.trim();
     const customerName = body.customerName?.trim();
     const phone = body.phone?.trim();
+    const shippingAddress = body.shippingAddress?.trim();
+    const paymentMethod = body.paymentMethod?.trim();
     const items = Array.isArray(body.items) ? body.items : [];
 
-    if (!branchId || !customerName || items.length === 0) {
+    if (
+      !branchId ||
+      !customerName ||
+      !shippingAddress ||
+      !paymentMethod ||
+      items.length === 0
+    ) {
       return jsonError(
-        "Cabang pengiriman, nama pembeli, dan minimal 1 unit produk wajib diisi.",
+        "Cabang, nama pembeli, alamat rumah, metode pembayaran, dan minimal 1 unit laptop wajib diisi.",
         400,
       );
     }
@@ -45,6 +55,8 @@ export async function POST(req: NextRequest) {
       customerName: customer
         ? `${customer.fullName}${phone ? ` (${phone})` : ""}`
         : displayName,
+      shippingAddress,
+      paymentMethod,
       channel: "Website",
       items,
       createdBy: customer?.id || "public-web",

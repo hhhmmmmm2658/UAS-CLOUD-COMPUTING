@@ -77,6 +77,8 @@ export interface Order {
   orderNumber: string;
   branchId: string;
   customerName: string;
+  shippingAddress?: string;
+  paymentMethod?: string;
   channel: OrderChannel;
   status: OrderStatus;
   totalAmount: number;

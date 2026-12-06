@@ -345,12 +345,19 @@ export default function OrdersPage() {
                         </div>
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="font-mono text-xs font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] px-2 py-0.5 rounded mr-1.5">
-                          {o.branchCode}
-                        </span>
-                        <span className="text-xs text-[var(--text-muted)]">
-                          {o.channel}
-                        </span>
+                        <div>
+                          <span className="font-mono text-xs font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] px-2 py-0.5 rounded mr-1.5">
+                            {o.branchCode}
+                          </span>
+                          <span className="text-xs text-[var(--text-muted)]">
+                            {o.channel}
+                          </span>
+                        </div>
+                        {o.paymentMethod && (
+                          <div className="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-1">
+                            {o.paymentMethod}
+                          </div>
+                        )}
                       </td>
                       <td className="py-3 px-3 text-right font-semibold tabular-nums text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
                         {formatIdr(o.totalAmount)}
@@ -652,6 +659,26 @@ export default function OrdersPage() {
                   {detailOrder.createdByName}
                 </span>
               </div>
+              {detailOrder.paymentMethod && (
+                <div className="flex justify-between">
+                  <span className="text-[var(--text-muted)]">
+                    Metode Pembayaran
+                  </span>
+                  <span className="font-semibold text-blue-600 dark:text-blue-400">
+                    {detailOrder.paymentMethod}
+                  </span>
+                </div>
+              )}
+              {detailOrder.shippingAddress && (
+                <div className="rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] p-3 space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    Alamat Pengiriman
+                  </p>
+                  <p className="text-xs text-[var(--text-main)] leading-relaxed">
+                    {detailOrder.shippingAddress}
+                  </p>
+                </div>
+              )}
 
               <div className="border-t border-[var(--border-subtle)] pt-3 space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">

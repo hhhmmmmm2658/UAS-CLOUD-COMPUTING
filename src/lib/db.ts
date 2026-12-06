@@ -552,6 +552,45 @@ async function cleanupLegacySupabaseRows(): Promise<void> {
   await sb.from("categories").delete().eq("id", "cat-acc");
 }
 
+function encodeOrderReceiptMeta(o: Order): string {
+  const paymentMethod = o.paymentMethod?.trim() || "";
+  const shippingAddress = o.shippingAddress?.trim() || "";
+  const receiptImageUrl = o.receiptImageUrl?.trim() || "";
+  if (!paymentMethod && !shippingAddress) {
+    return receiptImageUrl;
+  }
+  return `meta:${JSON.stringify({
+    paymentMethod,
+    shippingAddress,
+    receiptImageUrl,
+  })}`;
+}
+
+function decodeOrderReceiptMeta(raw: string | null | undefined): {
+  paymentMethod: string;
+  shippingAddress: string;
+  receiptImageUrl: string;
+} {
+  const val = raw || "";
+  if (val.startsWith("meta:")) {
+    try {
+      const parsed = JSON.parse(val.slice(5)) as {
+        paymentMethod?: string;
+        shippingAddress?: string;
+        receiptImageUrl?: string;
+      };
+      return {
+        paymentMethod: parsed.paymentMethod || "",
+        shippingAddress: parsed.shippingAddress || "",
+        receiptImageUrl: parsed.receiptImageUrl || "",
+      };
+    } catch {
+      // Fallback to raw string if malformed
+    }
+  }
+  return { paymentMethod: "", shippingAddress: "", receiptImageUrl: val };
+}
+
 /** Load complete database snapshot from Supabase (if configured) or local JSON. */
 export async function loadDb(): Promise<DatabaseSchema> {
   if (!isSupabaseConfigured()) {
@@ -650,20 +689,25 @@ export async function loadDb(): Promise<DatabaseSchema> {
       quantity: Number(s.quantity),
       updatedAt: s.updated_at,
     })),
-    orders: (ordersRes.data || []).map((o) => ({
-      id: o.id,
-      orderNumber: o.order_number,
-      branchId: o.branch_id,
-      customerName: o.customer_name,
-      channel: o.channel as OrderChannel,
-      status: o.status as OrderStatus,
-      totalAmount: Number(o.total_amount),
-      receiptImageUrl: o.receipt_image_url || "",
-      items: itemsByOrder.get(o.id) || [],
-      createdBy: o.created_by || "",
-      createdByName: o.created_by_name || "",
-      createdAt: o.created_at,
-    })),
+    orders: (ordersRes.data || []).map((o) => {
+      const meta = decodeOrderReceiptMeta(o.receipt_image_url);
+      return {
+        id: o.id,
+        orderNumber: o.order_number,
+        branchId: o.branch_id,
+        customerName: o.customer_name,
+        shippingAddress: meta.shippingAddress,
+        paymentMethod: meta.paymentMethod,
+        channel: o.channel as OrderChannel,
+        status: o.status as OrderStatus,
+        totalAmount: Number(o.total_amount),
+        receiptImageUrl: meta.receiptImageUrl,
+        items: itemsByOrder.get(o.id) || [],
+        createdBy: o.created_by || "",
+        createdByName: o.created_by_name || "",
+        createdAt: o.created_at,
+      };
+    }),
     stockLogs: (logsRes.data || []).map((l) => ({
       id: l.id,
       branchId: l.branch_id,
@@ -784,7 +828,7 @@ export async function saveDb(
         channel: o.channel,
         status: o.status,
         total_amount: o.totalAmount,
-        receipt_image_url: o.receiptImageUrl,
+        receipt_image_url: encodeOrderReceiptMeta(o),
         created_by: o.createdBy,
         created_by_name: o.createdByName,
         created_at: o.createdAt,

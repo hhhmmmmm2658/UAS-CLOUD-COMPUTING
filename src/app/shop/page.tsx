@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   CheckCircle2,
   Cpu,
+  CreditCard,
   Laptop,
   LogOut,
   MapPin,
@@ -32,6 +33,40 @@ interface CartItem {
   quantity: number;
 }
 
+const PAYMENT_GROUPS: Array<{
+  label: string;
+  options: Array<{ value: string; hint: string }>;
+}> = [
+  {
+    label: "E-Wallet",
+    options: [
+      { value: "DANA", hint: "Bayar instan via aplikasi DANA (0812-8800-9900)" },
+      { value: "GoPay", hint: "Bayar instan via GoPay / Gojek" },
+      { value: "OVO", hint: "Bayar instan via aplikasi OVO" },
+      { value: "ShopeePay", hint: "Bayar instan via ShopeePay" },
+      { value: "QRIS (Semua E-Wallet)", hint: "Scan QRIS dari semua e-wallet & mobile banking" },
+    ],
+  },
+  {
+    label: "Transfer Bank",
+    options: [
+      { value: "Transfer Bank BCA", hint: "BCA Virtual Account • 8801 0812 9900 123" },
+      { value: "Transfer Bank Mandiri", hint: "Mandiri Virtual Account • 8902 0812 9900 123" },
+      { value: "Transfer Bank BRI", hint: "BRI BRIVA • 7701 0812 9900 123" },
+      { value: "Transfer Bank BNI", hint: "BNI Virtual Account • 9880 0812 9900 123" },
+      { value: "Transfer Bank BSI", hint: "BSI Virtual Account • 9001 0812 9900 123" },
+    ],
+  },
+  {
+    label: "Lainnya",
+    options: [
+      { value: "COD (Bayar di Tempat)", hint: "Bayar tunai/QRIS saat kurir mengantar laptop ke rumah" },
+    ],
+  },
+];
+
+const ALL_PAYMENT_OPTIONS = PAYMENT_GROUPS.flatMap((g) => g.options);
+
 export default function ShopPage() {
   const [products, setProducts] = useState<ShopProduct[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -50,6 +85,10 @@ export default function ShopPage() {
   const [cartOpen, setCartOpen] = useState(false);
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
+  const [shippingAddress, setShippingAddress] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<string>(
+    ALL_PAYMENT_OPTIONS[0].value,
+  );
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
   const [authError, setAuthError] = useState("");
@@ -225,6 +264,8 @@ export default function ShopPage() {
           branchId,
           customerName,
           phone,
+          shippingAddress,
+          paymentMethod,
           items: cart.map((c) => ({
             productId: c.product.id,
             quantity: c.quantity,
@@ -240,6 +281,8 @@ export default function ShopPage() {
       setCart([]);
       setCustomerName("");
       setPhone("");
+      setShippingAddress("");
+      setPaymentMethod(ALL_PAYMENT_OPTIONS[0].value);
       const refreshed = await fetchShop();
       setProducts(refreshed.products);
     } catch (err) {
@@ -748,17 +791,36 @@ export default function ShopPage() {
                       Pesanan Berhasil Dibuat!
                     </h3>
                   </div>
-                  <p className="text-xs text-[var(--text-main)] leading-relaxed">
-                    Nomor Order:{" "}
-                    <strong className="font-mono text-blue-600 dark:text-blue-400">
-                      {confirmedOrder.orderNumber}
-                    </strong>
-                    <br />
-                    Total:{" "}
-                    <strong className="text-emerald-700 dark:text-emerald-400 tabular-nums">
-                      {formatIdr(confirmedOrder.totalAmount)}
-                    </strong>
-                  </p>
+                  <div className="space-y-1.5 text-xs text-[var(--text-main)] leading-relaxed">
+                    <p>
+                      Nomor Order:{" "}
+                      <strong className="font-mono text-blue-600 dark:text-blue-400">
+                        {confirmedOrder.orderNumber}
+                      </strong>
+                    </p>
+                    {confirmedOrder.paymentMethod && (
+                      <p>
+                        Metode Pembayaran:{" "}
+                        <strong className="text-[var(--text-main)]">
+                          {confirmedOrder.paymentMethod}
+                        </strong>
+                      </p>
+                    )}
+                    {confirmedOrder.shippingAddress && (
+                      <p>
+                        Alamat Pengiriman:{" "}
+                        <span className="text-[var(--text-muted)]">
+                          {confirmedOrder.shippingAddress}
+                        </span>
+                      </p>
+                    )}
+                    <p>
+                      Total:{" "}
+                      <strong className="text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        {formatIdr(confirmedOrder.totalAmount)}
+                      </strong>
+                    </p>
+                  </div>
                   <p className="text-xs text-[var(--text-muted)]">
                     Pesanan tersimpan dan stok cabang telah otomatis diperbarui.
                   </p>
@@ -849,6 +911,52 @@ export default function ShopPage() {
                         placeholder="0812xxxxxxxx"
                         className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-2 text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
                       />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-medium text-[var(--text-muted)]">
+                        Alamat Rumah / Pengiriman{" "}
+                        <span className="text-red-500">*</span>
+                      </label>
+                      <textarea
+                        required
+                        rows={3}
+                        value={shippingAddress}
+                        onChange={(e) => setShippingAddress(e.target.value)}
+                        placeholder="Tulis alamat lengkap: nama jalan, nomor rumah, RT/RW, kecamatan, kota, kode pos"
+                        className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] px-3 py-2 text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-medium text-[var(--text-muted)]">
+                        Metode Pembayaran{" "}
+                        <span className="text-red-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <CreditCard className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+                        <select
+                          required
+                          value={paymentMethod}
+                          onChange={(e) => setPaymentMethod(e.target.value)}
+                          className="w-full rounded-lg bg-[var(--bg-page)] border border-[var(--border-subtle)] pl-9 pr-3 py-2 text-sm text-[var(--text-main)] focus:outline-none focus:border-blue-500"
+                        >
+                          {PAYMENT_GROUPS.map((group) => (
+                            <optgroup key={group.label} label={group.label}>
+                              {group.options.map((opt) => (
+                                <option key={opt.value} value={opt.value}>
+                                  {opt.value}
+                                </option>
+                              ))}
+                            </optgroup>
+                          ))}
+                        </select>
+                      </div>
+                      <p className="text-[11px] text-blue-600 dark:text-blue-400">
+                        {
+                          ALL_PAYMENT_OPTIONS.find(
+                            (o) => o.value === paymentMethod,
+                          )?.hint
+                        }
+                      </p>
                     </div>
                   </form>
                 </>

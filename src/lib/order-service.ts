@@ -51,6 +51,8 @@ export async function createTransactionalOrder(
   params: {
     branchId: string;
     customerName: string;
+    shippingAddress?: string;
+    paymentMethod?: string;
     channel: OrderChannel;
     receiptImageUrl?: string;
     items: Array<{ productId: string; quantity: number }>;
@@ -61,6 +63,8 @@ export async function createTransactionalOrder(
   const {
     branchId,
     customerName,
+    shippingAddress,
+    paymentMethod,
     channel,
     receiptImageUrl,
     items: rawItems,
@@ -139,6 +143,8 @@ export async function createTransactionalOrder(
     orderNumber,
     branchId,
     customerName,
+    shippingAddress: shippingAddress?.trim() || "",
+    paymentMethod: paymentMethod?.trim() || "",
     channel,
     status: "Pending" as OrderStatus,
     totalAmount,

@@ -59,6 +59,8 @@ export async function POST(req: NextRequest) {
     const body = (await req.json()) as {
       branchId?: string;
       customerName?: string;
+      shippingAddress?: string;
+      paymentMethod?: string;
       channel?: OrderChannel;
       receiptImageUrl?: string;
       items?: Array<{ productId: string; quantity: number }>;
@@ -96,6 +98,8 @@ export async function POST(req: NextRequest) {
     const order = await createTransactionalOrder(db, {
       branchId,
       customerName,
+      shippingAddress: body.shippingAddress,
+      paymentMethod: body.paymentMethod,
       channel,
       receiptImageUrl: body.receiptImageUrl,
       items: rawItems,
